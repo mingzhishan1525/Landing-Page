@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import { trackEvent } from "../../components/Analytics";
 import { chinaHolidays } from "../../../lib/data/china-holidays";
 import { supplierRegions } from "../../../lib/data/supplier-regions";
+import { inventoryInputs } from "../calculationInputs";
 import ToolCtas from "../components/ToolCtas";
 
 function getDaysUntil(date: string) {
@@ -13,33 +14,35 @@ function getDaysUntil(date: string) {
 }
 
 export default function StockoutRiskCalculator() {
-  const [currentInventory, setCurrentInventory] = useState(1240);
-  const [dailySales, setDailySales] = useState(42);
-  const [leadTimeDays, setLeadTimeDays] = useState(45);
+  const [currentInventory, setCurrentInventory] = useState("");
+  const [dailySales, setDailySales] = useState("");
+  const [leadTimeDays, setLeadTimeDays] = useState("");
   const [supplierRegion, setSupplierRegion] = useState("Guangdong");
   const [holidayId, setHolidayId] = useState(chinaHolidays[0].id);
 
   const result = useMemo(() => {
-    const coverageDays = dailySales > 0 ? currentInventory / dailySales : 0;
+    const input = inventoryInputs(currentInventory, dailySales, leadTimeDays, "0");
+    if (input.error) return { error: input.error };
+    const { coverage: coverageDays, leadDays } = input;
     const region = supplierRegions.find((item) => item.province === supplierRegion);
     const holiday = chinaHolidays.find((item) => item.id === holidayId) || chinaHolidays[0];
     const holidayWithin60Days = getDaysUntil(holiday.startDate) <= 60;
     let riskScore = 100 - Math.min(100, coverageDays);
 
-    if (leadTimeDays > 45) riskScore += 15;
+    if (leadDays > 45) riskScore += 15;
     if (holidayWithin60Days) riskScore += 20;
     if (region?.riskLevel === "high") riskScore += 10;
 
     const finalScore = Math.min(100, Math.max(0, Math.round(riskScore)));
     const suggestedReorderWindow =
-      coverageDays - leadTimeDays <= 0
+      coverageDays - leadDays <= 0
         ? "Reorder immediately"
-        : `Within ${Math.floor(coverageDays - leadTimeDays)} days`;
+        : `Within ${Math.floor(coverageDays - leadDays)} days`;
 
     return {
       coverageDays,
       riskScore: finalScore,
-      revenueAtRisk: Math.round(currentInventory * 24),
+      revenueAtRisk: Math.round(input.units * 24),
       suggestedReorderWindow,
       summary:
         finalScore >= 75
@@ -66,11 +69,12 @@ export default function StockoutRiskCalculator() {
             <input
               type="number"
               min="0"
-              value={value as number}
+              step={label === "Daily Sales" ? "any" : "1"}
+              value={value as string}
               onChange={(event) =>
                 {
-                  (setter as React.Dispatch<React.SetStateAction<number>>) (
-                    Number(event.target.value),
+                  (setter as React.Dispatch<React.SetStateAction<string>>) (
+                    event.target.value,
                   );
                   trackEvent("calculator_used", { calculator: "stockout_risk" });
                 }
@@ -117,23 +121,29 @@ export default function StockoutRiskCalculator() {
         <p className="text-sm font-bold uppercase tracking-[0.18em] text-teal-700 dark:text-teal-300">
           Result
         </p>
-        <h2 className="mt-3 text-3xl font-bold">
-          Stockout Risk Score: {result.riskScore}/100
-        </h2>
-        <div className="mt-5 grid gap-3 sm:grid-cols-2">
-          <div className="rounded-md bg-white p-4 dark:bg-slate-950">
-            <p className="text-xs text-slate-500">Illustrative Inventory Value</p>
-            <p className="mt-2 text-xl font-bold">${result.revenueAtRisk}</p>
-            <p className="mt-2 text-xs text-slate-500">Assumes $24 per unit; not forecast lost revenue.</p>
-          </div>
-          <div className="rounded-md bg-white p-4 dark:bg-slate-950">
-            <p className="text-xs text-slate-500">Suggested Reorder Window</p>
-            <p className="mt-2 text-xl font-bold">{result.suggestedReorderWindow}</p>
-          </div>
-        </div>
-        <p className="mt-5 leading-7 text-slate-600 dark:text-slate-300">
-          {result.summary}
-        </p>
+        {"error" in result ? (
+          <p role="status">{result.error}</p>
+        ) : (
+          <>
+            <h2 className="mt-3 text-3xl font-bold">
+              Stockout Risk Score: {result.riskScore}/100
+            </h2>
+            <div className="mt-5 grid gap-3 sm:grid-cols-2">
+              <div className="rounded-md bg-white p-4 dark:bg-slate-950">
+                <p className="text-xs text-slate-500">Illustrative Inventory Value</p>
+                <p className="mt-2 text-xl font-bold">${result.revenueAtRisk}</p>
+                <p className="mt-2 text-xs text-slate-500">Assumes $24 per unit; not forecast lost revenue.</p>
+              </div>
+              <div className="rounded-md bg-white p-4 dark:bg-slate-950">
+                <p className="text-xs text-slate-500">Suggested Reorder Window</p>
+                <p className="mt-2 text-xl font-bold">{result.suggestedReorderWindow}</p>
+              </div>
+            </div>
+            <p className="mt-5 leading-7 text-slate-600 dark:text-slate-300">
+              {result.summary}
+            </p>
+          </>
+        )}
         <ToolCtas source="tool_stockout_risk_calculator" />
       </div>
     </div>

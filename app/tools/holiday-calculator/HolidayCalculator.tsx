@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import { trackEvent } from "../../components/Analytics";
 import { chinaHolidays, getNearestHoliday } from "../../../lib/data/china-holidays";
 import { supplierRegions } from "../../../lib/data/supplier-regions";
+import { parseDays } from "../calculationInputs";
 import ToolCtas from "../components/ToolCtas";
 
 const dayMs = 1000 * 60 * 60 * 24;
@@ -15,10 +16,12 @@ function formatDate(date: Date) {
 export default function HolidayCalculator() {
   const [orderDate, setOrderDate] = useState("2026-09-01");
   const [province, setProvince] = useState("Guangdong");
-  const [leadTimeDays, setLeadTimeDays] = useState(45);
+  const [leadTimeDays, setLeadTimeDays] = useState("");
 
   const result = useMemo(() => {
     const parsedOrderDate = new Date(orderDate);
+    const lead = parseDays(leadTimeDays);
+    if (lead === null || !Number.isFinite(parsedOrderDate.getTime())) return null;
     const nearest = getNearestHoliday(parsedOrderDate);
     const region = supplierRegions.find((item) => item.province === province);
 
@@ -31,9 +34,10 @@ export default function HolidayCalculator() {
     const bufferDays = riskLevel === "High" ? 21 : riskLevel === "Medium" ? 14 : 7;
     const safeOrderDate = new Date(
       new Date(nearest.holiday.startDate).getTime() -
-        (leadTimeDays + bufferDays) * dayMs,
+        (lead + bufferDays) * dayMs,
     );
 
+    if (!Number.isFinite(safeOrderDate.getTime())) return null;
     return {
       riskLevel,
       safeOrderDate: formatDate(safeOrderDate),
@@ -80,10 +84,10 @@ export default function HolidayCalculator() {
           Lead Time Days
           <input
             type="number"
-            min="1"
+            min="0"
             value={leadTimeDays}
             onChange={(event) => {
-              setLeadTimeDays(Number(event.target.value));
+              setLeadTimeDays(event.target.value);
               trackEvent("calculator_used", { calculator: "holiday" });
             }}
             className="mt-2 min-h-12 w-full rounded-md border border-slate-300 px-3 dark:border-slate-700 dark:bg-slate-950"
@@ -116,7 +120,7 @@ export default function HolidayCalculator() {
             </p>
             <ToolCtas source="tool_holiday_calculator" />
           </>
-        ) : null}
+        ) : <p role="status">UNKNOWN — check the order date and lead time.</p>}
       </div>
     </div>
   );
