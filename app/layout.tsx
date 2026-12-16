@@ -5,7 +5,7 @@ import { siteConfig } from "./config";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "China Supply Radar | Inventory Risk & Supply Chain Planning for Shopify",
+  title: "China Supply Radar | Free Shopify Inventory & 2027 CNY Reorder Planner",
   description: siteConfig.description,
   metadataBase: new URL(siteConfig.url),
   alternates: {
@@ -17,7 +17,7 @@ export const metadata: Metadata = {
     apple: "/icon.svg",
   },
   openGraph: {
-    title: "China Supply Radar | Inventory Risk & Supply Chain Planning for Shopify",
+    title: "China Supply Radar | Free Shopify Inventory & 2027 CNY Reorder Planner",
     description: siteConfig.description,
     url: siteConfig.url,
     siteName: siteConfig.name,
@@ -27,13 +27,13 @@ export const metadata: Metadata = {
         url: "/og-image.svg",
         width: 1200,
         height: 630,
-        alt: "China Supply Radar Chrome extension preview",
+        alt: "China Supply Radar Shopify inventory & CNY reorder planner preview",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "China Supply Radar | Inventory Risk & Supply Chain Planning for Shopify",
+    title: "China Supply Radar | Free Shopify Inventory & 2027 CNY Reorder Planner",
     description: siteConfig.description,
     images: ["/og-image.svg"],
   },

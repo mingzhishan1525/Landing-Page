@@ -16,17 +16,17 @@ const faqSchema = {
 };
 
 export const metadata = {
-  title: "China Holiday Risk Calculator | China Supply Radar",
+  title: "Free 2027 Chinese New Year (Feb 6) & China Holiday Risk Calculator | China Supply Radar",
   description:
-    "Calculate China holiday conflict risk, safe order dates, and supplier buffer timing.",
+    "Free calculator for Shopify & ecommerce sellers sourcing from China. Check if your reorder date collides with the Feb 6–20, 2027 Chinese New Year factory shutdown.",
   alternates: {
-    canonical: "/tools/holiday-calculator",
+    canonical: "/tools/holiday-calculator/",
   },
   openGraph: {
-    title: "China Holiday Risk Calculator | China Supply Radar",
+    title: "Free 2027 Chinese New Year (Feb 6) & China Holiday Risk Calculator | China Supply Radar",
     description:
-      "Calculate China holiday conflict risk, safe order dates, and supplier buffer timing.",
-    url: "/tools/holiday-calculator",
+      "Free calculator for Shopify & ecommerce sellers sourcing from China. Check if your reorder date collides with the Feb 6–20, 2027 Chinese New Year factory shutdown.",
+    url: "/tools/holiday-calculator/",
   },
 };
 

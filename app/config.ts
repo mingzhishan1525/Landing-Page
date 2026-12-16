@@ -6,7 +6,7 @@ export const siteConfig = {
   name: "China Supply Radar",
   url: "https://chinasupplyradar.com",
   description:
-    "Inventory risk and supply chain planning for Shopify merchants and ecommerce sellers sourcing from China.",
+    "Free Shopify inventory risk & 2027 Chinese New Year reorder planner for up to 50 SKUs. Deterministic stockout alerts + PII-free AI Copilot from $9.99/mo with zero GMV tax.",
   supportEmail: "support@chinasupplyradar.com",
   helloEmail: "hello@chinasupplyradar.com",
   shopifyAppUrl:

@@ -6,9 +6,12 @@ import { isChromeStorePublished, siteConfig } from "./config";
 import { growthLinks, withUtm } from "../lib/growth-links";
 
 export const metadata: Metadata = {
-  title: "China Supply Radar | Inventory Risk & Supply Chain Planning for Shopify",
+  title: "China Supply Radar | Free Shopify Inventory & 2027 CNY Reorder Planner (50 SKUs Free)",
   description:
-    "Review inventory risk and recent sales with Shopify, and use standalone Chrome tools for China holiday and reorder planning.",
+    "Post-Stocky Shopify inventory forecasting for brands sourcing from China. Free forever up to 50 SKUs, deterministic reorder dates, 2027 CNY factory alerts, and AI Pro at $9.99/mo with zero GMV tax.",
+  alternates: {
+    canonical: "/",
+  },
 };
 
 const chromeStoreStatusText = isChromeStorePublished
@@ -16,50 +19,50 @@ const chromeStoreStatusText = isChromeStorePublished
   : "Chrome Web Store review is pending";
 
 const trustPoints = [
-  "Chrome Extension",
-  "Shopify App",
-  "Privacy-first planning",
-  "Built for ecommerce sellers",
-  "China supply risk context",
+  "Free forever (50 SKUs)",
+  "Zero GMV growth tax",
+  "2027 CNY cutoff alerts",
+  "PII-free AI Copilot",
+  "Shopify App + Chrome",
 ];
 
 const features = [
   {
-    eyebrow: "Shopify App",
-    title: "Inventory Risk Dashboard",
-    body: "See inventory health, stockout exposure, and China supply risk across products in one focused planning view.",
+    eyebrow: "Shopify App · Free up to 50 SKUs",
+    title: "Deterministic Inventory Risk & Stock Coverage",
+    body: "Sync Shopify products, inventory, and 30-day order velocity to calculate exact stock coverage days and latest reorder dates — zero trial cliff.",
+  },
+  {
+    eyebrow: "AI Supply Chain Copilot",
+    title: "Priority Risk Diagnosis & Weekly Reorder Briefs",
+    body: "Deterministic math locks your stock counts while our PII-free AI Copilot ranks urgent SKUs, highlights 2027 CNY shutdown traps, and drafts purchase plan notes.",
+  },
+  {
+    eyebrow: "China Sourcing Calendar",
+    title: "2027 Chinese New Year & Factory Holiday Buffers",
+    body: "Automatically flag SKUs whose reorder window overlaps Chinese New Year (Feb 6–20, 2027), Labor Day, or Golden Week factory closures.",
+  },
+  {
+    eyebrow: "Fair Flat Pricing",
+    title: "Zero GMV Tax — Built After Stocky's Sunset",
+    body: "Stay Free up to 50 SKUs, or upgrade to AI Pro ($9.99/mo for 300 SKUs) or AI Business ($29.99/mo for unlimited SKUs) regardless of store revenue.",
   },
   {
     eyebrow: "Shopify App",
-    title: "Sales Velocity",
-    body: "Use recent order activity to estimate how quickly products are selling and where inventory risk is building.",
-  },
-  {
-    eyebrow: "Shopify App",
-    title: "Reorder Queue",
-    body: "Prioritize products that need supplier action based on inventory, sales velocity, lead time, and reorder timing.",
-  },
-  {
-    eyebrow: "Shopify App",
-    title: "Stock Coverage Estimates",
-    body: "Estimate remaining stock coverage using current inventory and recent sales.",
-  },
-  {
-    eyebrow: "China sourcing",
-    title: "China Holiday Impact",
-    body: "Track Chinese New Year, National Day, Labor Day, Mid-Autumn Festival, and Dragon Boat Festival before they affect reorder decisions.",
+    title: "Supplier Lead-Time & SKU Mapping",
+    body: "Assign Chinese factory lead times and safety buffers per SKU so high-risk items float to the top of your reorder queue automatically.",
   },
   {
     eyebrow: "Chrome Extension",
-    title: "Supplier Reliability",
-    body: "Keep supplier lead time notes, reliability context, and China sourcing details close to your reorder workflow.",
+    title: "Companion Sourcing Notes on 1688 & Alibaba",
+    body: "Keep supplier reliability context, holiday risk banners, and local sourcing notes right inside Chrome — Pro access is included with any paid Shopify plan.",
   },
 ];
 
 const steps = [
-  "Install the free Chrome Extension. No Shopify account is needed for Free features.",
-  "Track one SKU, save supplier notes, and check upcoming China holiday risk.",
-  "Confirm lead times with your supplier. Connect a Shopify Pro subscription for advanced planning.",
+  "Install China Supply Radar free from the Shopify App Store (up to 50 active SKUs & 5 suppliers free forever).",
+  "Sync products & 30-day orders, then map your Chinese supplier lead times to lock exact reorder dates.",
+  "Run your AI Inventory & 2027 CNY Diagnosis (2 free/mo), or unlock AI Pro ($9.99/mo flat) for 300 SKUs & weekly briefs.",
 ];
 
 const scenarioMetrics = [
@@ -86,31 +89,34 @@ const privacyPoints = [
 
 const faqs = [
   {
-    question: "Is China Supply Radar free?",
-    answer: "The Chrome Extension has a Free plan with China holiday alerts, one-SKU tracking, supplier notes, and message templates. Pro costs $29/month and requires a Shopify subscription. See Pricing for the plan details.",
-  },
-  {
-    question: "Does my data leave my browser?",
+    question: "Is China Supply Radar free for Shopify stores?",
     answer:
-      "Extension notes and manually entered inventory stay in your browser. Limited usage events are sent to our services, and Pro connection codes are sent for subscription verification. The Shopify App processes store data for inventory planning. Read our Privacy Policy for details.",
+      "Yes. Our Free plan is free forever for up to 50 active Shopify SKUs, 5 Chinese suppliers, deterministic reorder alerts, 2027 CNY risk checks, and 2 AI inventory diagnoses per month. Paid flat plans start at $9.99/month (AI Pro, 300 SKUs) and $29.99/month (AI Business, unlimited SKUs) with zero GMV tax.",
   },
   {
-    question: "Does it require login?",
-    answer: "Free extension features do not require a Shopify account. Pro requires a Shopify subscription and a connection code from the Shopify App.",
+    question: "How does China Supply Radar replace Shopify Stocky?",
+    answer:
+      "After Shopify sunsetted Stocky in August 2026, lean stores needed simple stockout days, reorder deadlines, and supplier lead-time tracking without paying $99–$199/month GMV-based pricing. China Supply Radar delivers deterministic stock coverage + China holiday buffers free up to 50 SKUs.",
+  },
+  {
+    question: "Does the AI Copilot ever see my customer data or supplier emails?",
+    answer:
+      "No. Only anonymized, aggregated SKU metrics (SKU label, inventory count, daily sales velocity, coverage days, lead time, MOQ, and holiday windows) are sent for optional AI analysis. Customer PII, store domains, and supplier contacts are stripped server-side. Read our Privacy Policy for details.",
   },
   {
     question: "Which platforms are supported?",
     answer:
-      "Supplier detection supports Alibaba, 1688, and Made-in-China pages. The Shopify App connects to Shopify inventory and orders. Amazon and TikTok Shop sellers can use the standalone tools; this does not imply direct store integration.",
+      "The Shopify App connects directly to Shopify products, inventory, and orders via Shopify Admin. The companion Chrome Extension works on Alibaba, 1688, and Made-in-China pages and includes free local tools for Amazon and TikTok Shop sellers.",
   },
   {
-    question: "Can I track multiple suppliers?",
-    answer: "Keep local supplier notes in the free Chrome extension. For current Shopify Pro capabilities and plan terms, review Pricing and the Shopify App Store.",
-  },
-  {
-    question: "Does it collect supplier information?",
+    question: "Can I track multiple Chinese suppliers and 2027 CNY cutoff dates?",
     answer:
-      "The extension processes sourcing pages locally and keeps supplier notes in your browser. Shopify App data handling is described separately in our Privacy Policy.",
+      "Yes. Free supports up to 5 Chinese suppliers and 50 active SKUs; AI Pro ($9.99/month) and AI Business ($29.99/month) include unlimited suppliers plus weekly AI reorder briefs ahead of Chinese New Year (Feb 6–20, 2027).",
+  },
+  {
+    question: "How does billing work — is there any GMV revenue tier?",
+    answer:
+      "Never. All paid plans are billed at flat 30-day USD rates through Shopify App Billing ($9.99/month AI Pro or $29.99/month AI Business) regardless of your store GMV.",
   },
 ];
 
@@ -126,14 +132,18 @@ const softwareApplicationSchema = {
   "@type": "SoftwareApplication",
   name: "China Supply Radar",
   applicationCategory: "BusinessApplication",
-  operatingSystem: "Web, Chrome",
+  operatingSystem: "Web, Shopify, Chrome",
+  url: "https://chinasupplyradar.com/",
+  installUrl: "https://apps.shopify.com/china-supply-radar",
   offers: {
-    "@type": "Offer",
-    price: "0",
+    "@type": "AggregateOffer",
+    lowPrice: "0",
+    highPrice: "29.99",
     priceCurrency: "USD",
+    offerCount: 3,
   },
   description:
-    "Inventory risk and supply chain planning for Shopify merchants and ecommerce sellers sourcing from China.",
+    "Free Shopify inventory risk, 2027 Chinese New Year reorder cutoff planner, and PII-free AI Supply Chain Copilot for merchants sourcing from China. Free up to 50 SKUs; AI Pro $9.99/mo with zero GMV tax.",
 };
 
 const faqSchema = {
@@ -264,12 +274,12 @@ export default function Home() {
               Shopify
             </Link>
             <TrackedLink
-              href={withUtm(growthLinks.chromeInstallUrl, "website")}
-              buttonName="chrome_install"
+              href={withUtm(growthLinks.shopifyInstallUrl, "website_nav")}
+              buttonName="shopify_install"
               eventSource="website"
               className="rounded-md bg-slate-950 px-4 py-2 text-white hover:bg-slate-800 dark:bg-teal-400 dark:text-slate-950 dark:hover:bg-teal-300"
             >
-              Add to Chrome — Free
+              Install Free on Shopify
             </TrackedLink>
           </div>
         </nav>
@@ -278,37 +288,40 @@ export default function Home() {
       <section className="mx-auto grid max-w-6xl items-center gap-8 px-5 py-9 sm:py-10 lg:grid-cols-[1.02fr_0.98fr] lg:py-11">
         <div className="min-w-0">
           <p className="mb-3 inline-flex rounded-full border border-teal-200 bg-teal-50 px-3 py-1 text-sm font-semibold text-teal-800 dark:border-teal-800 dark:bg-teal-950/60 dark:text-teal-200">
-            Shopify App and Chrome Extension for ecommerce sellers
+            Built for Shopify brands sourcing from China · 2027 CNY Ready
           </p>
           <h1 className="max-w-3xl break-words text-4xl font-bold leading-tight text-slate-950 dark:text-white sm:text-5xl lg:text-[3.15rem]">
-            Plan China sourcing before holiday delays affect your stock.
+            Stop Q1 China stockouts — free for up to 50 Shopify SKUs.
           </h1>
           <p className="mt-4 max-w-2xl text-xl font-semibold leading-snug text-slate-800 dark:text-slate-100 sm:text-2xl">
-            Check China holiday risk, track one SKU, and keep supplier notes
-            while you plan your next order.
+            Deterministic stock coverage, 2027 Chinese New Year cutoff alerts, and
+            a PII-free AI Reorder Copilot — with zero GMV tax.
           </p>
           <p className="mt-4 max-w-2xl text-base leading-7 text-slate-600 dark:text-slate-300 sm:text-lg">
-            Start with the free Chrome Extension. Shopify merchants can connect
-            Pro for advanced inventory and reorder planning at $29/month.
+            Free forever up to 50 active SKUs &amp; 5 suppliers (2 AI checks/mo).
+            Upgrade to AI Pro at $9.99/mo (300 SKUs) or AI Business at $29.99/mo
+            (unlimited SKUs) — flat monthly pricing as you grow.
           </p>
           <div className="mt-6 flex flex-col gap-3 sm:flex-row">
+            <TrackedLink
+              href={withUtm(growthLinks.shopifyInstallUrl, "website_hero")}
+              buttonName="shopify_install"
+              eventSource="website"
+              className="inline-flex min-h-12 items-center justify-center rounded-md bg-teal-600 px-6 py-3 text-base font-semibold text-white shadow-lg shadow-teal-600/20 hover:bg-teal-700"
+            >
+              Install Free on Shopify (50 SKUs)
+            </TrackedLink>
             <TrackedLink
               href={withUtm(growthLinks.chromeInstallUrl, "website")}
               buttonName="chrome_install"
               eventSource="website"
-              className="inline-flex min-h-12 items-center justify-center rounded-md bg-teal-600 px-6 py-3 text-base font-semibold text-white shadow-lg shadow-teal-600/20 hover:bg-teal-700"
-            >
-              Add to Chrome — Free
-            </TrackedLink>
-            <a
-              href={siteConfig.shopifyAppUrl}
               className="inline-flex min-h-12 items-center justify-center rounded-md border border-slate-300 bg-white px-6 py-3 text-base font-semibold text-slate-900 hover:border-slate-400 dark:border-slate-700 dark:bg-slate-900 dark:text-white dark:hover:border-slate-500"
             >
-              Explore Shopify App
-            </a>
+              Add Free Chrome Extension
+            </TrackedLink>
           </div>
           <p className="mt-3 text-sm font-semibold text-slate-600 dark:text-slate-300">
-            {chromeStoreStatusText}. Free features need no Shopify account. Actual factory schedules must be confirmed with your supplier.
+            Live on the Shopify App Store &amp; Chrome Web Store ({chromeStoreStatusText}). No trial cliff — confirm actual factory schedules with your supplier.
           </p>
           <p className="mt-4 text-sm leading-6 text-slate-600 dark:text-slate-300">
             Unsure where to start? <TrackedLink href="/reorder-review/" buttonName="reorder_review_start" eventSource="homepage" className="font-semibold text-teal-700 underline underline-offset-4 dark:text-teal-300">Request a free one-SKU reorder review</TrackedLink>. No installation required.
@@ -569,7 +582,18 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-6xl px-5 py-12" aria-labelledby="planning-guides"><h2 id="planning-guides" className="text-3xl font-bold">Plan your next order with worked examples</h2><p className="mt-4">Start with stock coverage, confirm the lead time, then account for orders already in transit.</p><ul className="mt-6 grid gap-4 sm:grid-cols-3"><li><Link className="underline" href="/blog/calculate-reorder-window/">Calculate your reorder window</Link></li><li><Link className="underline" href="/blog/supplier-lead-time-checklist/">Ask the right lead-time questions</Link></li><li><Link className="underline" href="/blog/inbound-inventory-reorder-timeline/">Plan with inbound inventory and daily tables</Link></li></ul></section>
+      <section className="mx-auto max-w-6xl px-5 py-12" aria-labelledby="planning-guides">
+        <h2 id="planning-guides" className="text-3xl font-bold">2027 China Supply &amp; Stocky Replacement Guides</h2>
+        <p className="mt-4 text-slate-600 dark:text-slate-300">Start with stock coverage, plan around the Feb 6, 2027 Chinese New Year shutdown, or compare post-Stocky Shopify forecasting tools.</p>
+        <ul className="mt-6 grid gap-4 sm:grid-cols-3">
+          <li><Link className="font-semibold text-teal-700 underline dark:text-teal-300" href="/stocky-alternative/">Best Free Shopify Stocky Alternative (No GMV Tax)</Link></li>
+          <li><Link className="font-semibold text-teal-700 underline dark:text-teal-300" href="/chinese-new-year-2027-shopify-inventory-checklist/">2027 Chinese New Year (Feb 6) Reorder Cutoff Checklist</Link></li>
+          <li><Link className="underline" href="/tools/holiday-calculator/">Free 2027 China Holiday Risk Calculator</Link></li>
+          <li><Link className="underline" href="/blog/calculate-reorder-window/">Calculate your reorder window</Link></li>
+          <li><Link className="underline" href="/blog/supplier-lead-time-checklist/">Ask the right lead-time questions</Link></li>
+          <li><Link className="underline" href="/blog/inbound-inventory-reorder-timeline/">Plan with inbound inventory and daily tables</Link></li>
+        </ul>
+      </section>
       <footer className="border-t border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-950">
         <div className="mx-auto flex max-w-6xl flex-col gap-6 px-5 py-8 sm:flex-row sm:items-center sm:justify-between">
           <div>
