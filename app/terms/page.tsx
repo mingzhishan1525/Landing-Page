@@ -5,8 +5,7 @@ const terms = [
   "App is provided as an inventory planning and supply chain risk tool.",
   "Recommendations are informational only and do not guarantee business outcomes.",
   "Merchants are responsible for final purchasing and inventory decisions.",
-  "Paid app charges, when approved by a merchant, are billed through Shopify using Shopify App Billing.",
-  "China Supply Radar Pro is offered at $29 USD per month when the merchant approves the subscription in Shopify.",
+  "Paid app charges, when approved by a merchant, are billed every 30 days in USD through Shopify App Billing. Available plans include Free ($0, up to 50 SKUs), AI Pro ($9.99/month, up to 300 SKUs), and AI Business ($29.99/month, unlimited SKUs), with continued support for legacy Pro ($29/month) subscribers.",
   "We may update or discontinue features.",
 ];
 

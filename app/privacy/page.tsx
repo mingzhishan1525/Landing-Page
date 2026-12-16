@@ -54,7 +54,7 @@ export default function PrivacyPage() {
           for Shopify merchants and ecommerce sellers sourcing from China.
         </p>
         <p className="mt-3 text-sm text-slate-500 dark:text-slate-400">
-          Last updated: July 31, 2026
+          Last updated: December 16, 2026
         </p>
 
         <section className="mt-10 rounded-lg border border-slate-200 bg-white p-6 dark:border-slate-700 dark:bg-slate-900">
@@ -93,7 +93,12 @@ export default function PrivacyPage() {
             <p className="mt-3 leading-7 text-slate-600 dark:text-slate-300">
               Store data is used to calculate inventory health, sales velocity,
               reorder recommendations, upcoming stockout risk, and China holiday
-              impact.
+              impact. When you trigger an optional AI Inventory Diagnosis or
+              Weekly AI Reorder Brief, only anonymized, aggregated SKU-level
+              metrics (SKU label, inventory count, daily sales velocity,
+              coverage days, lead time, MOQ, and holiday window) are sent to our
+              server-side AI gateway. Customer PII, shop domains, and supplier
+              contact details are stripped before AI processing.
             </p>
           </div>
           <div className="rounded-lg border border-slate-200 bg-white p-6 dark:border-slate-700 dark:bg-slate-900">
