@@ -20,6 +20,7 @@
 - [Best Free Shopify Stocky Alternative](https://chinasupplyradar.com/stocky-alternative/): Comparison after Shopify Stocky sunset (Aug 2026)
 - [Affordable Inventory Planner & Prediko Alternative](https://chinasupplyradar.com/inventory-planner-alternative/): Flat-rate alternative to GMV-tiered enterprise forecasting apps
 - [2027 Chinese New Year (Feb 6) Shopify Inventory Checklist](https://chinasupplyradar.com/chinese-new-year-2027-shopify-inventory-checklist/): Exact factory shutdown timeline, 80-day stockout trap math, and reorder cutoffs
+- [Shopify CNY 2027 Reorder Dates: Working Method](https://chinasupplyradar.com/chinese-new-year-2027-shopify-reorder-dates/): Coverage-day formula, worked math, and why supplier last-ship cutoffs bind before static math
 - [Free 2027 China Holiday Risk Calculator](https://chinasupplyradar.com/tools/holiday-calculator/): Interactive no-login holiday conflict checker
 - [Free Reorder Timing Calculator](https://chinasupplyradar.com/tools/reorder-calculator/): Deterministic reorder date estimator
 - [Privacy Policy](https://chinasupplyradar.com/privacy/): Read-only Shopify scopes, encryption, GDPR delete, and PII-free AI disclosure

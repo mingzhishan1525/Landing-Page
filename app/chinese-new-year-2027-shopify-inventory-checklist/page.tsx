@@ -202,6 +202,12 @@ export default function Cny2027ChecklistPage() {
               Open Interactive CNY Calculator
             </Link>
             <Link
+              href="/chinese-new-year-2027-shopify-reorder-dates/"
+              className="inline-flex min-h-11 items-center justify-center rounded-md border border-slate-300 px-5 py-2.5 text-sm font-semibold text-slate-900 hover:border-slate-400 dark:border-slate-700 dark:text-white"
+            >
+              Read Reorder Date Formula
+            </Link>
+            <Link
               href="/stocky-alternative/"
               className="inline-flex min-h-11 items-center justify-center rounded-md border border-slate-300 px-5 py-2.5 text-sm font-semibold text-slate-900 hover:border-slate-400 dark:border-slate-700 dark:text-white"
             >

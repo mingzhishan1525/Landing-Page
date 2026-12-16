@@ -13,6 +13,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/stocky-alternative",
     "/inventory-planner-alternative",
     "/chinese-new-year-2027-shopify-inventory-checklist",
+    "/chinese-new-year-2027-shopify-reorder-dates",
     "/tools/holiday-calculator",
   ]);
   const lastModified = new Date("2026-12-16T00:00:00.000Z");
@@ -24,6 +25,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/stocky-alternative",
     "/inventory-planner-alternative",
     "/chinese-new-year-2027-shopify-inventory-checklist",
+    "/chinese-new-year-2027-shopify-reorder-dates",
     "/reorder-review",
     "/privacy",
     "/terms",
