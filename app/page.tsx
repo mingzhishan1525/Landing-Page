@@ -81,10 +81,10 @@ const sellerTypes = [
 ];
 
 const privacyPoints = [
-  "Free extension: no Shopify account required.",
-  "Extension notes and entered inventory stay local.",
-  "Sourcing-page content is processed locally.",
-  "Limited usage events and Pro verification use online services.",
+  "Read-only Shopify sync — never modifies orders or checkout.",
+  "AI Copilot strips customer PII, domains & supplier contacts.",
+  "Encrypted Shopify tokens with instant uninstall cleanup.",
+  "Chrome extension notes and local inputs stay in your browser.",
 ];
 
 const faqs = [
@@ -160,76 +160,142 @@ const faqSchema = {
 };
 
 function ProductPreview() {
+  const previewRows = [
+    {
+      sku: "Travel Adapter (US)",
+      cover: "29d left",
+      reorderBy: "Jan 10",
+      risk: "CNY Risk",
+      badgeClass:
+        "bg-amber-100 text-amber-900 dark:bg-amber-900/60 dark:text-amber-200",
+    },
+    {
+      sku: "Cordless Frother (Blk)",
+      cover: "0 in stock",
+      reorderBy: "Now",
+      risk: "Out of stock",
+      badgeClass:
+        "bg-rose-100 text-rose-800 dark:bg-rose-900/60 dark:text-rose-200",
+    },
+    {
+      sku: "Silicone Storage Set",
+      cover: "96d left",
+      reorderBy: "Mar 18",
+      risk: "Healthy",
+      badgeClass:
+        "bg-emerald-100 text-emerald-800 dark:bg-emerald-900/60 dark:text-emerald-200",
+    },
+  ];
+
   return (
-    <div className="min-w-0 overflow-hidden rounded-lg border border-slate-300 bg-slate-100 shadow-xl shadow-slate-200/70 dark:border-slate-700 dark:bg-slate-800 dark:shadow-black/30">
-      <div className="flex items-center gap-2 border-b border-slate-300 px-4 py-3 dark:border-slate-700">
-        <span className="h-3 w-3 rounded-full bg-rose-400" />
-        <span className="h-3 w-3 rounded-full bg-amber-400" />
-        <span className="h-3 w-3 rounded-full bg-teal-500" />
-        <span className="ml-3 truncate text-xs font-medium text-slate-500 dark:text-slate-400">
-          admin.shopify.com/store/example/apps/china-supply-radar
+    <div className="min-w-0 overflow-hidden rounded-xl border border-slate-200 bg-white shadow-xl shadow-slate-200/70 dark:border-slate-700 dark:bg-slate-900 dark:shadow-black/30">
+      <div className="flex items-center justify-between gap-2 border-b border-slate-200 bg-slate-100/80 px-4 py-2.5 dark:border-slate-800 dark:bg-slate-800/80">
+        <div className="flex items-center gap-1.5">
+          <span className="h-2.5 w-2.5 rounded-full bg-rose-400" />
+          <span className="h-2.5 w-2.5 rounded-full bg-amber-400" />
+          <span className="h-2.5 w-2.5 rounded-full bg-teal-500" />
+          <span className="ml-2 truncate text-xs font-medium text-slate-500 dark:text-slate-400">
+            admin.shopify.com/apps/china-supply-radar
+          </span>
+        </div>
+        <span className="shrink-0 rounded-full bg-teal-100 px-2.5 py-0.5 text-[11px] font-semibold text-teal-800 dark:bg-teal-900/60 dark:text-teal-200">
+          2027 CNY Ready
         </span>
       </div>
-      <div className="bg-white p-4 dark:bg-slate-950">
-        <div className="mx-auto max-w-[390px] rounded-md border border-slate-200 bg-white shadow-sm dark:border-slate-700 dark:bg-slate-900">
-          <div className="border-b border-slate-200 px-4 py-3 dark:border-slate-700">
-            <p className="text-xs font-bold uppercase tracking-[0.16em] text-teal-700 dark:text-teal-300">
+
+      <div className="space-y-4 p-4 sm:p-5">
+        <div className="flex items-center justify-between gap-3">
+          <div>
+            <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-teal-700 dark:text-teal-300">
               China Supply Radar
             </p>
-            <h3 className="mt-1 text-base font-bold text-slate-950 dark:text-white">
-              Inventory Risk Dashboard
+            <h3 className="text-base font-bold text-slate-950 dark:text-white">
+              Inventory Risk &amp; Reorder Queue
             </h3>
           </div>
-          <div className="space-y-3 p-4">
-            <div className="flex items-center justify-between rounded-md bg-slate-50 px-3 py-2 dark:bg-slate-800">
-              <span className="text-sm text-slate-600 dark:text-slate-300">
-                Sales Velocity
-              </span>
-              <span className="text-sm font-bold text-slate-950 dark:text-white">
-                42 units/day
-              </span>
-            </div>
-            <div className="flex items-center justify-between rounded-md bg-slate-50 px-3 py-2 dark:bg-slate-800">
-              <span className="text-sm text-slate-600 dark:text-slate-300">
-                Reorder Queue
-              </span>
-              <span className="text-sm font-bold text-teal-700 dark:text-teal-300">
-                7 products
-              </span>
-            </div>
-            <div className="rounded-md bg-teal-50 p-3 dark:bg-teal-950/40">
-              <div className="flex items-center justify-between">
-                <span className="text-sm font-medium text-teal-900 dark:text-teal-100">
-                  Upcoming Stockout
-                </span>
-                <span className="text-xl font-bold text-teal-950 dark:text-teal-100">
-                  29d
-                </span>
-              </div>
-              <div className="mt-3 h-2 overflow-hidden rounded-full bg-teal-100 dark:bg-teal-900">
-                <div className="h-full w-[82%] rounded-full bg-teal-600 dark:bg-teal-300" />
-              </div>
-            </div>
-            <div className="rounded-md border border-amber-200 bg-amber-50 p-3 dark:border-amber-800 dark:bg-amber-950/40">
-              <div className="flex items-center justify-between gap-3">
-                <span className="text-sm font-medium text-amber-950 dark:text-amber-100">
-                  China Holiday Impact
-                </span>
-                <span className="rounded-full bg-amber-200 px-2 py-1 text-xs font-bold uppercase tracking-[0.1em] text-amber-950 dark:bg-amber-800 dark:text-amber-100">
-                  High
-                </span>
-              </div>
-              <p className="mt-2 text-xs leading-5 text-amber-900 dark:text-amber-100">
-                CNY shutdown window may affect production and shipping timing.
-              </p>
-            </div>
+          <span className="shrink-0 rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-1 text-xs font-semibold text-emerald-800 dark:border-emerald-800 dark:bg-emerald-950/50 dark:text-emerald-200">
+            AI Quota: 2 / 2 free
+          </span>
+        </div>
+
+        <div className="grid grid-cols-3 gap-2.5">
+          <div className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-2.5 dark:border-slate-800 dark:bg-slate-950">
+            <p className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
+              At-Risk SKUs
+            </p>
+            <p className="mt-1 text-lg font-bold text-rose-700 dark:text-rose-300">
+              2
+            </p>
           </div>
-          <div className="border-t border-slate-200 px-4 py-3 dark:border-slate-700">
-            <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">
-              Illustrative Shopify planning view — sample data, not a customer result
+          <div className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-2.5 dark:border-slate-800 dark:bg-slate-950">
+            <p className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
+              Earliest Stockout
+            </p>
+            <p className="mt-1 text-lg font-bold text-slate-950 dark:text-white">
+              29 days
+            </p>
+          </div>
+          <div className="rounded-lg border border-amber-200 bg-amber-50/70 px-3 py-2.5 dark:border-amber-800/70 dark:bg-amber-950/30">
+            <p className="text-[11px] font-medium text-amber-900 dark:text-amber-200">
+              Next Cutoff
+            </p>
+            <p className="mt-1 text-lg font-bold text-amber-950 dark:text-amber-100">
+              Feb 6 CNY
             </p>
           </div>
         </div>
+
+        <div className="overflow-hidden rounded-lg border border-slate-200 dark:border-slate-800">
+          <div className="grid grid-cols-[1.5fr_0.8fr_0.8fr_0.9fr] gap-2 border-b border-slate-200 bg-slate-50 px-3 py-2 text-[11px] font-semibold uppercase tracking-wide text-slate-500 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-400">
+            <span>SKU</span>
+            <span>Cover</span>
+            <span>Reorder</span>
+            <span className="text-right">Status</span>
+          </div>
+          <div className="divide-y divide-slate-200 text-xs dark:divide-slate-800">
+            {previewRows.map((row) => (
+              <div
+                key={row.sku}
+                className="grid grid-cols-[1.5fr_0.8fr_0.8fr_0.9fr] items-center gap-2 px-3 py-2.5"
+              >
+                <span className="truncate font-semibold text-slate-900 dark:text-slate-100">
+                  {row.sku}
+                </span>
+                <span className="text-slate-600 dark:text-slate-300">
+                  {row.cover}
+                </span>
+                <span className="font-medium text-slate-800 dark:text-slate-200">
+                  {row.reorderBy}
+                </span>
+                <span className="text-right">
+                  <span
+                    className={`inline-block whitespace-nowrap rounded-full px-2 py-0.5 text-[11px] font-semibold ${row.badgeClass}`}
+                  >
+                    {row.risk}
+                  </span>
+                </span>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div className="rounded-lg border border-teal-200 bg-teal-50/70 p-3 dark:border-teal-800 dark:bg-teal-950/40">
+          <div className="flex items-center justify-between gap-2">
+            <span className="text-xs font-bold text-teal-900 dark:text-teal-200">
+              AI Supply Chain Copilot
+            </span>
+            <span className="rounded-full bg-white px-2 py-0.5 text-[10px] font-semibold text-teal-800 ring-1 ring-teal-200 dark:bg-slate-900 dark:text-teal-300 dark:ring-teal-800">
+              Zero customer PII
+            </span>
+          </div>
+          <p className="mt-1.5 text-xs leading-5 text-teal-950 dark:text-teal-100">
+            Place PO for <strong>Travel Adapter (US)</strong> before Jan 10 — normal 28-day lead time collides with the Feb 6 Guangdong CNY shutdown.
+          </p>
+        </div>
+
+        <p className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
+          Illustrative Shopify planning view — sample data, not a customer result.
+        </p>
       </div>
     </div>
   );
@@ -285,60 +351,76 @@ export default function Home() {
         </nav>
       </header>
 
-      <section className="mx-auto grid max-w-6xl items-center gap-8 px-5 py-9 sm:py-10 lg:grid-cols-[1.02fr_0.98fr] lg:py-11">
+      <section className="mx-auto grid max-w-6xl items-center gap-8 px-5 py-7 sm:py-8 lg:grid-cols-[1.02fr_0.98fr] lg:py-9">
         <div className="min-w-0">
-          <p className="mb-3 inline-flex rounded-full border border-teal-200 bg-teal-50 px-3 py-1 text-sm font-semibold text-teal-800 dark:border-teal-800 dark:bg-teal-950/60 dark:text-teal-200">
+          <p className="mb-3 inline-flex rounded-full border border-teal-200 bg-teal-50 px-3 py-1 text-xs font-semibold text-teal-800 dark:border-teal-800 dark:bg-teal-950/60 dark:text-teal-200">
             Built for Shopify brands sourcing from China · 2027 CNY Ready
           </p>
-          <h1 className="max-w-3xl break-words text-4xl font-bold leading-tight text-slate-950 dark:text-white sm:text-5xl lg:text-[3.15rem]">
+          <h1 className="max-w-3xl break-words text-4xl font-bold leading-tight text-slate-950 dark:text-white sm:text-5xl lg:text-[2.95rem]">
             Stop Q1 China stockouts — free for up to 50 Shopify SKUs.
           </h1>
-          <p className="mt-4 max-w-2xl text-xl font-semibold leading-snug text-slate-800 dark:text-slate-100 sm:text-2xl">
+          <p className="mt-3 max-w-2xl text-lg font-semibold leading-snug text-slate-800 dark:text-slate-100 sm:text-xl">
             Deterministic stock coverage, 2027 Chinese New Year cutoff alerts, and
             a PII-free AI Reorder Copilot — with zero GMV tax.
           </p>
-          <p className="mt-4 max-w-2xl text-base leading-7 text-slate-600 dark:text-slate-300 sm:text-lg">
+          <p className="mt-3 max-w-2xl text-base leading-7 text-slate-600 dark:text-slate-300">
             Free forever up to 50 active SKUs &amp; 5 suppliers (2 AI checks/mo).
             Upgrade to AI Pro at $9.99/mo (300 SKUs) or AI Business at $29.99/mo
             (unlimited SKUs) — flat monthly pricing as you grow.
           </p>
-          <div className="mt-6 flex flex-col gap-3 sm:flex-row">
+          <div className="mt-5 flex flex-wrap gap-3">
             <TrackedLink
               href={withUtm(growthLinks.shopifyInstallUrl, "website_hero")}
               buttonName="shopify_install"
               eventSource="website"
-              className="inline-flex min-h-12 items-center justify-center rounded-md bg-teal-600 px-6 py-3 text-base font-semibold text-white shadow-lg shadow-teal-600/20 hover:bg-teal-700"
+              className="inline-flex min-h-11 items-center justify-center whitespace-nowrap rounded-md bg-teal-600 px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-teal-600/20 hover:bg-teal-700 sm:text-base"
             >
-              Install Free on Shopify (50 SKUs)
+              Install Free on Shopify
             </TrackedLink>
-            <TrackedLink
-              href={withUtm(growthLinks.chromeInstallUrl, "website")}
-              buttonName="chrome_install"
-              eventSource="website"
-              className="inline-flex min-h-12 items-center justify-center rounded-md border border-slate-300 bg-white px-6 py-3 text-base font-semibold text-slate-900 hover:border-slate-400 dark:border-slate-700 dark:bg-slate-900 dark:text-white dark:hover:border-slate-500"
+            <Link
+              href="/pricing/"
+              className="inline-flex min-h-11 items-center justify-center whitespace-nowrap rounded-md border border-slate-300 bg-white px-5 py-2.5 text-sm font-semibold text-slate-900 hover:border-slate-400 dark:border-slate-700 dark:bg-slate-900 dark:text-white dark:hover:border-slate-500 sm:text-base"
             >
-              Add Free Chrome Extension
-            </TrackedLink>
+              Compare Plans ($0–$29.99)
+            </Link>
           </div>
-          <p className="mt-3 text-sm font-semibold text-slate-600 dark:text-slate-300">
-            Live on the Shopify App Store &amp; Chrome Web Store ({chromeStoreStatusText}). No trial cliff — confirm actual factory schedules with your supplier.
+          <p className="mt-3 text-xs font-medium text-slate-600 dark:text-slate-300 sm:text-sm">
+            Live on the Shopify App Store &amp; Chrome Web Store. No trial cliff — confirm factory schedules with your supplier.
           </p>
-          <p className="mt-4 text-sm leading-6 text-slate-600 dark:text-slate-300">
-            Unsure where to start? <TrackedLink href="/reorder-review/" buttonName="reorder_review_start" eventSource="homepage" className="font-semibold text-teal-700 underline underline-offset-4 dark:text-teal-300">Request a free one-SKU reorder review</TrackedLink>. No installation required.
-          </p>
-          <div className="mt-5 grid gap-x-6 gap-y-2 sm:grid-cols-3">
+          <div className="mt-4 grid gap-x-5 gap-y-2 sm:grid-cols-3">
             {trustPoints.map((point) => (
               <div
                 key={point}
-                className="flex items-center gap-2 text-sm font-medium text-slate-700 dark:text-slate-300"
+                className="flex items-center gap-1.5 text-sm font-medium text-slate-700 dark:text-slate-300"
               >
                 <span className="text-sm font-bold text-teal-600 dark:text-teal-300">
                   ✓
                 </span>
-                {point}
+                <span>{point}</span>
               </div>
             ))}
           </div>
+          <p className="mt-4 text-xs leading-5 text-slate-500 dark:text-slate-400 sm:text-sm">
+            Also available as a{" "}
+            <TrackedLink
+              href={withUtm(growthLinks.chromeInstallUrl, "website_hero_secondary")}
+              buttonName="chrome_install"
+              eventSource="website"
+              className="font-semibold text-teal-700 underline underline-offset-4 dark:text-teal-300"
+            >
+              free Chrome Extension
+            </TrackedLink>{" "}
+            ({chromeStoreStatusText}) or{" "}
+            <TrackedLink
+              href="/tools/holiday-calculator/"
+              buttonName="cny_calculator_hero"
+              eventSource="homepage"
+              className="font-semibold text-teal-700 underline underline-offset-4 dark:text-teal-300"
+            >
+              free 2027 CNY calculator
+            </TrackedLink>
+            .
+          </p>
         </div>
         <ProductPreview />
       </section>
@@ -358,7 +440,7 @@ export default function Home() {
               <p className="text-lg font-bold text-slate-950 dark:text-white">
                 Bamboo cutting boards may stock out before the next supplier shipment.
               </p>
-              <span className="w-fit rounded-full bg-rose-50 px-3 py-1 text-xs font-semibold uppercase tracking-[0.12em] text-rose-700 dark:bg-rose-950/60 dark:text-rose-200">
+              <span className="w-fit shrink-0 whitespace-nowrap rounded-full bg-rose-50 px-3 py-1 text-xs font-semibold uppercase tracking-[0.12em] text-rose-700 dark:bg-rose-950/60 dark:text-rose-200">
                 High risk
               </span>
             </div>
@@ -366,7 +448,7 @@ export default function Home() {
               {scenarioMetrics.map(([label, value]) => (
                 <div
                   key={label}
-                  className="rounded-md bg-white p-4 dark:bg-slate-900"
+                  className="flex flex-col justify-between rounded-md bg-white p-4 dark:bg-slate-900"
                 >
                   <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
                     {label}
@@ -564,21 +646,29 @@ export default function Home() {
       </section>
 
       <section className="px-5 py-16">
-        <div className="mx-auto max-w-4xl rounded-lg bg-slate-950 px-6 py-10 text-center text-white dark:bg-teal-500 dark:text-slate-950">
+        <div className="mx-auto max-w-4xl rounded-xl bg-slate-950 px-6 py-10 text-center text-white dark:bg-teal-950/70">
           <h2 className="text-3xl font-bold">
-            Stop guessing your China reorder timing.
+            Stop guessing your 2027 China reorder timing.
           </h2>
-          <p className="mt-4 text-lg text-slate-300 dark:text-slate-900">
-            Start with inventory risk visibility and China holiday impact.
+          <p className="mt-4 text-lg text-slate-300">
+            Free forever on Shopify for up to 50 SKUs &amp; 5 suppliers. Flat $9.99/mo AI Pro with zero GMV tax.
           </p>
-          <TrackedLink
-            href={withUtm(growthLinks.chromeInstallUrl, "website")}
-            buttonName="chrome_install"
-            eventSource="website"
-            className="mt-8 inline-flex min-h-12 items-center justify-center rounded-md bg-teal-500 px-6 py-3 text-base font-semibold text-slate-950 hover:bg-teal-400 dark:bg-slate-950 dark:text-white dark:hover:bg-slate-800"
-          >
-            Add to Chrome — Free
-          </TrackedLink>
+          <div className="mt-8 flex flex-wrap justify-center gap-3">
+            <TrackedLink
+              href={withUtm(growthLinks.shopifyInstallUrl, "website_footer_cta")}
+              buttonName="shopify_install"
+              eventSource="website"
+              className="inline-flex min-h-12 items-center justify-center whitespace-nowrap rounded-md bg-teal-500 px-6 py-3 text-base font-semibold text-slate-950 hover:bg-teal-400"
+            >
+              Install Free on Shopify (50 SKUs)
+            </TrackedLink>
+            <Link
+              href="/pricing/"
+              className="inline-flex min-h-12 items-center justify-center whitespace-nowrap rounded-md border border-slate-600 px-6 py-3 text-base font-semibold text-white hover:border-slate-400"
+            >
+              View 3 Flat Plans
+            </Link>
+          </div>
         </div>
       </section>
 
@@ -605,23 +695,32 @@ export default function Home() {
             </p>
           </div>
           <div className="flex flex-wrap gap-4 text-sm font-medium text-slate-600 dark:text-slate-300">
-            <a href={`mailto:${siteConfig.supportEmail}`} className="hover:text-slate-950 dark:hover:text-white">
-              Contact email
+            <a href={siteConfig.shopifyAppUrl} className="font-semibold text-teal-700 hover:text-teal-900 dark:text-teal-300 dark:hover:text-white">
+              Shopify App Store
             </a>
-            <Link href="/privacy" className="hover:text-slate-950 dark:hover:text-white">
-              Privacy Policy
-            </Link>
-            <Link href="/terms" className="hover:text-slate-950 dark:hover:text-white">
-              Terms of Service
-            </Link>
-            <Link href="/support" className="hover:text-slate-950 dark:hover:text-white">
-              Support
-            </Link>
-            <Link href="/pricing" className="hover:text-slate-950 dark:hover:text-white">
+            <Link href="/pricing/" className="hover:text-slate-950 dark:hover:text-white">
               Pricing
+            </Link>
+            <Link href="/stocky-alternative/" className="hover:text-slate-950 dark:hover:text-white">
+              Stocky Alternative
+            </Link>
+            <Link href="/chinese-new-year-2027-shopify-inventory-checklist/" className="hover:text-slate-950 dark:hover:text-white">
+              2027 CNY Guide
             </Link>
             <a href={siteConfig.chromeStoreUrl} className="hover:text-slate-950 dark:hover:text-white">
               Chrome Web Store
+            </a>
+            <Link href="/privacy/" className="hover:text-slate-950 dark:hover:text-white">
+              Privacy Policy
+            </Link>
+            <Link href="/terms/" className="hover:text-slate-950 dark:hover:text-white">
+              Terms of Service
+            </Link>
+            <Link href="/support/" className="hover:text-slate-950 dark:hover:text-white">
+              Support
+            </Link>
+            <a href={`mailto:${siteConfig.supportEmail}`} className="hover:text-slate-950 dark:hover:text-white">
+              Contact email
             </a>
           </div>
         </div>
