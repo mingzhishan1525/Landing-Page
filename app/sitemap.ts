@@ -11,6 +11,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/pricing",
     "/shopify",
     "/stocky-alternative",
+    "/inventory-planner-alternative",
     "/chinese-new-year-2027-shopify-inventory-checklist",
     "/tools/holiday-calculator",
   ]);
@@ -21,6 +22,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/pricing",
     "/shopify",
     "/stocky-alternative",
+    "/inventory-planner-alternative",
     "/chinese-new-year-2027-shopify-inventory-checklist",
     "/reorder-review",
     "/privacy",

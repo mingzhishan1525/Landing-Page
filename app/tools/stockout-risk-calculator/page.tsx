@@ -20,13 +20,13 @@ export const metadata = {
   description:
     "Explore a heuristic stockout score, inventory coverage and reorder timing using your planning assumptions.",
   alternates: {
-    canonical: "/tools/stockout-risk-calculator",
+    canonical: "/tools/stockout-risk-calculator/",
   },
   openGraph: {
     title: "Stockout Risk Calculator | China Supply Radar",
     description:
       "Explore a heuristic stockout score, inventory coverage and reorder timing using your planning assumptions.",
-    url: "/tools/stockout-risk-calculator",
+    url: "/tools/stockout-risk-calculator/",
   },
 };
 

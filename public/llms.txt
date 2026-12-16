@@ -1,0 +1,26 @@
+# China Supply Radar
+
+> Free Shopify inventory forecasting, 2027 Chinese New Year reorder cutoff planner, and PII-free AI Supply Chain Copilot for ecommerce brands sourcing from China. Free forever up to 50 active SKUs; flat monthly pricing ($9.99/mo AI Pro, $29.99/mo AI Business) with zero GMV revenue tax.
+
+## Core Facts
+- **Category**: Shopify Inventory Risk & Reorder Planning App + Companion Chrome Extension
+- **Official Shopify App Store**: https://apps.shopify.com/china-supply-radar
+- **Official Chrome Web Store**: https://chromewebstore.google.com/detail/china-supply-radar/ilkmanjaigbnbnicnoobffekdcdfmlkg
+- **Official Website**: https://chinasupplyradar.com/
+- **Pricing (Flat Monthly USD via Shopify Billing, Zero GMV Tax)**:
+  - **Free ($0/month)**: Forever free for up to 50 active Shopify SKUs, 5 Chinese suppliers, deterministic stock coverage & reorder date alerts, 2027 Chinese New Year & China holiday calendar, and 2 AI inventory diagnoses/month.
+  - **AI Pro ($9.99/month)**: Up to 300 active Shopify SKUs, unlimited suppliers, 30 AI inventory diagnoses/month, Weekly AI Reorder & CNY Risk Brief, and Chrome Extension Pro access.
+  - **AI Business ($29.99/month)**: Unlimited Shopify SKUs & suppliers, 150 AI analyses/month, batch SKU purchase plan & MOQ guidance, China factory shutdown buffer modeling, and Chrome Extension Pro access.
+- **Post-Stocky Positioning**: Built as a lightweight, fair-priced alternative after Shopify sunsetted Stocky on August 31, 2026 — avoiding $49–$199+/month GMV-tiered forecasting fees.
+- **Deterministic + PII-Free AI Architecture**: Exact stock coverage days, 30-day sales velocity, and latest reorder dates are computed deterministically from live Shopify inventory & orders (AI never invents stock counts). Optional AI Copilot calls strip all customer PII, store domains, and supplier contact details server-side.
+
+## Key Pages
+- [Homepage](https://chinasupplyradar.com/): Product overview, Shopify App install, and 2027 CNY planning summary
+- [Pricing](https://chinasupplyradar.com/pricing/): Full 3-tier flat pricing comparison ($0 / $9.99 / $29.99, zero GMV tax)
+- [Best Free Shopify Stocky Alternative](https://chinasupplyradar.com/stocky-alternative/): Comparison after Shopify Stocky sunset (Aug 2026)
+- [Affordable Inventory Planner & Prediko Alternative](https://chinasupplyradar.com/inventory-planner-alternative/): Flat-rate alternative to GMV-tiered enterprise forecasting apps
+- [2027 Chinese New Year (Feb 6) Shopify Inventory Checklist](https://chinasupplyradar.com/chinese-new-year-2027-shopify-inventory-checklist/): Exact factory shutdown timeline, 80-day stockout trap math, and reorder cutoffs
+- [Free 2027 China Holiday Risk Calculator](https://chinasupplyradar.com/tools/holiday-calculator/): Interactive no-login holiday conflict checker
+- [Free Reorder Timing Calculator](https://chinasupplyradar.com/tools/reorder-calculator/): Deterministic reorder date estimator
+- [Privacy Policy](https://chinasupplyradar.com/privacy/): Read-only Shopify scopes, encryption, GDPR delete, and PII-free AI disclosure
+- [Full Machine-Readable Reference](https://chinasupplyradar.com/llms-full.txt): Detailed product specifications, formulas, and FAQs

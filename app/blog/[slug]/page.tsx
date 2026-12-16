@@ -27,12 +27,12 @@ export async function generateMetadata({
     title: article.metaTitle,
     description: article.metaDescription,
     alternates: {
-      canonical: `/blog/${article.slug}`,
+      canonical: `/blog/${article.slug}/`,
     },
     openGraph: {
       title: article.metaTitle,
       description: article.metaDescription,
-      url: `/blog/${article.slug}`,
+      url: `/blog/${article.slug}/`,
     },
   };
 }

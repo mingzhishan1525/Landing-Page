@@ -677,6 +677,7 @@ export default function Home() {
         <p className="mt-4 text-slate-600 dark:text-slate-300">Start with stock coverage, plan around the Feb 6, 2027 Chinese New Year shutdown, or compare post-Stocky Shopify forecasting tools.</p>
         <ul className="mt-6 grid gap-4 sm:grid-cols-3">
           <li><Link className="font-semibold text-teal-700 underline dark:text-teal-300" href="/stocky-alternative/">Best Free Shopify Stocky Alternative (No GMV Tax)</Link></li>
+          <li><Link className="font-semibold text-teal-700 underline dark:text-teal-300" href="/inventory-planner-alternative/">Inventory Planner &amp; Prediko Alternative ($9.99 Flat)</Link></li>
           <li><Link className="font-semibold text-teal-700 underline dark:text-teal-300" href="/chinese-new-year-2027-shopify-inventory-checklist/">2027 Chinese New Year (Feb 6) Reorder Cutoff Checklist</Link></li>
           <li><Link className="underline" href="/tools/holiday-calculator/">Free 2027 China Holiday Risk Calculator</Link></li>
           <li><Link className="underline" href="/blog/calculate-reorder-window/">Calculate your reorder window</Link></li>
@@ -703,6 +704,9 @@ export default function Home() {
             </Link>
             <Link href="/stocky-alternative/" className="hover:text-slate-950 dark:hover:text-white">
               Stocky Alternative
+            </Link>
+            <Link href="/inventory-planner-alternative/" className="hover:text-slate-950 dark:hover:text-white">
+              Inventory Planner Alternative
             </Link>
             <Link href="/chinese-new-year-2027-shopify-inventory-checklist/" className="hover:text-slate-950 dark:hover:text-white">
               2027 CNY Guide

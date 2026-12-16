@@ -23,13 +23,13 @@ export const metadata = {
   description:
     "Calculate days until stockout, reorder date, inventory cover days, and reorder risk.",
   alternates: {
-    canonical: "/tools/reorder-calculator",
+    canonical: "/tools/reorder-calculator/",
   },
   openGraph: {
     title: "Reorder Calculator | China Supply Radar",
     description:
       "Calculate days until stockout, reorder date, inventory cover days, and reorder risk.",
-    url: "/tools/reorder-calculator",
+    url: "/tools/reorder-calculator/",
   },
 };
 

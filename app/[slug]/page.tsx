@@ -23,6 +23,10 @@ export async function generateMetadata({
   return {
     title: article.metaTitle,
     description: article.metaDescription,
+    robots: {
+      index: false,
+      follow: true,
+    },
     alternates: {
       canonical: `/blog/${article.slug}/`,
     },
