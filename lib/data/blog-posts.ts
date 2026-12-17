@@ -4,6 +4,7 @@ export type SeoArticle = {
   metaTitle: string;
   metaDescription: string;
   intro: string;
+  datePublished: string;
   keyDates: string[];
   riskLevel: "Low" | "Medium" | "High";
   recommendedOrderDeadline: string;
@@ -21,6 +22,7 @@ export const seoArticles: SeoArticle[] = [
       "Plan reorder deadlines, supplier buffers, and stockout prevention before Chinese New Year 2027 factory shutdowns.",
     intro:
       "Chinese New Year 2027 is the most important supply risk window for ecommerce sellers sourcing from China.",
+    datePublished: "2026-06-14",
     keyDates: ["Holiday starts: 2027-02-06", "Estimated shutdown window: 2027-02-06 to 2027-02-20"],
     riskLevel: "High",
     recommendedOrderDeadline: "2027-01-01 for many standard ecommerce replenishment orders.",
@@ -54,6 +56,7 @@ export const seoArticles: SeoArticle[] = [
       "Prepare ecommerce reorder timing and supplier buffers before China National Day 2026.",
     intro:
       "National Day 2026 can create production, communication, and domestic logistics delays for China sourcing teams.",
+    datePublished: "2026-06-14",
     keyDates: ["Holiday starts: 2026-10-01", "Typical holiday window: 2026-10-01 to 2026-10-07"],
     riskLevel: "High",
     recommendedOrderDeadline: "2026-09-01 for products with long supplier lead times.",
@@ -87,6 +90,7 @@ export const seoArticles: SeoArticle[] = [
       "Track 2027 China holidays that may affect factories, reorder timing, and ecommerce inventory risk.",
     intro:
       "A China holiday calendar helps ecommerce teams plan reorder timing before factory slowdowns begin.",
+    datePublished: "2026-06-14",
     keyDates: ["Chinese New Year: 2027-02-06", "Labor Day: 2027-05-01", "Dragon Boat Festival: 2027-06-09"],
     riskLevel: "High",
     recommendedOrderDeadline: "Review reorder windows 45-60 days before major holiday periods.",
@@ -119,6 +123,7 @@ export const seoArticles: SeoArticle[] = [
       "Understand China factory shutdown periods and how to protect ecommerce inventory from supplier delays.",
     intro:
       "Factory shutdown risk is not only about the official holiday dates. Slowdowns can start earlier and recovery can take time.",
+    datePublished: "2026-06-14",
     keyDates: ["Chinese New Year shutdowns often begin before official dates", "Golden Week can interrupt production and logistics"],
     riskLevel: "High",
     recommendedOrderDeadline: "Use supplier lead time plus a 14-21 day holiday buffer.",
@@ -152,6 +157,7 @@ export const seoArticles: SeoArticle[] = [
       "Plan Shopify inventory and reorder timing before Chinese New Year supplier delays create stockout risk.",
     intro:
       "Shopify sellers need to connect sales velocity, inventory cover, and supplier lead time before Chinese New Year.",
+    datePublished: "2026-06-14",
     keyDates: ["Chinese New Year 2027 starts: 2027-02-06"],
     riskLevel: "High",
     recommendedOrderDeadline: "Review reorder queues at least 45 days before the holiday starts.",
@@ -184,6 +190,7 @@ export const seoArticles: SeoArticle[] = [
       "Avoid Amazon stockouts caused by Chinese New Year factory delays and long replenishment lead times.",
     intro:
       "Amazon sellers sourcing from China need to plan supplier purchase orders before factory slowdowns begin.",
+    datePublished: "2026-06-14",
     keyDates: ["Chinese New Year 2027 starts: 2027-02-06"],
     riskLevel: "High",
     recommendedOrderDeadline: "Review supplier orders 60 days before the holiday for long lead-time products.",
@@ -216,6 +223,7 @@ export const seoArticles: SeoArticle[] = [
       "Protect TikTok Shop inventory from Chinese New Year stockouts, supplier delays, and reorder timing mistakes.",
     intro:
       "TikTok Shop demand can move quickly, so sellers need reorder buffers before China holiday slowdowns.",
+    datePublished: "2026-06-14",
     keyDates: ["Chinese New Year 2027 starts: 2027-02-06"],
     riskLevel: "High",
     recommendedOrderDeadline: "Review fast-moving products 45-60 days before the holiday starts.",

@@ -30,6 +30,7 @@ export async function generateMetadata({
       canonical: `/blog/${article.slug}/`,
     },
     openGraph: {
+      type: "article",
       title: article.metaTitle,
       description: article.metaDescription,
       url: `/blog/${article.slug}/`,
@@ -44,6 +45,51 @@ export default async function BlogArticlePage({ params }: BlogArticlePageProps) 
   if (!article) {
     notFound();
   }
+
+  const pageUrl = `https://chinasupplyradar.com/blog/${article.slug}/`;
+  const articleSchema = {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: article.title,
+    description: article.intro,
+    datePublished: article.datePublished,
+    author: {
+      "@type": "Organization",
+      name: "China Supply Radar",
+      url: "https://chinasupplyradar.com/",
+    },
+    publisher: {
+      "@type": "Organization",
+      name: "China Supply Radar",
+      url: "https://chinasupplyradar.com/",
+    },
+    mainEntityOfPage: pageUrl,
+  };
+
+  const breadcrumbSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: "Home",
+        item: "https://chinasupplyradar.com/",
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: "Guides",
+        item: "https://chinasupplyradar.com/blog/",
+      },
+      {
+        "@type": "ListItem",
+        position: 3,
+        name: article.title,
+        item: pageUrl,
+      },
+    ],
+  };
 
   const faqSchema = {
     "@context": "https://schema.org",
@@ -62,8 +108,38 @@ export default async function BlogArticlePage({ params }: BlogArticlePageProps) 
     <main className="min-h-screen bg-slate-50 px-5 py-14 text-slate-950 dark:bg-slate-950 dark:text-white">
       <script
         type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+      />
+      <script
+        type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
+      <nav
+        aria-label="Breadcrumb"
+        className="mx-auto mb-8 max-w-4xl text-sm text-slate-600 dark:text-slate-300"
+      >
+        <ol className="flex flex-wrap items-center gap-2">
+          <li>
+            <Link href="/" className="hover:text-teal-700 dark:hover:text-teal-300">
+              Home
+            </Link>
+          </li>
+          <li aria-hidden="true">/</li>
+          <li>
+            <Link href="/blog/" className="hover:text-teal-700 dark:hover:text-teal-300">
+              Guides
+            </Link>
+          </li>
+          <li aria-hidden="true">/</li>
+          <li aria-current="page" className="font-semibold text-slate-900 dark:text-white">
+            {article.title}
+          </li>
+        </ol>
+      </nav>
       <article className="mx-auto max-w-4xl">
         <p className="text-sm font-bold uppercase tracking-[0.18em] text-teal-700 dark:text-teal-300">
           China Supply Risk Guide
