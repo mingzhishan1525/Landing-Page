@@ -20,6 +20,15 @@ Following Shopify's sunset of Stocky on August 31, 2026, many small and mid-size
 - Free China Holiday Risk Calculator: https://chinasupplyradar.com/tools/holiday-calculator/
 - Support Email: support@chinasupplyradar.com
 
+## 2a. China Holiday & Sourcing Guides
+- [Chinese New Year 2027 Supply Chain Planning Guide](https://chinasupplyradar.com/blog/chinese-new-year-2027/): Reorder deadlines, supplier buffers, and stockout prevention before Chinese New Year 2027 factory shutdowns.
+- [China National Day 2026 Reorder Planning Guide](https://chinasupplyradar.com/blog/china-national-day-2026/): Reorder timing and supplier buffers before China National Day 2026.
+- [China Holiday Calendar 2027 for Ecommerce Sellers](https://chinasupplyradar.com/blog/china-holiday-calendar-2027/): 2027 China holidays that may affect factories, reorder timing, and ecommerce inventory risk.
+- [China Factory Shutdown Guide for Ecommerce Reorders](https://chinasupplyradar.com/blog/china-factory-shutdown-guide/): How China factory shutdown periods can affect ecommerce inventory and supplier lead times.
+- [Shopify Chinese New Year Inventory Planning Guide](https://chinasupplyradar.com/blog/shopify-chinese-new-year-guide/): Shopify inventory and reorder timing before Chinese New Year supplier delays create stockout risk.
+- [Amazon Chinese New Year Reorder Planning Guide](https://chinasupplyradar.com/blog/amazon-chinese-new-year-guide/): Amazon reorder planning for Chinese New Year factory delays and long replenishment lead times.
+- [TikTok Shop Chinese New Year Stockout Guide](https://chinasupplyradar.com/blog/tiktok-shop-chinese-new-year-guide/): TikTok Shop inventory planning for Chinese New Year seller delays and reorder timing mistakes.
+
 ## 3. Pricing & Entitlements (Flat USD Monthly Billing via Shopify — Zero GMV Tax)
 1. **Free ($0/month — Free Forever, No Trial Cliff)**
    - Up to 50 active Shopify SKUs

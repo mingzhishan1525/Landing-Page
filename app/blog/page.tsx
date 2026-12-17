@@ -1,17 +1,73 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 
 import { seoArticles } from "../../lib/data/blog-posts";
 
-export const metadata = {
+const blogTitle = "Inventory & Sourcing Guides | China Supply Radar";
+const blogDescription =
+  "Practical guides to Shopify inventory planning, supplier lead times, reorder timing, and China holiday risk.";
+
+export const metadata: Metadata = {
   alternates: { canonical: "/blog/" },
-  title: "Blog | China Supply Radar",
-  description:
-    "China Supply Radar articles on China supplier delays, reorder timing, and sourcing risk.",
+  title: blogTitle,
+  description: blogDescription,
+  openGraph: {
+    type: "website",
+    title: blogTitle,
+    description: blogDescription,
+    url: "/blog/",
+    siteName: "China Supply Radar",
+    images: [
+      {
+        url: "/og-image.svg",
+        width: 1200,
+        height: 630,
+        alt: "China Supply Radar inventory and sourcing guides preview",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: blogTitle,
+    description: blogDescription,
+    images: ["/og-image.svg"],
+  },
+};
+
+const blogPageUrl = "https://chinasupplyradar.com/blog/";
+const blogSchema = {
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "@id": `${blogPageUrl}#page`,
+  url: blogPageUrl,
+  name: blogTitle,
+  description: blogDescription,
+  inLanguage: "en",
+  isPartOf: {
+    "@type": "WebSite",
+    name: "China Supply Radar",
+    url: "https://chinasupplyradar.com/",
+  },
+  mainEntity: {
+    "@type": "ItemList",
+    name: "China Holiday & Sourcing Guides",
+    numberOfItems: seoArticles.length,
+    itemListElement: seoArticles.map((article, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: article.title,
+      url: `https://chinasupplyradar.com/blog/${article.slug}/`,
+    })),
+  },
 };
 
 export default function BlogPage() {
   return (
     <main className="min-h-screen bg-slate-50 text-slate-950 dark:bg-slate-950 dark:text-white">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(blogSchema) }}
+      />
       <header className="border-b border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-950">
         <nav className="mx-auto flex max-w-4xl items-center justify-between px-5 py-4">
           <Link href="/" className="text-base font-bold text-slate-950 dark:text-white">
