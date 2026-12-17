@@ -231,6 +231,12 @@ export default function InventoryPlannerAlternativePage() {
               Install China Supply Radar Free
             </TrackedLink>
             <Link
+              href="/fabrikator-alternative/"
+              className="inline-flex min-h-12 items-center justify-center whitespace-nowrap rounded-md border border-slate-600 px-6 py-3 text-base font-semibold text-white hover:border-slate-400"
+            >
+              Compare Fabrikatör Alternative
+            </Link>
+            <Link
               href="/chinese-new-year-2027-shopify-inventory-checklist/"
               className="inline-flex min-h-12 items-center justify-center whitespace-nowrap rounded-md border border-slate-600 px-6 py-3 text-base font-semibold text-white hover:border-slate-400"
             >

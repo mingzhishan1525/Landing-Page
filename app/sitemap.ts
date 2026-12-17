@@ -12,11 +12,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/shopify",
     "/stocky-alternative",
     "/inventory-planner-alternative",
+    "/fabrikator-alternative",
     "/chinese-new-year-2027-shopify-inventory-checklist",
     "/chinese-new-year-2027-shopify-reorder-dates",
     "/tools/holiday-calculator",
   ]);
-  const lastModified = new Date("2026-12-16T00:00:00.000Z");
+  const lastModified = new Date("2026-12-17T00:00:00.000Z");
 
   return [
     "",
@@ -24,6 +25,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/shopify",
     "/stocky-alternative",
     "/inventory-planner-alternative",
+    "/fabrikator-alternative",
     "/chinese-new-year-2027-shopify-inventory-checklist",
     "/chinese-new-year-2027-shopify-reorder-dates",
     "/reorder-review",
