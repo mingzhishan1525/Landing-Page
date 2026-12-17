@@ -1,5 +1,7 @@
 import Link from "next/link";
 
+import { seoArticles } from "../../lib/data/blog-posts";
+
 export const metadata = {
   alternates: { canonical: "/blog/" },
   title: "Blog | China Supply Radar",
@@ -110,6 +112,35 @@ export default function BlogPage() {
                 When to choose a lightweight flat-rate China reorder planner instead of a $99+/mo backorder and PO suite.
               </p>
             </div>
+          </div>
+        </section>
+
+        <section className="mt-14">
+          <h2 className="text-xs font-bold uppercase tracking-[0.16em] text-teal-700 dark:text-teal-300">
+            China Holiday &amp; Sourcing Guides
+          </h2>
+          <p className="mt-3 text-sm leading-6 text-slate-600 dark:text-slate-300">
+            Holiday calendars, factory shutdowns, and marketplace-specific reorder planning.
+          </p>
+          <div className="mt-4 grid gap-4 sm:grid-cols-2">
+            {seoArticles.map((article) => (
+              <div
+                key={article.slug}
+                className="rounded-xl border border-slate-200 bg-white p-5 dark:border-slate-700 dark:bg-slate-900"
+              >
+                <h3 className="text-lg font-bold">
+                  <Link
+                    href={`/blog/${article.slug}/`}
+                    className="text-teal-700 underline underline-offset-4 dark:text-teal-300"
+                  >
+                    {article.title}
+                  </Link>
+                </h3>
+                <p className="mt-2 text-sm leading-6 text-slate-600 dark:text-slate-300">
+                  {article.metaDescription}
+                </p>
+              </div>
+            ))}
           </div>
         </section>
 
