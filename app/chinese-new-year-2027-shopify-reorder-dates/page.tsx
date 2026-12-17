@@ -311,7 +311,14 @@ export default function Cny2027ReorderDatesPage() {
               <strong>Lock lead times in writing, per SKU.</strong> Ask each
               supplier for three dates: last day they accept a new pre-CNY
               order, last ship date, and expected restart date. Per-SKU, not
-              per-order — factories prioritize differently across lines.
+              per-order — factories prioritize differently across lines (see our{" "}
+              <Link
+                href="/shopify-supplier-lead-time-tracking/"
+                className="font-semibold text-teal-700 underline underline-offset-4 dark:text-teal-300"
+              >
+                Shopify supplier lead-time tracking guide
+              </Link>{" "}
+              for how to measure order-to-receipt worst-case lead times).
             </li>
             <li>
               <strong>Rank by shortfall, then decide per item.</strong> Negative

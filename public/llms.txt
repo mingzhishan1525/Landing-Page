@@ -22,6 +22,7 @@
 - [Affordable Fabrikatör Alternative](https://chinasupplyradar.com/fabrikator-alternative/): Lightweight flat-rate Shopify reorder & 2027 CNY alternative vs $99+/mo backorder/PO suites
 - [2027 Chinese New Year (Feb 6) Shopify Inventory Checklist](https://chinasupplyradar.com/chinese-new-year-2027-shopify-inventory-checklist/): Exact factory shutdown timeline, 80-day stockout trap math, and reorder cutoffs
 - [Shopify CNY 2027 Reorder Dates: Working Method](https://chinasupplyradar.com/chinese-new-year-2027-shopify-reorder-dates/): Coverage-day formula, worked math, and why supplier last-ship cutoffs bind before static math
+- [Shopify Supplier Lead Time Tracking](https://chinasupplyradar.com/shopify-supplier-lead-time-tracking/): How to measure order-to-receipt lead time per SKU and set reorder triggers on worst realistic shipments
 - [Free 2027 China Holiday Risk Calculator](https://chinasupplyradar.com/tools/holiday-calculator/): Interactive no-login holiday conflict checker
 - [Free Reorder Timing Calculator](https://chinasupplyradar.com/tools/reorder-calculator/): Deterministic reorder date estimator
 - [Privacy Policy](https://chinasupplyradar.com/privacy/): Read-only Shopify scopes, encryption, GDPR delete, and PII-free AI disclosure

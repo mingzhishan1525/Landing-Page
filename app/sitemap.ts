@@ -15,6 +15,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/fabrikator-alternative",
     "/chinese-new-year-2027-shopify-inventory-checklist",
     "/chinese-new-year-2027-shopify-reorder-dates",
+    "/shopify-supplier-lead-time-tracking",
     "/tools/holiday-calculator",
   ]);
   const lastModified = new Date("2026-12-17T00:00:00.000Z");
@@ -28,6 +29,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/fabrikator-alternative",
     "/chinese-new-year-2027-shopify-inventory-checklist",
     "/chinese-new-year-2027-shopify-reorder-dates",
+    "/shopify-supplier-lead-time-tracking",
     "/reorder-review",
     "/privacy",
     "/terms",
