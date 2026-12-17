@@ -34,6 +34,88 @@ export default function BlogPage() {
         <p className="mt-5 text-lg leading-8 text-slate-600 dark:text-slate-300">
           Practical examples for understanding stock coverage, reorder timing, and supplier lead times.
         </p>
+
+        <section className="mt-10">
+          <h2 className="text-xs font-bold uppercase tracking-[0.16em] text-teal-700 dark:text-teal-300">
+            Featured 2027 Guides &amp; Shopify Comparisons
+          </h2>
+          <div className="mt-4 grid gap-4 sm:grid-cols-2">
+            <div className="rounded-xl border border-teal-200 bg-teal-50/50 p-5 dark:border-teal-800 dark:bg-teal-950/30">
+              <h3 className="text-lg font-bold">
+                <Link href="/chinese-new-year-2027-shopify-reorder-dates/" className="text-teal-800 underline underline-offset-4 dark:text-teal-300">
+                  Shopify CNY 2027 Reorder Dates: Beat the Factory Cutoff
+                </Link>
+              </h3>
+              <p className="mt-2 text-sm leading-6 text-slate-700 dark:text-slate-300">
+                Why January factory cutoffs bind before Feb 6, plus worked coverage-day math and 30-day velocity rules.
+              </p>
+            </div>
+            <div className="rounded-xl border border-teal-200 bg-teal-50/50 p-5 dark:border-teal-800 dark:bg-teal-950/30">
+              <h3 className="text-lg font-bold">
+                <Link href="/shopify-supplier-lead-time-tracking/" className="text-teal-800 underline underline-offset-4 dark:text-teal-300">
+                  Shopify Supplier Lead Times: Track Per SKU, Not Per Order
+                </Link>
+              </h3>
+              <p className="mt-2 text-sm leading-6 text-slate-700 dark:text-slate-300">
+                Measure order-to-receipt lead time per supplier and size reorder triggers on worst realistic shipments.
+              </p>
+            </div>
+            <div className="rounded-xl border border-teal-200 bg-teal-50/50 p-5 dark:border-teal-800 dark:bg-teal-950/30">
+              <h3 className="text-lg font-bold">
+                <Link href="/shopify-inventory-app-pricing/" className="text-teal-800 underline underline-offset-4 dark:text-teal-300">
+                  Shopify Inventory App Pricing: Flat Fee vs Revenue Share
+                </Link>
+              </h3>
+              <p className="mt-2 text-sm leading-6 text-slate-700 dark:text-slate-300">
+                How Shopify inventory apps bill across GMV, order, SKU, and flat tiers — and how to model peak-month cost.
+              </p>
+            </div>
+            <div className="rounded-xl border border-teal-200 bg-teal-50/50 p-5 dark:border-teal-800 dark:bg-teal-950/30">
+              <h3 className="text-lg font-bold">
+                <Link href="/chinese-new-year-2027-shopify-inventory-checklist/" className="text-teal-800 underline underline-offset-4 dark:text-teal-300">
+                  2027 Chinese New Year (Feb 6) Shopify Inventory Checklist
+                </Link>
+              </h3>
+              <p className="mt-2 text-sm leading-6 text-slate-700 dark:text-slate-300">
+                Per-SKU pre-CNY worksheet covering factory shutdown dates, 80-day stockout traps, and port buffers.
+              </p>
+            </div>
+            <div className="rounded-xl border border-slate-200 bg-white p-5 dark:border-slate-700 dark:bg-slate-900">
+              <h3 className="text-lg font-bold">
+                <Link href="/stocky-alternative/" className="text-teal-700 underline underline-offset-4 dark:text-teal-300">
+                  Best Free Shopify Stocky Alternative (Post-Aug 2026)
+                </Link>
+              </h3>
+              <p className="mt-2 text-sm leading-6 text-slate-600 dark:text-slate-300">
+                Data export steps, what native Shopify Purchase Orders handle free, and flat-rate forecasting for 50–300+ SKUs.
+              </p>
+            </div>
+            <div className="rounded-xl border border-slate-200 bg-white p-5 dark:border-slate-700 dark:bg-slate-900">
+              <h3 className="text-lg font-bold">
+                <Link href="/inventory-planner-alternative/" className="text-teal-700 underline underline-offset-4 dark:text-teal-300">
+                  Affordable Inventory Planner &amp; Prediko Alternative
+                </Link>
+              </h3>
+              <p className="mt-2 text-sm leading-6 text-slate-600 dark:text-slate-300">
+                Compare deterministic coverage-day math and flat $0–$29.99/mo pricing against GMV-tiered enterprise suites.
+              </p>
+            </div>
+            <div className="rounded-xl border border-slate-200 bg-white p-5 dark:border-slate-700 dark:bg-slate-900 sm:col-span-2">
+              <h3 className="text-lg font-bold">
+                <Link href="/fabrikator-alternative/" className="text-teal-700 underline underline-offset-4 dark:text-teal-300">
+                  Affordable Fabrikatör Alternative for Shopify (Zero GMV Tax)
+                </Link>
+              </h3>
+              <p className="mt-2 text-sm leading-6 text-slate-600 dark:text-slate-300">
+                When to choose a lightweight flat-rate China reorder planner instead of a $99+/mo backorder and PO suite.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <h2 className="mt-14 text-xs font-bold uppercase tracking-[0.16em] text-slate-500 dark:text-slate-400">
+          Worked Reorder Math &amp; Operational Articles
+        </h2>
         <section className="mt-10 rounded-xl border border-slate-200 bg-white p-6 dark:border-slate-700 dark:bg-slate-900"><h2 className="text-2xl font-bold"><Link href="/blog/prioritize-sku-reorders/" className="text-teal-700 underline dark:text-teal-300">Which SKU should you review for reorder first?</Link></h2><p className="mt-4 leading-7">Compare three SKUs by timing, then check incoming orders and assumptions before deciding what to buy.</p></section>
         <section className="mt-10 rounded-xl border border-slate-200 bg-white p-6 dark:border-slate-700 dark:bg-slate-900"><h2 className="text-2xl font-bold"><Link href="/blog/recalculate-reorder-after-delay/" className="text-teal-700 underline dark:text-teal-300">Supplier delayed your order? Recalculate from today’s stock</Link></h2><p className="mt-4 leading-7">Update the stock snapshot and distinguish a new order from a purchase order already in progress.</p></section>
         <section className="mt-10 rounded-xl border border-slate-200 bg-white p-6 dark:border-slate-700 dark:bg-slate-900"><h2 className="text-2xl font-bold"><Link href="/blog/choose-daily-sales-reorder/" className="text-teal-700 underline dark:text-teal-300">Which daily sales number should you use for a reorder calculation?</Link></h2><p className="mt-4 leading-7">Compare ordinary sales, promotions and stockout periods before choosing a demand assumption.</p></section>
