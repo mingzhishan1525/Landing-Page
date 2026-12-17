@@ -1,8 +1,10 @@
 import Link from "next/link";
+import ArticleStructuredData from "../../components/ArticleStructuredData";
 import GuideNextStep from "../../components/GuideNextStep";
+import { createEditorialGuideMetadata } from "../../../lib/data/editorial-guides";
 import styles from "../calculate-reorder-window/article.module.css";
-export const metadata = { title: "Which daily sales number should you use for reordering? | China Supply Radar", description: "Choose a daily sales assumption for reorder planning. Worked examples show how promotions and stockouts change inventory coverage and timing.", alternates: {canonical: "/blog/choose-daily-sales-reorder/"}};
-export default function DailySalesGuide(){return <main className={styles.page}><article className={styles.article}><nav><Link href="/">China Supply Radar</Link><Link href="/blog/">All guides</Link></nav><p className={styles.eyebrow}>INVENTORY PLANNING GUIDE</p>
+export const metadata = createEditorialGuideMetadata("choose-daily-sales-reorder");
+export default function DailySalesGuide(){return <main className={styles.page}><article className={styles.article}><ArticleStructuredData slug="choose-daily-sales-reorder" /><p className={styles.eyebrow}>INVENTORY PLANNING GUIDE</p>
 <h1>{"Which daily sales number should you use for a reorder calculation?"}</h1>
 <p>{"A daily sales average describes a period you have already observed. Before using it to plan your next order, check whether that period resembles the days your remaining stock needs to cover. A promotion, a stockout, or a change in selling channels can make a mathematically correct average a poor planning assumption."}</p>
 <p>{"Start with units for one SKU and a clearly defined period. Keep the stock scope and sales scope consistent. Then compare plausible future rates instead of treating one historical average as a forecast you can rely on without review."}</p>

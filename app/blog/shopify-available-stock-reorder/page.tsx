@@ -1,15 +1,12 @@
 import Link from "next/link";
+import ArticleStructuredData from "../../components/ArticleStructuredData";
 import GuideNextStep from "../../components/GuideNextStep";
+import { createEditorialGuideMetadata } from "../../../lib/data/editorial-guides";
 import styles from "../calculate-reorder-window/article.module.css";
-export const metadata = {
- title: "Which Shopify inventory number should you use for reordering? | China Supply Radar",
- description: "Compare Available, On hand, Committed and Incoming stock before calculating coverage. A worked example shows how double counting changes your reorder window.",
- alternates: { canonical: "/blog/shopify-available-stock-reorder/" },
- openGraph: {title: "Which Shopify inventory number belongs in your reorder calculation?", url: "/blog/shopify-available-stock-reorder/", type: "article"},
-};
+export const metadata = createEditorialGuideMetadata("shopify-available-stock-reorder");
 export default function AvailableStockGuide() { return (
 <main className={styles.page}><article className={styles.article}>
-<nav><Link href="/">China Supply Radar</Link><Link href="/blog/">All guides</Link></nav>
+<ArticleStructuredData slug="shopify-available-stock-reorder" />
 <p className={styles.eyebrow}>INVENTORY PLANNING GUIDE</p>
 <h1>Which Shopify inventory number belongs in your reorder calculation?</h1>
 <p>{"A reorder calculation can be mathematically correct and still start with the wrong stock number. Before dividing inventory by daily demand, decide which units can serve the future orders you are planning for."}</p>

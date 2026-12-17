@@ -1,8 +1,10 @@
 import Link from "next/link";
+import ArticleStructuredData from "../../components/ArticleStructuredData";
 import GuideNextStep from "../../components/GuideNextStep";
+import { createEditorialGuideMetadata } from "../../../lib/data/editorial-guides";
 import styles from "../calculate-reorder-window/article.module.css";
-export const metadata = {title:"Which SKU should you reorder first? | China Supply Radar",description:"Compare stock cover, replenishment time and buffers across three SKUs. A worked example shows why the fewest units need not mean the earliest reorder.",alternates:{canonical:"/blog/prioritize-sku-reorders/"}};
-export default function Guide(){return <main className={styles.page}><article className={styles.article}><nav><Link href="/">China Supply Radar</Link><Link href="/blog/">All guides</Link></nav><p className={styles.eyebrow}>INVENTORY PLANNING GUIDE</p><h1>{"Which SKU should you review for reorder first?"}</h1>
+export const metadata = createEditorialGuideMetadata("prioritize-sku-reorders");
+export default function Guide(){return <main className={styles.page}><article className={styles.article}><ArticleStructuredData slug="prioritize-sku-reorders" /><p className={styles.eyebrow}>INVENTORY PLANNING GUIDE</p><h1>{"Which SKU should you review for reorder first?"}</h1>
 <p>{"The SKU with the fewest units is not necessarily the one that needs attention first. Compare how long each SKU can cover demand with how long its replacement would take. Then check incoming orders and the consequences of a gap before deciding what to buy."}</p>
 <p>{"This is a manual review method, not an automated purchasing rule. It ranks timing questions to investigate; it does not allocate a purchasing budget or calculate order quantities."}</p>
 <h2>{"Put every SKU on the same footing"}</h2>

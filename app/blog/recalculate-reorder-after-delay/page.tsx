@@ -1,8 +1,10 @@
 import Link from "next/link";
+import ArticleStructuredData from "../../components/ArticleStructuredData";
 import GuideNextStep from "../../components/GuideNextStep";
+import { createEditorialGuideMetadata } from "../../../lib/data/editorial-guides";
 import styles from "../calculate-reorder-window/article.module.css";
-export const metadata = {title: "Supplier delay: recalculate your reorder timing | China Supply Radar", description: "Update your stock snapshot after a supplier delay. A worked example separates new orders from purchase orders already in progress.", alternates: {canonical: "/blog/recalculate-reorder-after-delay/"}};
-export default function LeadTimeChangeGuide(){return <main className={styles.page}><article className={styles.article}><nav><Link href="/">China Supply Radar</Link><Link href="/blog/">All guides</Link></nav><p className={styles.eyebrow}>INVENTORY PLANNING GUIDE</p>
+export const metadata = createEditorialGuideMetadata("recalculate-reorder-after-delay");
+export default function LeadTimeChangeGuide(){return <main className={styles.page}><article className={styles.article}><ArticleStructuredData slug="recalculate-reorder-after-delay" /><p className={styles.eyebrow}>INVENTORY PLANNING GUIDE</p>
 <h1>{"Supplier delayed your order? Recalculate from today’s stock"}</h1>
 <p>{"When a supplier changes a lead time, update the stock snapshot as well as the delivery assumption. Then separate two decisions: when to place an order that does not exist yet, and whether an order already in progress will become sellable before your current stock runs out."}</p>
 <p>{"A longer quote does not automatically tell you how many units to buy. And applying a full new-order production quote to an order already being made can count time twice."}</p>

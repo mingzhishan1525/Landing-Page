@@ -1,15 +1,12 @@
 import Link from "next/link";
+import ArticleStructuredData from "../../components/ArticleStructuredData";
 import GuideNextStep from "../../components/GuideNextStep";
+import { createEditorialGuideMetadata } from "../../../lib/data/editorial-guides";
 import styles from "../calculate-reorder-window/article.module.css";
-export const metadata = {
- title: "Supplier Lead Time Checklist: 8 Questions Before Ordering",
- description: "Use this supplier lead-time checklist to confirm production start, goods-ready and delivery dates. Includes eight questions, a message template and a worked example.",
- alternates: { canonical: "/blog/supplier-lead-time-checklist/" },
- openGraph: { title: "Supplier Lead Time Checklist: 8 Questions Before Ordering", description: "Confirm production start, goods-ready and delivery dates before you calculate the next reorder date.", url: "/blog/supplier-lead-time-checklist/", type: "article" },
-};
+export const metadata = createEditorialGuideMetadata("supplier-lead-time-checklist");
 export default function SupplierLeadTimeGuide() { return (
 <main className={styles.page}><article className={styles.article}>
-<nav><Link href="/">China Supply Radar</Link><Link href="/blog/">All guides</Link></nav>
+<ArticleStructuredData slug="supplier-lead-time-checklist" />
 <p className={styles.eyebrow}>SUPPLIER PLANNING GUIDE</p>
 <h1>{"Supplier lead time checklist: what to confirm before reordering"}</h1>
 <p>{"Before using a supplier's lead time in your reorder calculation, confirm when the clock starts, when the goods will be ready, and when they will become available to sell. Ask for calendar dates, the steps included in each estimate, and the person responsible for updating you."}</p>

@@ -1,15 +1,12 @@
 import Link from "next/link";
+import ArticleStructuredData from "../../components/ArticleStructuredData";
 import GuideNextStep from "../../components/GuideNextStep";
+import { createEditorialGuideMetadata } from "../../../lib/data/editorial-guides";
 import styles from "./article.module.css";
-export const metadata = {
- title: "How to calculate your reorder window | China Supply Radar",
- description: "A worked inventory example: 300 units, 10 daily sales, production, shipping and a buffer leave a two-day reorder window. Learn the formula and its limits.",
- alternates: { canonical: "/blog/calculate-reorder-window/" },
- openGraph: { title: "How to calculate your reorder window", description: "Understand inventory coverage and lead times with a complete worked example.", url: "/blog/calculate-reorder-window/", type: "article" },
-};
+export const metadata = createEditorialGuideMetadata("calculate-reorder-window");
 export default function ReorderGuide() { return (
 <main className={styles.page}><article className={styles.article}>
-<nav><Link href="/">China Supply Radar</Link><Link href="/blog/">All guides</Link></nav>
+<ArticleStructuredData slug="calculate-reorder-window" />
 <p className={styles.eyebrow}>INVENTORY PLANNING GUIDE</p>
 <h1>{"How to calculate your reorder window from stock and lead time"}</h1><p className={styles.byline}>By China Supply Radar · Worked example with sample data</p>
 <h2>{"The short answer"}</h2>

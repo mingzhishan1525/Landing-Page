@@ -37,3 +37,12 @@
 - [Shopify Chinese New Year Inventory Planning Guide](https://chinasupplyradar.com/blog/shopify-chinese-new-year-guide/): Shopify inventory and reorder timing before Chinese New Year supplier delays create stockout risk.
 - [Amazon Chinese New Year Reorder Planning Guide](https://chinasupplyradar.com/blog/amazon-chinese-new-year-guide/): Amazon reorder planning for Chinese New Year factory delays and long replenishment lead times.
 - [TikTok Shop Chinese New Year Stockout Guide](https://chinasupplyradar.com/blog/tiktok-shop-chinese-new-year-guide/): TikTok Shop inventory planning for Chinese New Year seller delays and reorder timing mistakes.
+
+## Worked Reorder Math & Operational Guides
+- [How to calculate your reorder window from stock and lead time](https://chinasupplyradar.com/blog/calculate-reorder-window/): Worked inventory example, formula, assumptions and limits.
+- [Which Shopify inventory number belongs in your reorder calculation?](https://chinasupplyradar.com/blog/shopify-available-stock-reorder/): Compare Available, On hand, Committed and Incoming inventory states.
+- [Supplier lead time checklist: what to confirm before reordering](https://chinasupplyradar.com/blog/supplier-lead-time-checklist/): Eight supplier questions, a message template and a worked example.
+- [Does an inbound order change your reorder timing?](https://chinasupplyradar.com/blog/inbound-inventory-reorder-timeline/): Daily stock tables for on-time and delayed receipts, plus four downloadable synthetic scenarios.
+- [Which daily sales number should you use for a reorder calculation?](https://chinasupplyradar.com/blog/choose-daily-sales-reorder/): How promotions, stockouts and availability gaps change inventory coverage.
+- [Supplier delayed your order? Recalculate from today’s stock](https://chinasupplyradar.com/blog/recalculate-reorder-after-delay/): Separate a new order from a purchase order already in progress.
+- [Which SKU should you review for reorder first?](https://chinasupplyradar.com/blog/prioritize-sku-reorders/): Compare stock cover, replenishment time and buffers before choosing an investigation order.

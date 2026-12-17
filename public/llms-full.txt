@@ -29,6 +29,15 @@ Following Shopify's sunset of Stocky on August 31, 2026, many small and mid-size
 - [Amazon Chinese New Year Reorder Planning Guide](https://chinasupplyradar.com/blog/amazon-chinese-new-year-guide/): Amazon reorder planning for Chinese New Year factory delays and long replenishment lead times.
 - [TikTok Shop Chinese New Year Stockout Guide](https://chinasupplyradar.com/blog/tiktok-shop-chinese-new-year-guide/): TikTok Shop inventory planning for Chinese New Year seller delays and reorder timing mistakes.
 
+## 2b. Worked Reorder Math & Operational Guides
+- [How to calculate your reorder window from stock and lead time](https://chinasupplyradar.com/blog/calculate-reorder-window/): Worked inventory example, formula, assumptions and limits.
+- [Which Shopify inventory number belongs in your reorder calculation?](https://chinasupplyradar.com/blog/shopify-available-stock-reorder/): Compare Available, On hand, Committed and Incoming inventory states.
+- [Supplier lead time checklist: what to confirm before reordering](https://chinasupplyradar.com/blog/supplier-lead-time-checklist/): Eight supplier questions, a message template and a worked example.
+- [Does an inbound order change your reorder timing?](https://chinasupplyradar.com/blog/inbound-inventory-reorder-timeline/): Daily stock tables for on-time and delayed receipts, plus four downloadable synthetic scenarios.
+- [Which daily sales number should you use for a reorder calculation?](https://chinasupplyradar.com/blog/choose-daily-sales-reorder/): How promotions, stockouts and availability gaps change inventory coverage.
+- [Supplier delayed your order? Recalculate from today’s stock](https://chinasupplyradar.com/blog/recalculate-reorder-after-delay/): Separate a new order from a purchase order already in progress.
+- [Which SKU should you review for reorder first?](https://chinasupplyradar.com/blog/prioritize-sku-reorders/): Compare stock cover, replenishment time and buffers before choosing an investigation order.
+
 ## 3. Pricing & Entitlements (Flat USD Monthly Billing via Shopify — Zero GMV Tax)
 1. **Free ($0/month — Free Forever, No Trial Cliff)**
    - Up to 50 active Shopify SKUs

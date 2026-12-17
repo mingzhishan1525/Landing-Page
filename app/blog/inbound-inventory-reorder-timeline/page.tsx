@@ -1,9 +1,11 @@
 import Link from "next/link";
 import TimelineCalculator from "./TimelineCalculator";
+import ArticleStructuredData from "../../components/ArticleStructuredData";
 import GuideNextStep from "../../components/GuideNextStep";
+import { createEditorialGuideMetadata } from "../../../lib/data/editorial-guides";
 import styles from "../calculate-reorder-window/article.module.css";
-export const metadata = {"title": "Inbound inventory and reorder timing | China Supply Radar", "description": "Compare on-time and delayed inbound inventory with daily stock tables, lost sales and back orders. Download four synthetic worked examples as CSV.", "alternates": {"canonical": "/blog/inbound-inventory-reorder-timeline/"}};
-export default function InboundGuide(){return <main className={styles.page}><article className={styles.article}><nav><Link href="/">China Supply Radar</Link><Link href="/blog/">All guides</Link></nav><p className={styles.eyebrow}>INVENTORY PLANNING GUIDE</p><h1>{"Does an inbound order change your reorder timing? A day-by-day timeline"}</h1>
+export const metadata = createEditorialGuideMetadata("inbound-inventory-reorder-timeline");
+export default function InboundGuide(){return <main className={styles.page}><article className={styles.article}><ArticleStructuredData slug="inbound-inventory-reorder-timeline" /><p className={styles.eyebrow}>INVENTORY PLANNING GUIDE</p><h1>{"Does an inbound order change your reorder timing? A day-by-day timeline"}</h1>
 <p>{"An inbound order can change your replenishment plan, but it cannot fulfill orders before its units are usable. Put each receipt on its expected sellable date, then check whether your existing stock can cover demand until that date. Adding all inbound units to today’s stock hides the risk of a gap."}</p>
 <p>{"Suppose you have 300 sellable units and steady demand of 10 units a day. The simplified no-inbound calculation gives 30 days of coverage. With 14 production days, 7 shipping days and a chosen 7-day buffer, the reorder window is 30 − 14 − 7 − 7 = 2 days: positive, but short. You also have 150 units already on the way."}</p>
 <p><a href="#interactive-timeline">Try the editable timeline with your own numbers</a> or follow the worked examples below.</p>

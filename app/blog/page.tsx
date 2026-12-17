@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 import { seoArticles } from "../../lib/data/blog-posts";
+import { editorialGuides } from "../../lib/data/editorial-guides";
 
 const blogTitle = "Inventory & Sourcing Guides | China Supply Radar";
 const blogDescription =
@@ -35,6 +36,16 @@ export const metadata: Metadata = {
 };
 
 const blogPageUrl = "https://chinasupplyradar.com/blog/";
+const guideEntries = [
+  ...seoArticles.map((article) => ({
+    slug: article.slug,
+    title: article.title,
+  })),
+  ...editorialGuides.map((guide) => ({
+    slug: guide.slug,
+    title: guide.title,
+  })),
+];
 const blogSchema = {
   "@context": "https://schema.org",
   "@type": "CollectionPage",
@@ -51,12 +62,12 @@ const blogSchema = {
   mainEntity: {
     "@type": "ItemList",
     name: "China Holiday & Sourcing Guides",
-    numberOfItems: seoArticles.length,
-    itemListElement: seoArticles.map((article, index) => ({
+    numberOfItems: guideEntries.length,
+    itemListElement: guideEntries.map((guide, index) => ({
       "@type": "ListItem",
       position: index + 1,
-      name: article.title,
-      url: `https://chinasupplyradar.com/blog/${article.slug}/`,
+      name: guide.title,
+      url: `https://chinasupplyradar.com/blog/${guide.slug}/`,
     })),
   },
 };
