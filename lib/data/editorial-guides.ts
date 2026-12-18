@@ -7,6 +7,7 @@ export type EditorialGuide = {
   metaDescription: string;
   datePublished: string;
   dateModified: string;
+  faqs?: { question: string; answer: string }[];
 };
 
 export const editorialGuides: EditorialGuide[] = [
@@ -73,6 +74,33 @@ export const editorialGuides: EditorialGuide[] = [
       "Compare stock cover, replenishment time and buffers across three SKUs. A worked example shows why the fewest units need not mean the earliest reorder.",
     datePublished: "2026-11-17",
     dateModified: "2026-12-17",
+  },
+  {
+    slug: "choose-reorder-quantity",
+    title: "How to choose a reorder quantity for a China-sourced SKU",
+    metaTitle:
+      "How to choose a reorder quantity for a China-sourced SKU | China Supply Radar",
+    metaDescription:
+      "Set a first-pass reorder quantity from daily demand, full lead time, available stock and MOQ, with dated checks for incoming orders and China holiday cutoffs.",
+    datePublished: "2026-12-18",
+    dateModified: "2026-12-18",
+    faqs: [
+      {
+        question: "Is this the same as statistical safety stock?",
+        answer:
+          "No. The target here is a simple manual planning heuristic. Statistical safety stock separately models demand and lead-time variability; this guide does not compute that.",
+      },
+      {
+        question: "Does a larger reorder quantity protect me during Chinese New Year?",
+        answer:
+          "Not automatically. If the supplier cutoff or receipt date cannot be met, extra units do not help. Confirm the order cutoff, expected sellable date, and any inspection or receiving delay.",
+      },
+      {
+        question: "Should incoming purchase orders be added to today's available stock?",
+        answer:
+          "No for this simplified target. Keep incoming units on their expected sellable-date timeline and model delay scenarios separately before treating them as available.",
+      },
+    ],
   },
 ];
 

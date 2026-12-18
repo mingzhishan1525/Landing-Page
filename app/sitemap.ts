@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { siteConfig } from "./config";
 import { seoArticles } from "../lib/data/blog-posts";
+import { editorialGuides } from "../lib/data/editorial-guides";
 
 
 export const dynamic = "force-static";
@@ -19,7 +20,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/shopify-inventory-app-pricing",
     "/tools/holiday-calculator",
   ]);
-  const lastModified = new Date("2026-12-17T00:00:00.000Z");
+  const lastModifiedByPath: Record<string, string> = {
+    "/blog/choose-reorder-quantity": "2026-12-18T00:00:00.000Z",
+  };
 
   return [
     "",
@@ -43,18 +46,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/tools/reorder-calculator",
     "/tools/stockout-risk-calculator",
     "/blog",
-    "/blog/prioritize-sku-reorders",
-    "/blog/recalculate-reorder-after-delay",
-    "/blog/choose-daily-sales-reorder",
-    "/blog/calculate-reorder-window",
-    "/blog/shopify-available-stock-reorder",
-    "/blog/supplier-lead-time-checklist",
-    "/blog/inbound-inventory-reorder-timeline",
+    ...editorialGuides.map((guide) => `/blog/${guide.slug}`),
     "/contact",
     ...seoArticles.map((article) => `/blog/${article.slug}`),
   ].map((path) => ({
     url: `${siteConfig.url}${path}/`,
-    lastModified,
+    lastModified: new Date(
+      lastModifiedByPath[path] ?? "2026-12-17T00:00:00.000Z",
+    ),
     changeFrequency: highPriority.has(path) ? "weekly" : "monthly",
     priority: path === "" ? 1 : highPriority.has(path) ? 0.9 : 0.7,
   }));

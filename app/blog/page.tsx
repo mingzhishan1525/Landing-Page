@@ -214,19 +214,22 @@ export default function BlogPage() {
         <h2 className="mt-14 text-xs font-bold uppercase tracking-[0.16em] text-slate-500 dark:text-slate-400">
           Worked Reorder Math &amp; Operational Articles
         </h2>
-        <section className="mt-10 rounded-xl border border-slate-200 bg-white p-6 dark:border-slate-700 dark:bg-slate-900"><h2 className="text-2xl font-bold"><Link href="/blog/prioritize-sku-reorders/" className="text-teal-700 underline dark:text-teal-300">Which SKU should you review for reorder first?</Link></h2><p className="mt-4 leading-7">Compare three SKUs by timing, then check incoming orders and assumptions before deciding what to buy.</p></section>
-        <section className="mt-10 rounded-xl border border-slate-200 bg-white p-6 dark:border-slate-700 dark:bg-slate-900"><h2 className="text-2xl font-bold"><Link href="/blog/recalculate-reorder-after-delay/" className="text-teal-700 underline dark:text-teal-300">Supplier delayed your order? Recalculate from today’s stock</Link></h2><p className="mt-4 leading-7">Update the stock snapshot and distinguish a new order from a purchase order already in progress.</p></section>
-        <section className="mt-10 rounded-xl border border-slate-200 bg-white p-6 dark:border-slate-700 dark:bg-slate-900"><h2 className="text-2xl font-bold"><Link href="/blog/choose-daily-sales-reorder/" className="text-teal-700 underline dark:text-teal-300">Which daily sales number should you use for a reorder calculation?</Link></h2><p className="mt-4 leading-7">Compare ordinary sales, promotions and stockout periods before choosing a demand assumption.</p></section>
-        <section className="mt-10 rounded-xl border border-slate-200 bg-white p-6 dark:border-slate-700 dark:bg-slate-900"><h2 className="text-2xl font-bold"><Link href="/blog/shopify-available-stock-reorder/" className="text-teal-700 underline dark:text-teal-300">Which Shopify inventory number belongs in your reorder calculation?</Link></h2><p className="mt-4 leading-7">Choose the stock input, avoid subtracting commitments twice, and keep incoming receipts on their own timeline.</p></section>
-        <section className="mt-10 rounded-xl border border-slate-200 bg-white p-6 dark:border-slate-700 dark:bg-slate-900"><h2 className="text-2xl font-bold"><Link href="/blog/inbound-inventory-reorder-timeline/" className="text-teal-700 underline dark:text-teal-300">Does an inbound order change your reorder timing?</Link></h2><p className="mt-4 leading-7">Daily stock tables for on-time and delayed receipts, with a downloadable CSV and separate lost-sales and back-order examples.</p></section>
-        <section className="mt-10 rounded-xl border border-slate-200 bg-white p-6 dark:border-slate-700 dark:bg-slate-900">
-          <h2 className="text-2xl font-bold"><Link href="/blog/supplier-lead-time-checklist/" className="text-teal-700 underline dark:text-teal-300">Supplier lead time checklist: what to confirm before reordering</Link></h2>
-          <p className="mt-4 leading-7">Eight questions to ask, a message you can adapt, and an example of how missing delivery days change your reorder window.</p>
-        </section>
-        <section className="mt-10 rounded-xl border border-slate-200 bg-white p-6 dark:border-slate-700 dark:bg-slate-900">
-          <h2 className="text-2xl font-bold"><Link href="/blog/calculate-reorder-window/" className="text-teal-700 underline dark:text-teal-300">How to calculate your reorder window from stock and lead time</Link></h2>
-          <p className="mt-4 leading-7">A worked example using 300 units, daily sales, production, shipping and a planning buffer.</p>
-        </section>
+        {editorialGuides.map((guide) => (
+          <section
+            key={guide.slug}
+            className="mt-10 rounded-xl border border-slate-200 bg-white p-6 dark:border-slate-700 dark:bg-slate-900"
+          >
+            <h2 className="text-2xl font-bold">
+              <Link
+                href={`/blog/${guide.slug}/`}
+                className="text-teal-700 underline dark:text-teal-300"
+              >
+                {guide.title}
+              </Link>
+            </h2>
+            <p className="mt-4 leading-7">{guide.metaDescription}</p>
+          </section>
+        ))}
       </article>
     </main>
   );

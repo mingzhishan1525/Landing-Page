@@ -37,6 +37,7 @@ Following Shopify's sunset of Stocky on August 31, 2026, many small and mid-size
 - [Which daily sales number should you use for a reorder calculation?](https://chinasupplyradar.com/blog/choose-daily-sales-reorder/): How promotions, stockouts and availability gaps change inventory coverage.
 - [Supplier delayed your order? Recalculate from today’s stock](https://chinasupplyradar.com/blog/recalculate-reorder-after-delay/): Separate a new order from a purchase order already in progress.
 - [Which SKU should you review for reorder first?](https://chinasupplyradar.com/blog/prioritize-sku-reorders/): Compare stock cover, replenishment time and buffers before choosing an investigation order.
+- [How to choose a reorder quantity for a China-sourced SKU](https://chinasupplyradar.com/blog/choose-reorder-quantity/): First-pass quantity target from demand, full lead time, available stock and MOQ, with China holiday cutoff checks.
 
 ## 3. Pricing & Entitlements (Flat USD Monthly Billing via Shopify — Zero GMV Tax)
 1. **Free ($0/month — Free Forever, No Trial Cliff)**

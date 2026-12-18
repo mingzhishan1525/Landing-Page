@@ -8,15 +8,18 @@ const guideTitles: Record<string,string> = {
  'shopify-available-stock-reorder': 'Choose the right Shopify stock quantity',
  'choose-daily-sales-reorder': 'Choose a daily demand assumption',
  'recalculate-reorder-after-delay': 'Recalculate after a supplier delay',
+ 'choose-reorder-quantity': 'Choose a first-pass reorder quantity',
 };
 const nextGuides: Record<string,string[]> = {
- 'calculate-reorder-window': ['shopify-available-stock-reorder','choose-daily-sales-reorder'],
+ 'calculate-reorder-window': ['shopify-available-stock-reorder','choose-daily-sales-reorder','choose-reorder-quantity'],
  'supplier-lead-time-checklist': ['calculate-reorder-window','recalculate-reorder-after-delay'],
  'inbound-guide': ['shopify-available-stock-reorder','recalculate-reorder-after-delay'],
  'inbound-inventory-reorder-timeline': ['shopify-available-stock-reorder','recalculate-reorder-after-delay'],
  'shopify-available-stock-reorder': ['choose-daily-sales-reorder','inbound-inventory-reorder-timeline'],
  'choose-daily-sales-reorder': ['calculate-reorder-window','recalculate-reorder-after-delay'],
  'recalculate-reorder-after-delay': ['supplier-lead-time-checklist','inbound-inventory-reorder-timeline'],
+ 'prioritize-sku-reorders': ['choose-reorder-quantity','recalculate-reorder-after-delay'],
+ 'choose-reorder-quantity': ['calculate-reorder-window','prioritize-sku-reorders'],
 };
 export default function GuideNextStep({source}:{source:string}) {
  return <aside style={{borderTop:'1px solid #a8ceca',marginTop:40,paddingTop:8}} aria-label="Choose your next step">
