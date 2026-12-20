@@ -3,7 +3,6 @@
 import { useMemo, useState } from "react";
 import { trackEvent } from "../../components/Analytics";
 import { inventoryInputs } from "../calculationInputs";
-import ToolCtas from "../components/ToolCtas";
 
 function addDays(days: number) {
   const date = new Date();
@@ -103,7 +102,6 @@ export default function ReorderCalculator() {
             </div>
           </>
         )}
-        <ToolCtas source="tool_reorder_calculator" />
       </div>
     </div>
   );

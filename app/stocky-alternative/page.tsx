@@ -5,8 +5,8 @@ import { growthLinks, withUtm } from "../../lib/growth-links";
 
 import { PlanningFacts, stockyGuide } from "../components/PlanningFacts";
 
-const title = "Shopify Stocky alternative for Shopify reorder planning";
-const description = "Estimate inventory coverage and reorder dates for Shopify variants. Check supplier lead times, compare holiday dates and review the limits before installing.";
+const title = "Shopify Stocky Alternative for China Supplier Reorders";
+const description = "Stocky closed in 2026. Compare Shopify inventory tools, rebuild your supplier list manually and estimate when to reorder from China.";
 const path = "/stocky-alternative/";
 
 export const metadata: Metadata = {
@@ -18,9 +18,11 @@ export const metadata: Metadata = {
 };
 
 const rows = [
-  ["Stock coverage", "Deterministic math from a Shopify inventory snapshot and the last 30 days of orders", "Check the snapshot date and compare the sales window with recent promotions."],
-  ["Supplier lead time", "Saved lead time and buffer for the supplier linked to a variant", "Verify production and shipping times against recent receipts."],
-  ["2027 Spring Festival reference", "5–13 February 2027 public holiday (国办发明电〔2026〕10号)", "Confirm closures per supplier. The app does not deduct shutdown days automatically."],
+  ["Availability", "Inventory management in Shopify admin", "Discontinued August 31, 2026", "Listed on the Shopify App Store"],
+  ["Supplier records", "Historical Stocky supplier links cannot be imported", "Suppliers cannot be exported", "Rebuild from your own records and link variants manually"],
+  ["Order history", "Historical Stocky PO status and received quantities cannot be imported", "APIs stopped August 31, 2026", "Deterministic math from a Shopify inventory snapshot and the last 30 days of orders"],
+  ["Supplier lead time", "Unverified here", "Discontinued", "Saved lead time and buffer for the supplier linked to a variant"],
+  ["2027 Spring Festival reference", "Unverified here", "Discontinued", "Check 5–13 February 2027 against supplier dates manually. The app does not deduct shutdown days automatically."],
 ];
 
 export default function StockyAlternativePage() {
@@ -36,7 +38,7 @@ export default function StockyAlternativePage() {
               eventSource="stocky_alternative"
               className="rounded-md bg-teal-600 px-4 py-2 font-semibold text-white hover:bg-teal-700"
             >
-              Install on Shopify
+              Get Started for Free
             </TrackedLink>
         </nav>
       </header>
@@ -51,21 +53,24 @@ export default function StockyAlternativePage() {
             eventSource="stocky_alternative"
             className="inline-flex min-h-12 items-center justify-center rounded-md bg-teal-600 px-6 py-3 text-base font-semibold text-white hover:bg-teal-700"
           >
-              Try the Shopify app
+              Get Started for Free
             </TrackedLink>
           <Link className="underline" href="/pricing/">Review pricing</Link>
         </div>
         <section className="mt-12">
           <h2 className="text-2xl font-bold">What to check before switching</h2>
           <div className="mt-5 overflow-x-auto rounded-lg border border-slate-200 dark:border-slate-800">
-            <table className="w-full min-w-[610px] text-left text-sm leading-6">
+            <table className="w-full min-w-[720px] text-left text-sm leading-6">
               <thead className="bg-slate-100 dark:bg-slate-800">
-                <tr>{["Planning step", "China Supply Radar", "Your checks"].map(label => <th key={label} className="p-4">{label}</th>)}</tr>
+                <tr>{["Capability", "Shopify native", "Stocky (discontinued)", "China Supply Radar"].map(label => <th key={label} className="p-4">{label}</th>)}</tr>
               </thead>
               <tbody>
                 {rows.map(([step, ...values]) => (
                   <tr key={step} className="border-t border-slate-200 align-top dark:border-slate-800">
-                    <th scope="row" className="p-4">{step}</th>
+                    <th scope="row" className="p-4">
+                      {step}
+                      <a className="block text-xs font-normal underline" href="#sources">Sources</a>
+                    </th>
                     {values.map(value => <td className="p-4" key={value}>{value}</td>)}
                   </tr>
                 ))}
@@ -73,7 +78,16 @@ export default function StockyAlternativePage() {
             </table>
           </div>
         </section>
+        <section id="sources" className="mt-4 space-y-2 text-sm leading-6">
+          <h3 className="font-bold">Sources · 20 December 2026</h3>
+          <p>For native inventory, migration limits and Stocky dates, see <a className="underline" href={stockyGuide}>Shopify Help Center</a>. For China Supply Radar, see the Shopify App Store listing linked above, <a className="underline" href="#availability">feature availability notes</a> and <Link className="underline" href="/supplier-migration-kit/">manual migration guide</Link>. Unverified entries indicate gaps in this comparison.</p>
+        </section>
         <PlanningFacts />
+        <section className="mt-8 space-y-3">
+          <h2 className="text-2xl font-bold">Is this a fit for your store?</h2>
+          <p>If you source from China and need to decide when to reorder a SKU, use the estimated deadline to check your supplier’s production window before a holiday.</p>
+          <p>If you need warehouse transfers, purchase approvals, lot expiry tracking or full ERP and accounting integrations, choose a tool built for those workflows.</p>
+        </section>
         <section className="mt-10 grid gap-5 md:grid-cols-3">
           <div><h3 className="mb-2 font-bold">1. Estimate stock coverage</h3>Coverage and reorder dates are calculated deterministically from a Shopify inventory snapshot and the last 30 days of orders. Check the snapshot date first.</div>
           <div><h3 className="mb-2 font-bold">2. Built for China lead times</h3>Set a lead time per supplier. Compare the latest reorder date with the factory’s confirmed closure. Apply any additional delay manually.</div>

@@ -17,11 +17,11 @@ export const seoArticles: SeoArticle[] = [
   {
     slug: "chinese-new-year-2027",
     title: "Chinese New Year 2027 Supply Chain Planning Guide",
-    metaTitle: "Chinese New Year 2027 Supply Chain Guide | China Supply Radar",
+    metaTitle: "Chinese New Year 2027 Factory Closures and Shopify Reorders",
     metaDescription:
-      "Plan reorder deadlines, supplier buffers, and stockout prevention before Chinese New Year 2027 factory shutdowns.",
+      "Check supplier closures around the 5–13 February 2027 public holiday and estimate your Shopify reorder dates using the free calculator.",
     intro:
-      "Chinese New Year 2027 is the most important supply risk window for ecommerce sellers sourcing from China.",
+      "Check how much stock you have, when the next shipment must arrive and whether your supplier can finish production before closing. Use the Shopify app to estimate days of cover.",
     datePublished: "2026-06-14",
     keyDates: ["Chinese New Year’s Day falls on 6 February 2027.", "Public holiday from 5–13 February 2027 (国办发明电〔2026〕10号). Make-up workdays fall on 31 January and 14 February.", "Factory closures vary. Confirm each supplier’s dates in writing."],
     riskLevel: "High",

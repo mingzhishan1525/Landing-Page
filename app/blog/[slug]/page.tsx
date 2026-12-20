@@ -1,3 +1,4 @@
+import PlanningCtas from "../../components/PlanningCtas";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -29,6 +30,7 @@ export async function generateMetadata({
     alternates: {
       canonical: `/blog/${article.slug}/`,
     },
+    twitter: { title: article.metaTitle, description: article.metaDescription, card: "summary_large_image" },
     openGraph: {
       type: "article",
       title: article.metaTitle,
@@ -149,6 +151,7 @@ export default async function BlogArticlePage({ params }: BlogArticlePageProps) 
           {article.intro}
         </p>
 
+        {slug === "chinese-new-year-2027" && <PlanningCtas source="blog" />}
         <section className="mt-10 grid gap-5 md:grid-cols-3">
           <div className="rounded-lg border border-slate-200 bg-white p-5 dark:border-slate-700 dark:bg-slate-900">
             <h2 className="font-bold">Key Dates</h2>
@@ -172,6 +175,11 @@ export default async function BlogArticlePage({ params }: BlogArticlePageProps) 
           </div>
         </section>
 
+        {slug === "chinese-new-year-2027" && (
+          <p className="mt-6 leading-7">
+            After confirming your factory’s dates, <Link className="underline" href="/chinese-new-year-2027-shopify-reorder-dates/">work back from the date each SKU needs to arrive</Link>.
+          </p>
+        )}
         <section className="mt-10 rounded-lg border border-slate-200 bg-white p-6 dark:border-slate-700 dark:bg-slate-900">
           <h2 className="text-2xl font-bold">How China Supply Radar helps</h2>
           <ul className="mt-5 space-y-3">
@@ -182,24 +190,26 @@ export default async function BlogArticlePage({ params }: BlogArticlePageProps) 
               </li>
             ))}
           </ul>
-          <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-            <TrackedLink
-              href={withUtm(growthLinks.chromeInstallUrl, "blog")}
-              buttonName="chrome_install"
-              eventSource="blog"
-              className="inline-flex min-h-12 items-center justify-center rounded-md bg-teal-600 px-5 py-3 font-semibold text-white hover:bg-teal-700"
-            >
-              Install Chrome Extension
-            </TrackedLink>
-            <TrackedLink
-              href={withUtm(growthLinks.shopifyInstallUrl, "blog")}
-              buttonName="shopify_install"
-              eventSource="blog"
-              className="inline-flex min-h-12 items-center justify-center rounded-md border border-slate-300 bg-white px-5 py-3 font-semibold text-slate-900 hover:border-slate-400 dark:border-slate-700 dark:bg-slate-950 dark:text-white"
-            >
-              Connect Shopify Store
-            </TrackedLink>
-          </div>
+          {slug !== "chinese-new-year-2027" && (
+            <div className="mt-6 flex flex-col gap-3 sm:flex-row">
+              <TrackedLink
+                href={withUtm(growthLinks.chromeInstallUrl, "blog")}
+                buttonName="chrome_install"
+                eventSource="blog"
+                className="inline-flex min-h-12 items-center justify-center rounded-md bg-teal-600 px-5 py-3 font-semibold text-white hover:bg-teal-700"
+              >
+                Install Chrome Extension
+              </TrackedLink>
+              <TrackedLink
+                href={withUtm(growthLinks.shopifyInstallUrl, "blog")}
+                buttonName="shopify_install"
+                eventSource="blog"
+                className="inline-flex min-h-12 items-center justify-center rounded-md border border-slate-300 bg-white px-5 py-3 font-semibold text-slate-900 hover:border-slate-400 dark:border-slate-700 dark:bg-slate-950 dark:text-white"
+              >
+                Connect Shopify Store
+              </TrackedLink>
+            </div>
+          )}
         </section>
 
         <section className="mt-10">

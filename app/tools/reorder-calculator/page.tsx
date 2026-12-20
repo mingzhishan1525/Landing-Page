@@ -1,3 +1,4 @@
+import PlanningCtas from "../../components/PlanningCtas";
 import Link from "next/link";
 import ReorderCalculator from "./ReorderCalculator";
 
@@ -18,20 +19,25 @@ const faqSchema = {
   ],
 };
 
+const title = "Shopify Reorder Calculator — Reorder Date & Days of Cover";
+const description = "Enter your stock, daily sales, lead time and safety buffer to estimate your reorder date and days of cover. Free to use without signing in.";
+const path = "/tools/reorder-calculator/";
 export const metadata = {
-  title: "Reorder Calculator | China Supply Radar",
-  description:
-    "Calculate days until stockout, reorder date, inventory cover days, and reorder risk.",
-  alternates: {
-    canonical: "/tools/reorder-calculator/",
-  },
-  openGraph: {
-    title: "Reorder Calculator | China Supply Radar",
-    description:
-      "Calculate days until stockout, reorder date, inventory cover days, and reorder risk.",
-    url: "/tools/reorder-calculator/",
-  },
+  title,
+  description,
+  alternates: { canonical: path },
+  openGraph: { title, description, url: path },
+  twitter: { title, description, card: "summary_large_image" },
 };
+
+const related = [
+  ["/tools/", "All inventory tools"],
+  ["/tools/stockout-risk-calculator/", "Stockout risk calculator"],
+  ["/tools/holiday-calculator/", "China holiday calculator"],
+  ["/stocky-alternative/", "Shopify planning after Stocky"],
+  ["/chinese-new-year-2027-shopify-reorder-dates/", "Estimate your holiday reorder dates"],
+  ["/blog/chinese-new-year-2027/", "Chinese New Year supplier planning guide"],
+];
 
 export default function ReorderCalculatorPage() {
   return (
@@ -47,8 +53,9 @@ export default function ReorderCalculatorPage() {
         <h1 className="mt-4 text-4xl font-bold">Reorder Calculator</h1>
         <p className="mt-4 max-w-2xl text-lg leading-8 text-slate-600 dark:text-slate-300">
           Estimate when to reorder based on current inventory, daily sales,
-          supplier lead time, and safety stock.
+          supplier lead time, and safety stock. Calculate below without signing in, or use the Shopify app.
         </p>
+        <PlanningCtas source="tool_reorder_calculator" />
         <div className="mt-8">
           <ReorderCalculator />
         </div>
@@ -66,6 +73,12 @@ export default function ReorderCalculatorPage() {
             <li><Link className="text-teal-700 underline dark:text-teal-300" href="/blog/choose-daily-sales-reorder/">Choose a daily sales assumption</Link> when promotions or stockouts affect your history.</li>
             <li><Link className="text-teal-700 underline dark:text-teal-300" href="/blog/supplier-lead-time-checklist/">Confirm supplier lead-time milestones</Link> before entering the total.</li>
             <li><Link className="text-teal-700 underline dark:text-teal-300" href="/blog/inbound-inventory-reorder-timeline/">Use a dated inbound inventory plan</Link> when an order is already on its way.</li>
+          </ul>
+        </section>
+        <section className="mt-10">
+          <h2 className="text-2xl font-bold">Related tools and guides</h2>
+          <ul className="mt-4 space-y-2">
+            {related.map(([url, label]) => <li key={url}><Link className="underline" href={url}>{label}</Link></li>)}
           </ul>
         </section>
       </section>

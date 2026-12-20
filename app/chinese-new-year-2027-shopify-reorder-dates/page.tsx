@@ -46,6 +46,7 @@ export default function Cny2027ReorderDatesPage() {
           <p>{holidayDates}</p>
           <a className="inline-block underline" href={holidayNotice}>State Council holiday notice</a>
         </section>
+        <p>For background on holiday timing, <Link className="underline" href="/blog/chinese-new-year-2027/">review the 2027 Spring Festival timeline and supplier risks</Link>.</p>
         <section className="space-y-4">
           <h2 className="text-2xl font-bold">Work back from your stockout date</h2>
           <p>Divide available stock by average daily sales. Subtract production, transit, customs, receiving and your safety buffer from the resulting days of cover. If those stages are already included in a supplier lead time, count them only once.</p>
