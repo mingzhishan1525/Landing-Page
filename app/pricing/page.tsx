@@ -1,7 +1,6 @@
 import Link from "next/link";
 import TrackedLink from "../components/TrackedLink";
 import InstallCta from "../components/InstallCta";
-import PricingAnalytics from "./PricingAnalytics";
 import { growthLinks, withUtm } from "../../lib/growth-links";
 
 export const metadata = {
@@ -50,7 +49,6 @@ const plans = [
 export default function PricingPage() {
   return (
     <main className="min-h-screen bg-slate-50 text-slate-950 dark:bg-slate-950 dark:text-white">
-      <PricingAnalytics />
       <header className="border-b border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-950">
         <nav className="mx-auto flex max-w-6xl items-center justify-between px-5 py-4">
           <Link href="/" className="text-base font-bold text-slate-950 dark:text-white">

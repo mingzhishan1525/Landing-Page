@@ -57,6 +57,32 @@ export default function PrivacyPage() {
           Last updated: December 16, 2026
         </p>
 
+        <section id="website-analytics" className="mt-8 rounded-lg border border-slate-200 bg-white p-6 dark:border-slate-700 dark:bg-slate-900">
+          <h2 className="text-2xl font-bold">Website analytics</h2>
+          <p className="mt-3 leading-7">
+            Cloudflare Web Analytics measures basic traffic and performance separately.
+            With your permission, we also count campaign visits, Shopify App Store
+            link clicks and attempts to open that listing. These events do not
+            confirm an installation or purchase.
+          </p>
+          <p className="mt-3 leading-7">
+            For 30 days we keep a random ID per event, the event type and time,
+            landing page path, approved campaign tags, selected referring origins
+            and a test flag. We do not send full query strings or a visitor ID with
+            these events. We store your choice in this browser. You can decline or
+            withdraw permission at the bottom of the page without losing access.
+            Do Not Track and Global Privacy Control disable these optional events.
+          </p>
+          <p className="mt-3 leading-7">
+            The Shopify app separately records installation, initial sync and
+            inventory analysis, AI feature use and subscription events. It uses
+            a limited internal key per installation to avoid double counting.
+            These events are retained for 30 days and are deleted with the app
+            session on uninstall. We do not link these records to your visits
+            across websites.
+          </p>
+        </section>
+
         <section className="mt-10 rounded-lg border border-slate-200 bg-white p-6 dark:border-slate-700 dark:bg-slate-900">
           <h2 className="text-2xl font-bold text-slate-950 dark:text-white">
             Shopify Store Data

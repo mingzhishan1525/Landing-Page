@@ -3,7 +3,6 @@
 import { chromeStoreCta, isChromeStorePublished, siteConfig } from "../config";
 import { withUtm } from "../../lib/growth-links";
 import { trackEvent } from "./Analytics";
-import { trackGrowthEvent } from "./growth-tracking";
 
 type InstallCtaProps = {
   className: string;
@@ -22,15 +21,6 @@ export default function InstallCta({ className, label = chromeStoreCta }: Instal
         trackEvent("Install Button Click", {
           chrome_store_status: siteConfig.chromeStoreStatus,
         });
-        trackGrowthEvent("CLICK", {
-          source: "website",
-          metadata: {
-            button: "chrome_install",
-            destination: href,
-            chrome_store_status: siteConfig.chromeStoreStatus,
-          },
-        });
-
         if (!isChromeStorePublished) {
           event.preventDefault();
         }

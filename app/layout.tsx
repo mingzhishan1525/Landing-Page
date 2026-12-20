@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import Analytics from "./components/Analytics";
 import { siteConfig } from "./config";
+import sitemap from "./sitemap";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -52,10 +53,10 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body>
-        <Suspense fallback={null}>
-          <Analytics />
-        </Suspense>
         {children}
+        <Suspense fallback={null}>
+          <Analytics paths={sitemap().map(({ url }) => new URL(url).pathname)} />
+        </Suspense>
       </body>
     </html>
   );

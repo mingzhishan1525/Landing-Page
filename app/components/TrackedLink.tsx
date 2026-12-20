@@ -1,7 +1,6 @@
 "use client";
 
 import type { AnchorHTMLAttributes, ReactNode } from "react";
-import { trackGrowthEvent } from "./growth-tracking";
 
 type TrackedLinkProps = AnchorHTMLAttributes<HTMLAnchorElement> & {
   children: ReactNode;
@@ -20,30 +19,7 @@ export default function TrackedLink({
   ...props
 }: TrackedLinkProps) {
   return (
-    <a
-      {...props}
-      href={href}
-      onClick={(event) => {
-        trackGrowthEvent("CLICK", {
-          source: eventSource,
-          metadata: {
-            button: buttonName,
-            destination: href || "",
-          },
-        });
-        if (commercialEvent) {
-          trackGrowthEvent(commercialEvent, {
-            source: eventSource,
-            metadata: {
-              button: buttonName,
-              destination: href || "",
-              plan: "PRO",
-            },
-          });
-        }
-        onClick?.(event);
-      }}
-    >
+    <a {...props} href={href} onClick={onClick}>
       {children}
     </a>
   );

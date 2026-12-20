@@ -1,108 +1,145 @@
 "use client";
 
-type GrowthEventType =
-  | "VIEW"
-  | "CLICK"
-  | "SIGNUP"
-  | "SIGNUP_START"
-  | "SIGNUP_COMPLETE"
-  | "INSTALL"
-  | "ACTIVATE"
-  | "PAYMENT_SUCCESS"
-  | "SUBSCRIPTION_START"
-  | "SUBSCRIPTION_CANCEL"
-  | "PAYWALL_VIEW"
-  | "UPGRADE_CLICK"
-  | "CHECKOUT_START";
+const consent = "csr.growth.consent.v1";
+const internal = "csr.growth.internal.v1";
+const test = "csr.growth.test.v1";
+const sources = new Map([
+  ["shopify-community", "forum"],
+  ["pitchwall", "directory"],
+  ["shopify-app-store", "marketplace"],
+  ["newsletter", "email"],
+  ["blog", "internal"],
+]);
+const campaigns =
+  /^(?:cny2027|stocky-migration|csr|reorder-calculator|stocky|supplier-migration-kit)-20\d\d(?:0[1-9]|1[0-2])$/;
+const origins = new Set([
+  "https://community.shopify.com",
+  "https://pitchwall.com",
+  "https://pitchwall.co",
+  "https://apps.shopify.com",
+  "https://www.google.com",
+  "https://www.bing.com",
+]);
 
-type TrackGrowthEventOptions = {
-  source?: string;
-  metadata?: Record<string, unknown>;
-};
+export type Choice = "allow" | "decline" | "ask" | "off";
+type EventName = "landing_view" | "app_store_cta_click" | "app_store_redirect";
 
-const INTERNAL_TRAFFIC_KEY = "csr.growth.internal.v1";
-const VISITOR_ID_KEY = "csr.growth.visitor_id.v1";
-const SESSION_ID_KEY = "csr.growth.session_id.v1";
-const growthApiUrl = (
-  process.env.NEXT_PUBLIC_GROWTH_ENGINE_API_URL ||
-  "https://api-production-ac5ca.up.railway.app"
-).replace(/\/$/, "");
-
-export function trackGrowthEvent(
-  eventType: GrowthEventType,
-  options: TrackGrowthEventOptions = {},
-) {
-  if (typeof window === "undefined" || !growthApiUrl) {
-    return;
-  }
-
+export function preference(choice?: "allow" | "decline"): Choice {
   try {
-    const currentUrl = new URL(window.location.href);
-    // Explicit, per-browser QA opt-out. Control URLs themselves never emit events.
-    const internalControl = currentUrl.searchParams.get("csr_internal");
-    if (internalControl === "1" || internalControl === "0") {
-      window.localStorage.setItem(INTERNAL_TRAFFIC_KEY, internalControl);
-      return;
-    }
-    if (window.localStorage.getItem(INTERNAL_TRAFFIC_KEY) === "1") {
-      return;
-    }
-    const visitorId = getOrCreateStorageValue(window.localStorage, VISITOR_ID_KEY);
-    const sessionId = getOrCreateStorageValue(window.sessionStorage, SESSION_ID_KEY);
-    const utmSource = currentUrl.searchParams.get("utm_source");
-    const utmMedium = currentUrl.searchParams.get("utm_medium");
-    const utmCampaign = currentUrl.searchParams.get("utm_campaign");
-    const utmContent = currentUrl.searchParams.get("utm_content");
-    const metadata = {
-      url: `${currentUrl.pathname}${currentUrl.search}`,
-      ...(utmSource ? { utm_source: utmSource } : {}),
-      ...(utmMedium ? { utm_medium: utmMedium } : {}),
-      ...(utmCampaign ? { utm_campaign: utmCampaign } : {}),
-      ...(utmContent ? { utm_content: utmContent } : {}),
-      ...options.metadata,
-    };
-
-    void fetch(`${growthApiUrl}/api/events`, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        event_type: eventType,
-        visitor_id: visitorId,
-        session_id: sessionId,
-        utm_source: utmSource,
-        utm_medium: utmMedium,
-        utm_campaign: utmCampaign,
-        utm_content: utmContent,
-        source: options.source || "website",
-        metadata,
-      }),
-      keepalive: true,
-    }).catch(() => {
-      // Ignore tracking failures so marketing pages stay fast.
-    });
+    const { localStorage, sessionStorage, navigator } = window;
+    const params = new URL(window.location.href).searchParams;
+    const control = params.get("csr_internal");
+    if (control === "1" || control === "0")
+      localStorage.setItem(internal, control);
+    if (params.getAll("csr_test").includes("1"))
+      sessionStorage.setItem(test, "1");
+    const privacy = navigator as Navigator & { globalPrivacyControl?: boolean };
+    if (choice === "decline") localStorage.setItem(consent, choice);
+    if (
+      params.has("csr_internal") ||
+      localStorage.getItem(internal) === "1" ||
+      privacy.globalPrivacyControl ||
+      navigator.doNotTrack === "1" ||
+      (navigator.webdriver && sessionStorage.getItem(test) !== "1")
+    )
+      return "off";
+    if (choice === "allow") localStorage.setItem(consent, choice);
+    const saved = localStorage.getItem(consent);
+    return saved === "allow" || saved === "decline" ? saved : "ask";
   } catch {
-    // Storage may be unavailable. Analytics must not interrupt UI handlers.
+    return "off"; // Includes SSR and browsers that block storage.
   }
 }
 
-function getOrCreateStorageValue(storage: Storage, key: string) {
-  const existing = storage.getItem(key);
-
-  if (existing) {
-    return existing;
+export function landingFields(
+  url: URL,
+  referrer: string,
+  paths: readonly string[],
+) {
+  const path = url.pathname.endsWith("/") ? url.pathname : url.pathname + "/";
+  if (
+    !paths.includes(path) ||
+    path.length > 120 ||
+    !/^\/[a-z0-9/-]*$/.test(path)
+  )
+    return null;
+  const single = (name: string) => {
+    const values = url.searchParams.getAll(name);
+    return values.length === 1 ? values[0] : "";
+  };
+  const source = single("utm_source");
+  const medium = single("utm_medium");
+  const campaign = single("utm_campaign");
+  const known = sources.get(source) === medium;
+  let origin = "";
+  try {
+    origin = new URL(referrer).origin;
+  } catch {
+    /* Direct visit */
   }
-
-  const nextValue = createAnonymousId();
-  storage.setItem(key, nextValue);
-  return nextValue;
+  return {
+    landing_path: path,
+    referrer_origin: origins.has(origin) ? origin : null,
+    utm_source: known ? source : null,
+    utm_medium: known ? medium : null,
+    utm_campaign: known && campaigns.test(campaign) ? campaign : null,
+  };
 }
 
-function createAnonymousId() {
-  if (typeof crypto !== "undefined" && typeof crypto.randomUUID === "function") {
-    return crypto.randomUUID();
+export function appStoreTarget(href: string) {
+  try {
+    const url = new URL(href);
+    return (
+      url.origin === "https://apps.shopify.com" &&
+      /^\/china-supply-radar\/?$/.test(url.pathname) &&
+      !url.username &&
+      !url.password
+    );
+  } catch {
+    return false;
   }
+}
 
-  return `${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
+// One landing per document, including client-side navigation. No cross-page
+// identity, arbitrary metadata or raw search string is stored or forwarded.
+export function createTracker(paths: readonly string[]) {
+  let landing: ReturnType<typeof landingFields> = null;
+  function trackGrowthEvent(event_type: EventName) {
+    try {
+      if (preference() !== "allow") {
+        landing = null;
+        return;
+      }
+      if (event_type === "landing_view") {
+        if (landing) return;
+        landing = landingFields(
+          new URL(window.location.href),
+          document.referrer,
+          paths,
+        );
+      }
+      if (!landing) return;
+      const is_test =
+        window.sessionStorage.getItem(test) === "1" ||
+        window.location.origin !== "https://chinasupplyradar.com";
+      const body = JSON.stringify({
+        event_id: crypto.randomUUID(),
+        event_type,
+        ...landing,
+        is_test,
+      });
+      void fetch("https://app.chinasupplyradar.com/api/events", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body,
+        credentials: "omit",
+        referrerPolicy: "no-referrer",
+        keepalive: true,
+        redirect: "error",
+      }).catch(() => {});
+    } catch {
+      /* Optional analytics must never block navigation. */
+    }
+  }
+  return trackGrowthEvent;
 }
