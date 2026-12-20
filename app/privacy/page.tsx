@@ -54,7 +54,7 @@ export default function PrivacyPage() {
           for Shopify merchants and ecommerce sellers sourcing from China.
         </p>
         <p className="mt-3 text-sm text-slate-500 dark:text-slate-400">
-          Last updated: December 16, 2026
+          Last updated: December 20, 2026
         </p>
 
         <section id="website-analytics" className="mt-8 rounded-lg border border-slate-200 bg-white p-6 dark:border-slate-700 dark:bg-slate-900">
