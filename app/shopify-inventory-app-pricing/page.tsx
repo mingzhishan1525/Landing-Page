@@ -147,7 +147,7 @@ export default function ShopifyInventoryAppPricingPage() {
               eventSource="shopify_inventory_app_pricing"
               className="whitespace-nowrap rounded-md bg-teal-600 px-4 py-2 font-semibold text-white hover:bg-teal-700"
             >
-              Install Free (50 SKUs)
+              Get Started for Free
             </TrackedLink>
           </div>
         </nav>
@@ -302,26 +302,11 @@ export default function ShopifyInventoryAppPricingPage() {
           <div className="mt-6 space-y-4 rounded-xl border border-slate-200 bg-white p-6 text-sm leading-6 text-slate-700 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300 sm:text-base sm:leading-7">
             <p>
               <strong>Where China Supply Radar sits:</strong> flat monthly USD
-              through Shopify App Billing — <strong>Free ($0/mo)</strong> for up
-              to 50 active SKUs, 5 suppliers, and 2 AI diagnoses/month;{" "}
-              <strong>AI Pro ($9.99/mo)</strong> for up to 300 active SKUs,
-              unlimited suppliers, and 30 AI diagnoses/month;{" "}
-              <strong>AI Business ($29.99/mo)</strong> for unlimited SKUs,
-              unlimited suppliers, and 150 AI analyses/month. Tiers move on SKU,
-              supplier, and AI-analysis limits — never on revenue. The Free tier
-              has no trial cliff, so a small catalog can stay there
-              indefinitely.
+              through Shopify App Billing. Choose Free ($0), AI Pro ($9.99/month) or AI Business ($29.99/month). Confirm current features and limits in Shopify.
             </p>
             <p>
               <strong>What you are paying for — and what you are not:</strong>{" "}
-              deterministic coverage days and latest reorder dates computed from
-              synced inventory and 30-day non-cancelled sales, per-supplier lead
-              times, and the 2027 CNY and China holiday risk calendar. What it
-              does not do: physical stocktakes, barcode scanning,
-              multi-warehouse accounting or Bills of Materials. If you need
-              those, this is the wrong purchase regardless of price — pair
-              Shopify&apos;s native Purchase Orders and Transfers ($0) with an
-              accounting or WMS system instead. If you are also replacing
+              Estimate days of cover and reorder dates from inventory snapshots, 30 days of sales and supplier lead times. Check factory closures manually. For physical stocktakes, barcode scanning or warehouse accounting, look for dedicated tools. If you are replacing
               retired tooling, the{" "}
               <Link
                 href="/stocky-alternative/"
@@ -437,11 +422,10 @@ export default function ShopifyInventoryAppPricingPage() {
 
         <section className="mt-12 rounded-xl bg-slate-950 p-8 text-center text-white dark:bg-teal-950/60">
           <h2 className="text-2xl font-bold">
-            Predictable flat pricing — Free forever up to 50 SKUs
+            Compare Shopify plans
           </h2>
           <p className="mt-3 text-slate-300">
-            $0 Free · $9.99/mo AI Pro · $29.99/mo AI Business · Zero GMV tax via
-            Shopify App Billing.
+            Check the price and plan details before subscribing.
           </p>
           <div className="mt-6 flex flex-wrap justify-center gap-3">
             <TrackedLink

@@ -35,9 +35,9 @@ const comparisonRows = [
   },
   {
     method: "China Supply Radar",
-    cost: "Flat monthly USD via Shopify App Billing — Free ($0, up to 50 SKUs / 5 suppliers), AI Pro ($9.99, 300 SKUs, unlimited suppliers), AI Business ($29.99, unlimited)",
+    cost: "Free plan available. Check paid plan details in Shopify.",
     captures:
-      "Per-supplier lead times carried into deterministic latest reorder dates and coverage days; 30-day order and inventory sync; 2027 CNY and China holiday risk calendar included on all tiers, plus batch purchase plans & 150 AI analyses/mo on AI Business",
+      "Use saved supplier lead times and buffers for mapped variants. Confirm closures separately.",
     breaks:
       "Not a warehouse or manufacturing system: no barcode scanning, no physical stocktake, no multi-warehouse accounting, no Bills of Materials",
   },
@@ -145,7 +145,7 @@ export default function ShopifySupplierLeadTimeTrackingPage() {
               eventSource="shopify_supplier_lead_time_tracking"
               className="whitespace-nowrap rounded-md bg-teal-600 px-4 py-2 font-semibold text-white hover:bg-teal-700"
             >
-              Install Free (50 SKUs)
+              Get Started for Free
             </TrackedLink>
           </div>
         </nav>
@@ -364,10 +364,7 @@ export default function ShopifySupplierLeadTimeTrackingPage() {
             .
           </p>
           <p className="mt-4 text-base leading-7 text-slate-700 dark:text-slate-300">
-            To see the trigger computed for you, the free tier covers 50 active
-            SKUs and 5 suppliers with per-supplier lead times and the 2027
-            calendar; paid tiers raise the ceilings instead of taking a
-            percentage of revenue. Compare the plans on the{" "}
+            Compare the available plans on the{" "}
             <Link
               href="/pricing/"
               className="font-semibold text-teal-700 underline underline-offset-4 dark:text-teal-300"
@@ -409,11 +406,10 @@ export default function ShopifySupplierLeadTimeTrackingPage() {
 
         <section className="mt-12 rounded-xl bg-slate-950 p-8 text-center text-white dark:bg-teal-950/60">
           <h2 className="text-2xl font-bold">
-            Track per-supplier lead times and reorder triggers — Free for 50 SKUs
+            Track supplier lead times and reorder dates
           </h2>
           <p className="mt-3 text-slate-300">
-            Read-only Shopify sync · Deterministic coverage-day math + PII-free
-            AI Copilot · Zero GMV tax.
+            Read-only access to your Shopify data for inventory planning.
           </p>
           <div className="mt-6 flex flex-wrap justify-center gap-3">
             <TrackedLink

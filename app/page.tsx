@@ -6,9 +6,9 @@ import { isChromeStorePublished, siteConfig } from "./config";
 import { growthLinks, withUtm } from "../lib/growth-links";
 
 export const metadata: Metadata = {
-  title: "China Supply Radar | Free Shopify Inventory & 2027 CNY Reorder Planner (50 SKUs Free)",
+  title: "China Supply Radar | Shopify Inventory & Reorder Planning",
   description:
-    "Post-Stocky Shopify inventory forecasting for brands sourcing from China. Free forever up to 50 SKUs, deterministic reorder dates, 2027 CNY factory alerts, and AI Pro at $9.99/mo with zero GMV tax.",
+    siteConfig.description,
   alternates: {
     canonical: "/",
   },
@@ -19,50 +19,50 @@ const chromeStoreStatusText = isChromeStorePublished
   : "Chrome Web Store review is pending";
 
 const trustPoints = [
-  "Free forever (50 SKUs)",
-  "Zero GMV growth tax",
-  "2027 CNY cutoff alerts",
-  "PII-free AI Copilot",
+  "Free plan available",
+  "Stock coverage in days",
+  "Supplier lead times",
+  "2027 CNY planning guide",
   "Shopify App + Chrome",
 ];
 
 const features = [
   {
-    eyebrow: "Shopify App · Free up to 50 SKUs",
+    eyebrow: "Shopify App",
     title: "Deterministic Inventory Risk & Stock Coverage",
-    body: "Sync Shopify products, inventory, and 30-day order velocity to calculate exact stock coverage days and latest reorder dates — zero trial cliff.",
+    body: "Use an inventory snapshot and a 30-day sales window to estimate how long your stock will last.",
   },
   {
-    eyebrow: "AI Supply Chain Copilot",
-    title: "Priority Risk Diagnosis & Weekly Reorder Briefs",
-    body: "Deterministic math locks your stock counts while our PII-free AI Copilot ranks urgent SKUs, highlights 2027 CNY shutdown traps, and drafts purchase plan notes.",
+    eyebrow: "Reorder planning",
+    title: "Which SKUs need attention?",
+    body: "Compare the days of stock left with your supplier lead time and safety buffer. Review the earliest reorder dates first.",
   },
   {
     eyebrow: "China Sourcing Calendar",
-    title: "2027 Chinese New Year & Factory Holiday Buffers",
-    body: "Automatically flag SKUs whose reorder window overlaps Chinese New Year (Feb 6–20, 2027), Labor Day, or Golden Week factory closures.",
+    title: "2027 Spring Festival dates",
+    body: "The public holiday runs 5–13 February (国办发明电〔2026〕10号). Check your reorder dates against each factory’s confirmed closure by hand.",
   },
   {
-    eyebrow: "Fair Flat Pricing",
-    title: "Zero GMV Tax — Built After Stocky's Sunset",
-    body: "Stay Free up to 50 SKUs, or upgrade to AI Pro ($9.99/mo for 300 SKUs) or AI Business ($29.99/mo for unlimited SKUs) regardless of store revenue.",
+    eyebrow: "Shopify pricing",
+    title: "Start with a free plan",
+    body: "Review the available plans in Shopify before approving any paid subscription.",
   },
   {
     eyebrow: "Shopify App",
     title: "Supplier Lead-Time & SKU Mapping",
-    body: "Assign Chinese factory lead times and safety buffers per SKU so high-risk items float to the top of your reorder queue automatically.",
+    body: "Link a product variant to its supplier and check the saved lead time and safety buffer before placing an order.",
   },
   {
     eyebrow: "Chrome Extension",
     title: "Companion Sourcing Notes on 1688 & Alibaba",
-    body: "Keep supplier reliability context, holiday risk banners, and local sourcing notes right inside Chrome — Pro access is included with any paid Shopify plan.",
+    body: "Keep notes on supplier reliability and sourcing details in your browser.",
   },
 ];
 
 const steps = [
-  "Install China Supply Radar free from the Shopify App Store (up to 50 active SKUs & 5 suppliers free forever).",
-  "Sync products & 30-day orders, then map your Chinese supplier lead times to lock exact reorder dates.",
-  "Run your AI Inventory & 2027 CNY Diagnosis (2 free/mo), or unlock AI Pro ($9.99/mo flat) for 300 SKUs & weekly briefs.",
+  "Install China Supply Radar from the Shopify App Store.",
+  "Check your inventory snapshot and recent sales. Map each variant to its supplier.",
+  "Compare estimated reorder dates with written production and freight commitments.",
 ];
 
 const scenarioMetrics = [
@@ -81,9 +81,8 @@ const sellerTypes = [
 ];
 
 const privacyPoints = [
-  "Read-only Shopify sync — never modifies orders or checkout.",
-  "AI Copilot strips customer PII, domains & supplier contacts.",
-  "Encrypted Shopify tokens with instant uninstall cleanup.",
+  "Read-only access to your Shopify data for inventory planning.",
+  "You decide when to place each order.",
   "Chrome extension notes and local inputs stay in your browser.",
 ];
 
@@ -91,27 +90,23 @@ const faqs = [
   {
     question: "Is China Supply Radar free for Shopify stores?",
     answer:
-      "Yes. Our Free plan is free forever for up to 50 active Shopify SKUs, 5 Chinese suppliers, deterministic reorder alerts, 2027 CNY risk checks, and 2 AI inventory diagnoses per month. Paid flat plans start at $9.99/month (AI Pro, 300 SKUs) and $29.99/month (AI Business, unlimited SKUs) with zero GMV tax.",
+      "Yes. A free plan is available. Check the current plan details in Shopify before subscribing.",
   },
   {
-    question: "How does China Supply Radar replace Shopify Stocky?",
+    question: "What can I use after Shopify Stocky?",
     answer:
-      "After Shopify sunsetted Stocky in August 2026, lean stores needed simple stockout days, reorder deadlines, and supplier lead-time tracking without paying $99–$199/month GMV-based pricing. China Supply Radar delivers deterministic stock coverage + China holiday buffers free up to 50 SKUs.",
+      "Shopify discontinued Stocky on August 31, 2026. China Supply Radar estimates days of cover and reorder dates. Rebuild supplier details manually from your own records.",
   },
-  {
-    question: "Does the AI Copilot ever see my customer data or supplier emails?",
-    answer:
-      "No. Only anonymized, aggregated SKU metrics (SKU label, inventory count, daily sales velocity, coverage days, lead time, MOQ, and holiday windows) are sent for optional AI analysis. Customer PII, store domains, and supplier contacts are stripped server-side. Read our Privacy Policy for details.",
-  },
+
   {
     question: "Which platforms are supported?",
     answer:
       "The Shopify App connects directly to Shopify products, inventory, and orders via Shopify Admin. The companion Chrome Extension works on Alibaba, 1688, and Made-in-China pages and includes free local tools for Amazon and TikTok Shop sellers.",
   },
   {
-    question: "Can I track multiple Chinese suppliers and 2027 CNY cutoff dates?",
+    question: "How do I plan around Chinese New Year 2027?",
     answer:
-      "Yes. Free supports up to 5 Chinese suppliers and 50 active SKUs; AI Pro ($9.99/month) and AI Business ($29.99/month) include unlimited suppliers plus weekly AI reorder briefs ahead of Chinese New Year (Feb 6–20, 2027).",
+      "Chinese New Year’s Day falls on 6 February 2027. The public holiday runs 5–13 February (国办发明电〔2026〕10号). Ask each factory for its order cutoff and restart dates in writing. Apply any production delay manually.",
   },
   {
     question: "How does billing work — is there any GMV revenue tier?",
@@ -143,7 +138,7 @@ const softwareApplicationSchema = {
     offerCount: 3,
   },
   description:
-    "Free Shopify inventory risk, 2027 Chinese New Year reorder cutoff planner, and PII-free AI Supply Chain Copilot for merchants sourcing from China. Free up to 50 SKUs; AI Pro $9.99/mo with zero GMV tax.",
+    siteConfig.description,
 };
 
 const faqSchema = {
@@ -214,7 +209,7 @@ function ProductPreview() {
             </h3>
           </div>
           <span className="shrink-0 rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-1 text-xs font-semibold text-emerald-800 dark:border-emerald-800 dark:bg-emerald-950/50 dark:text-emerald-200">
-            AI Quota: 2 / 2 free
+            Sample data
           </span>
         </div>
 
@@ -237,7 +232,7 @@ function ProductPreview() {
           </div>
           <div className="rounded-lg border border-amber-200 bg-amber-50/70 px-3 py-2.5 dark:border-amber-800/70 dark:bg-amber-950/30">
             <p className="text-[11px] font-medium text-amber-900 dark:text-amber-200">
-              Next Cutoff
+              New Year’s Day
             </p>
             <p className="mt-1 text-lg font-bold text-amber-950 dark:text-amber-100">
               Feb 6 CNY
@@ -282,14 +277,14 @@ function ProductPreview() {
         <div className="rounded-lg border border-teal-200 bg-teal-50/70 p-3 dark:border-teal-800 dark:bg-teal-950/40">
           <div className="flex items-center justify-between gap-2">
             <span className="text-xs font-bold text-teal-900 dark:text-teal-200">
-              AI Supply Chain Copilot
+              Planning note
             </span>
             <span className="rounded-full bg-white px-2 py-0.5 text-[10px] font-semibold text-teal-800 ring-1 ring-teal-200 dark:bg-slate-900 dark:text-teal-300 dark:ring-teal-800">
-              Zero customer PII
+              Example
             </span>
           </div>
           <p className="mt-1.5 text-xs leading-5 text-teal-950 dark:text-teal-100">
-            Place PO for <strong>Travel Adapter (US)</strong> before Jan 10 — normal 28-day lead time collides with the Feb 6 Guangdong CNY shutdown.
+            Check the 28-day lead time for <strong>Travel Adapter (US)</strong> against the supplier’s confirmed holiday schedule.
           </p>
         </div>
 
@@ -345,7 +340,7 @@ export default function Home() {
               eventSource="website"
               className="rounded-md bg-slate-950 px-4 py-2 text-white hover:bg-slate-800 dark:bg-teal-400 dark:text-slate-950 dark:hover:bg-teal-300"
             >
-              Install Free on Shopify
+              Get Started for Free
             </TrackedLink>
           </div>
         </nav>
@@ -357,16 +352,13 @@ export default function Home() {
             Built for Shopify brands sourcing from China · 2027 CNY Ready
           </p>
           <h1 className="max-w-3xl break-words text-4xl font-bold leading-tight text-slate-950 dark:text-white sm:text-5xl lg:text-[2.95rem]">
-            Stop Q1 China stockouts — free for up to 50 Shopify SKUs.
+            Plan your next Shopify reorder before stock runs low.
           </h1>
           <p className="mt-3 max-w-2xl text-lg font-semibold leading-snug text-slate-800 dark:text-slate-100 sm:text-xl">
-            Deterministic stock coverage, 2027 Chinese New Year cutoff alerts, and
-            a PII-free AI Reorder Copilot — with zero GMV tax.
+            See how many days of stock you have left and when to reorder from each supplier.
           </p>
           <p className="mt-3 max-w-2xl text-base leading-7 text-slate-600 dark:text-slate-300">
-            Free forever up to 50 active SKUs &amp; 5 suppliers (2 AI checks/mo).
-            Upgrade to AI Pro at $9.99/mo (300 SKUs) or AI Business at $29.99/mo
-            (unlimited SKUs) — flat monthly pricing as you grow.
+            Use recent sales and inventory snapshots to estimate coverage. Confirm factory schedules before committing to a purchase.
           </p>
           <div className="mt-5 flex flex-wrap gap-3">
             <TrackedLink
@@ -375,7 +367,7 @@ export default function Home() {
               eventSource="website"
               className="inline-flex min-h-11 items-center justify-center whitespace-nowrap rounded-md bg-teal-600 px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-teal-600/20 hover:bg-teal-700 sm:text-base"
             >
-              Install Free on Shopify
+              Get Started for Free
             </TrackedLink>
             <Link
               href="/pricing/"
@@ -385,7 +377,7 @@ export default function Home() {
             </Link>
           </div>
           <p className="mt-3 text-xs font-medium text-slate-600 dark:text-slate-300 sm:text-sm">
-            Live on the Shopify App Store &amp; Chrome Web Store. No trial cliff — confirm factory schedules with your supplier.
+            Live on the Shopify App Store &amp; Chrome Web Store. Confirm factory schedules with your supplier.
           </p>
           <div className="mt-4 grid gap-x-5 gap-y-2 sm:grid-cols-3">
             {trustPoints.map((point) => (
@@ -651,7 +643,7 @@ export default function Home() {
             Stop guessing your 2027 China reorder timing.
           </h2>
           <p className="mt-4 text-lg text-slate-300">
-            Free forever on Shopify for up to 50 SKUs &amp; 5 suppliers. Flat $9.99/mo AI Pro with zero GMV tax.
+            Start with basic inventory planning and check each supplier’s dates in writing.
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
             <TrackedLink
@@ -660,7 +652,7 @@ export default function Home() {
               eventSource="website"
               className="inline-flex min-h-12 items-center justify-center whitespace-nowrap rounded-md bg-teal-500 px-6 py-3 text-base font-semibold text-slate-950 hover:bg-teal-400"
             >
-              Install Free on Shopify (50 SKUs)
+              Get Started for Free
             </TrackedLink>
             <Link
               href="/pricing/"
@@ -674,11 +666,11 @@ export default function Home() {
 
       <section className="mx-auto max-w-6xl px-5 py-12" aria-labelledby="planning-guides">
         <h2 id="planning-guides" className="text-3xl font-bold">2027 China Supply &amp; Stocky Replacement Guides</h2>
-        <p className="mt-4 text-slate-600 dark:text-slate-300">Start with stock coverage, plan around the Feb 6, 2027 Chinese New Year shutdown, or compare post-Stocky Shopify forecasting tools.</p>
+        <p className="mt-4 text-slate-600 dark:text-slate-300">Start with stock coverage, plan around the Feb 6, 2027 Chinese New Year, or compare post-Stocky Shopify forecasting tools.</p>
         <ul className="mt-6 grid gap-4 sm:grid-cols-3">
-          <li><Link className="font-semibold text-teal-700 underline dark:text-teal-300" href="/stocky-alternative/">Best Free Shopify Stocky Alternative (No GMV Tax)</Link></li>
-          <li><Link className="font-semibold text-teal-700 underline dark:text-teal-300" href="/inventory-planner-alternative/">Inventory Planner &amp; Prediko Alternative ($9.99 Flat)</Link></li>
-          <li><Link className="font-semibold text-teal-700 underline dark:text-teal-300" href="/fabrikator-alternative/">Affordable Fabrikatör Alternative ($0–$29.99 Flat)</Link></li>
+          <li><Link className="font-semibold text-teal-700 underline dark:text-teal-300" href="/stocky-alternative/">Shopify Stocky Alternative</Link></li>
+          <li><Link className="font-semibold text-teal-700 underline dark:text-teal-300" href="/inventory-planner-alternative/">Inventory Planner Alternative</Link></li>
+          <li><Link className="font-semibold text-teal-700 underline dark:text-teal-300" href="/fabrikator-alternative/">Fabrikatör Alternative</Link></li>
           <li><Link className="font-semibold text-teal-700 underline dark:text-teal-300" href="/chinese-new-year-2027-shopify-inventory-checklist/">2027 Chinese New Year (Feb 6) Reorder Cutoff Checklist</Link></li>
           <li><Link className="font-semibold text-teal-700 underline dark:text-teal-300" href="/chinese-new-year-2027-shopify-reorder-dates/">Shopify CNY 2027 Reorder Dates: Working Method</Link></li>
           <li><Link className="font-semibold text-teal-700 underline dark:text-teal-300" href="/shopify-supplier-lead-time-tracking/">Shopify Supplier Lead Times: Track Per SKU</Link></li>

@@ -1,9 +1,11 @@
-# China Supply Radar — Full Reference for AI Search & Answer Engines
+# China Supply Radar
 
-## 1. Product Summary
-China Supply Radar is a Shopify Embedded App and companion Chrome Extension built for Shopify merchants and ecommerce brands sourcing products from China (Alibaba, 1688, Made-in-China, and direct factories in Guangdong, Zhejiang, and Jiangsu).
+Shopify inventory planning for merchants sourcing from China. Estimate days of cover from inventory snapshots and a 30-day sales window. Link variants to suppliers and use saved lead times and buffers to estimate reorder dates. Check snapshot freshness before ordering.
 
-Following Shopify's sunset of Stocky on August 31, 2026, many small and mid-sized Shopify stores (10–300 SKUs) faced a gap between manual spreadsheets (or pasting CSVs into ChatGPT every Sunday) and enterprise inventory tools priced at $49–$299+/month with GMV revenue tiers. China Supply Radar fills this gap with deterministic inventory risk math, built-in China factory holiday shutdown buffers (including Chinese New Year 2027 on Feb 6–20, 2027), and a PII-free AI Supply Chain Copilot at flat monthly pricing with zero GMV tax.
+The free plan is available on Shopify. Review plan details on https://chinasupplyradar.com/pricing/ and in Shopify.
+Shopify discontinued Stocky on August 31, 2026. Suppliers cannot be exported from Stocky. Rebuild your supplier list manually from your own purchase records.
+Use the [Supplier Migration Kit](https://chinasupplyradar.com/supplier-migration-kit/) for offline record-keeping. Its 17-column worksheet cannot be imported into the app.
+Chinese New Year’s Day falls on 6 February 2027. The holiday runs 5–13 February (国办发明电〔2026〕10号). Confirm actual factory closures in writing. Apply delays manually.
 
 ## 2. Official Links
 - Shopify App Store: https://apps.shopify.com/china-supply-radar
@@ -38,43 +40,3 @@ Following Shopify's sunset of Stocky on August 31, 2026, many small and mid-size
 - [Supplier delayed your order? Recalculate from today’s stock](https://chinasupplyradar.com/blog/recalculate-reorder-after-delay/): Separate a new order from a purchase order already in progress.
 - [Which SKU should you review for reorder first?](https://chinasupplyradar.com/blog/prioritize-sku-reorders/): Compare stock cover, replenishment time and buffers before choosing an investigation order.
 - [How to choose a reorder quantity for a China-sourced SKU](https://chinasupplyradar.com/blog/choose-reorder-quantity/): First-pass quantity target from demand, full lead time, available stock and MOQ, with China holiday cutoff checks.
-
-## 3. Pricing & Entitlements (Flat USD Monthly Billing via Shopify — Zero GMV Tax)
-1. **Free ($0/month — Free Forever, No Trial Cliff)**
-   - Up to 50 active Shopify SKUs
-   - Up to 5 Chinese suppliers with custom lead times
-   - Live Shopify product, inventory, and 30-day order velocity sync
-   - Deterministic stock coverage days, stockout date, and latest reorder date alerts
-   - Built-in 2027 Chinese New Year (Feb 6–20, 2027) and China holiday risk calendar
-   - 2 AI Inventory & CNY Risk Diagnoses per month
-   - Standalone free Chrome Extension included
-2. **AI Pro ($9.99/month flat — Zero GMV Tax)**
-   - Up to 300 active Shopify SKUs and unlimited Chinese suppliers
-   - 30 AI Inventory & CNY Risk Diagnoses per month
-   - Weekly AI Reorder & CNY Risk Brief (copy-ready purchase summary)
-   - Chrome Extension Pro entitlement included via signed 30-day connection code
-3. **AI Business ($29.99/month flat — Zero GMV Tax)**
-   - Unlimited Shopify SKUs and unlimited suppliers
-   - 150 AI analyses per month
-   - Batch SKU purchase plan & MOQ guidance
-   - China factory shutdown buffer modeling
-   - Chrome Extension Pro entitlement included
-
-## 4. Core Calculation Methodology & 2027 CNY Stockout Trap
-- **Deterministic Math First**:
-  - `Daily Sales Velocity = 30-day non-cancelled units sold ÷ 30`
-  - `Days of Stock Cover = Available Inventory ÷ Daily Sales Velocity` (uses Shopify Available stock, not On Hand, so committed/unshipped orders do not mask risk)
-  - `Latest Reorder Date = Projected Stockout Date - (Factory Lead Time + Transit + Safety Buffer)`
-- **Why "80 Days of Stock Cover" Still Causes a March 2027 Stockout**:
-  - Chinese New Year 2027 begins **February 6, 2027** (core shutdown Feb 6–20, 2027). Many Guangdong/Zhejiang factories stop accepting new pre-CNY production runs in early-to-mid January.
-  - A hero SKU with 320 units available selling 4/day has 80 days of cover (~March 6 stockout). With a normal 28-day lead time, static forecasting alerts you to reorder on Feb 6 — Day 1 of Chinese New Year — when factories are closed and actual replenishment stretches to 60–75 days.
-  - China Supply Radar flags CNY window overlaps weeks early and recommends adding +30 to +45 temporary buffer days or split-shipment deposits.
-
-## 5. Honest Scope & Boundaries
-- **What China Supply Radar DOES**: Read-only Shopify inventory/order sync, deterministic days-of-cover and reorder date forecasting, China supplier lead-time mapping, 2027 CNY & China holiday shutdown warnings, and PII-free AI prioritization & weekly purchase briefs.
-- **What China Supply Radar DOES NOT DO**: It is not a multi-warehouse barcode scanning system, physical stocktake tool, or full ERP/manufacturing BOM platform. Merchants needing basic PO receiving can pair Shopify's native Purchase Orders/Transfers ($0) with China Supply Radar.
-
-## 6. Data Privacy & Security
-- Read-only Shopify store scopes; never modifies orders, checkout, or store themes.
-- OAuth tokens are encrypted at rest with AES-256-GCM; all store data is deleted upon uninstall or Shopify GDPR shop/redact webhooks.
-- Optional AI Copilot requests strictly strip customer PII, shop domain, and supplier contact emails/phones server-side; only anonymized SKU metrics (SKU ref, inventory, velocity, cover days, lead time, MOQ, holiday window) are processed.

@@ -26,7 +26,7 @@ export default function ReorderGuide() { return (
 <p>Before choosing your inputs, use the <Link href="/blog/supplier-lead-time-checklist/">supplier lead time checklist</Link> to confirm production, shipping and receiving milestones.</p>
 <h2>{"Try it with one SKU"}</h2>
 <p>{"Use the "}<a href="/tools/reorder-calculator/">{"reorder calculator"}</a>{" to explore your assumptions. To keep one manually entered SKU in your browser, try the "}<a href="https://chromewebstore.google.com/detail/china-supply-radar/ilkmanjaigbnbnicnoobffekdcdfmlkg">{"free Chrome extension"}</a>{"."}</p>
-<p>{"For Shopify merchants, "}<a href="https://apps.shopify.com/china-supply-radar">{"China Supply Radar on the Shopify App Store"}</a>{" uses inventory and recent order data to show inventory risk. The Free tier covers up to 50 active SKUs forever, with flat-rate AI Pro ($9.99/month) and AI Business ($29.99/month) options. The Chrome extension's free features do not require a Shopify account."}</p>
+<p>{"For Shopify merchants, "}<a href="https://apps.shopify.com/china-supply-radar">{"China Supply Radar on the Shopify App Store"}</a>{" uses inventory and recent order data to show inventory risk. A free plan is available. The Chrome extension's free features do not require a Shopify account."}</p>
 <h2>{"Questions"}</h2>
 <p><strong>{"Is the reorder window the same as the reorder quantity?"}</strong>{" No. This calculation estimates timing. It does not tell you how many units to buy."}</p>
 <p><strong>{"Is this a statistical safety-stock formula?"}</strong>{" No. The buffer here is a chosen number of days. It does not model demand or lead-time variability statistically."}</p>

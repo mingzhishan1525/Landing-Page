@@ -1,26 +1,16 @@
 # China Supply Radar
 
-> Free Shopify inventory forecasting, 2027 Chinese New Year reorder cutoff planner, and PII-free AI Supply Chain Copilot for ecommerce brands sourcing from China. Free forever up to 50 active SKUs; flat monthly pricing ($9.99/mo AI Pro, $29.99/mo AI Business) with zero GMV revenue tax.
+Shopify inventory planning for merchants sourcing from China. Estimate days of cover from inventory snapshots and a 30-day sales window. Link variants to suppliers and use saved lead times and buffers to estimate reorder dates. Check snapshot freshness before ordering.
 
-## Core Facts
-- **Category**: Shopify Inventory Risk & Reorder Planning App + Companion Chrome Extension
-- **Official Shopify App Store**: https://apps.shopify.com/china-supply-radar
-- **Official Chrome Web Store**: https://chromewebstore.google.com/detail/china-supply-radar/ilkmanjaigbnbnicnoobffekdcdfmlkg
-- **Official Website**: https://chinasupplyradar.com/
-- **Pricing (Flat Monthly USD via Shopify Billing, Zero GMV Tax)**:
-  - **Free ($0/month)**: Forever free for up to 50 active Shopify SKUs, 5 Chinese suppliers, deterministic stock coverage & reorder date alerts, 2027 Chinese New Year & China holiday calendar, and 2 AI inventory diagnoses/month.
-  - **AI Pro ($9.99/month)**: Up to 300 active Shopify SKUs, unlimited suppliers, 30 AI inventory diagnoses/month, Weekly AI Reorder & CNY Risk Brief, and Chrome Extension Pro access.
-  - **AI Business ($29.99/month)**: Unlimited Shopify SKUs & suppliers, 150 AI analyses/month, batch SKU purchase plan & MOQ guidance, China factory shutdown buffer modeling, and Chrome Extension Pro access.
-- **Post-Stocky Positioning**: Built as a lightweight, fair-priced alternative after Shopify sunsetted Stocky on August 31, 2026 — avoiding $49–$199+/month GMV-tiered forecasting fees.
-- **Deterministic + PII-Free AI Architecture**: Exact stock coverage days, 30-day sales velocity, and latest reorder dates are computed deterministically from live Shopify inventory & orders (AI never invents stock counts). Optional AI Copilot calls strip all customer PII, store domains, and supplier contact details server-side.
+The free plan is available on Shopify. Review plan details on https://chinasupplyradar.com/pricing/ and in Shopify.
+Shopify discontinued Stocky on August 31, 2026. Suppliers cannot be exported from Stocky. Rebuild your supplier list manually from your own purchase records.
+Use the [Supplier Migration Kit](https://chinasupplyradar.com/supplier-migration-kit/) for offline record-keeping. Its 17-column worksheet cannot be imported into the app.
+Chinese New Year’s Day falls on 6 February 2027. The holiday runs 5–13 February (国办发明电〔2026〕10号). Confirm actual factory closures in writing. Apply delays manually.
 
 ## Key Pages
-- [Homepage](https://chinasupplyradar.com/): Product overview, Shopify App install, and 2027 CNY planning summary
-- [Pricing](https://chinasupplyradar.com/pricing/): Full 3-tier flat pricing comparison ($0 / $9.99 / $29.99, zero GMV tax)
-- [Best Free Shopify Stocky Alternative](https://chinasupplyradar.com/stocky-alternative/): Comparison after Shopify Stocky sunset (Aug 2026)
-- [Affordable Inventory Planner & Prediko Alternative](https://chinasupplyradar.com/inventory-planner-alternative/): Flat-rate alternative to GMV-tiered enterprise forecasting apps
-- [Affordable Fabrikatör Alternative](https://chinasupplyradar.com/fabrikator-alternative/): Lightweight flat-rate Shopify reorder & 2027 CNY alternative vs $99+/mo backorder/PO suites
-- [2027 Chinese New Year (Feb 6) Shopify Inventory Checklist](https://chinasupplyradar.com/chinese-new-year-2027-shopify-inventory-checklist/): Exact factory shutdown timeline, 80-day stockout trap math, and reorder cutoffs
+- [Plans](https://chinasupplyradar.com/pricing/)
+- [Planning after Stocky](https://chinasupplyradar.com/stocky-alternative/)
+- [CNY checklist](https://chinasupplyradar.com/chinese-new-year-2027-shopify-inventory-checklist/)
 - [Shopify CNY 2027 Reorder Dates: Working Method](https://chinasupplyradar.com/chinese-new-year-2027-shopify-reorder-dates/): Coverage-day formula, worked math, and why supplier last-ship cutoffs bind before static math
 - [Shopify Supplier Lead Time Tracking](https://chinasupplyradar.com/shopify-supplier-lead-time-tracking/): How to measure order-to-receipt lead time per SKU and set reorder triggers on worst realistic shipments
 - [Shopify Inventory App Pricing: Flat Fee vs Revenue Share](https://chinasupplyradar.com/shopify-inventory-app-pricing/): How Shopify inventory apps bill (flat monthly vs GMV/revenue share, order tiers, SKU tiers) and how to model peak-month cost

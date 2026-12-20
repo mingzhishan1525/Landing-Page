@@ -14,12 +14,12 @@ export const chinaHolidays: ChinaHoliday[] = [
     id: "cny-2027",
     name: "Chinese New Year 2027",
     slug: "chinese-new-year-2027",
-    startDate: "2027-02-06",
-    endDate: "2027-02-20",
+    startDate: "2027-02-05",
+    endDate: "2027-02-13",
     impactLevel: "high",
     bufferDays: 21,
     description:
-      "The highest-risk annual shutdown window for China sourcing, with factory slowdowns often starting before the official holiday.",
+      "Public holiday per 国办发明电〔2026〕10号. Chinese New Year’s Day falls on 6 February. Factory closures vary by supplier.",
   },
   {
     id: "national-day-2026",

@@ -23,11 +23,11 @@ export const seoArticles: SeoArticle[] = [
     intro:
       "Chinese New Year 2027 is the most important supply risk window for ecommerce sellers sourcing from China.",
     datePublished: "2026-06-14",
-    keyDates: ["Holiday starts: 2027-02-06", "Estimated shutdown window: 2027-02-06 to 2027-02-20"],
+    keyDates: ["Chinese New Year’s Day falls on 6 February 2027.", "Public holiday from 5–13 February 2027 (国办发明电〔2026〕10号). Make-up workdays fall on 31 January and 14 February.", "Factory closures vary. Confirm each supplier’s dates in writing."],
     riskLevel: "High",
-    recommendedOrderDeadline: "2027-01-01 for many standard ecommerce replenishment orders.",
+    recommendedOrderDeadline: "Work back from the required receipt date using confirmed production, shipping and buffer days.",
     howRadarHelps: [
-      "Highlights China holiday impact near reorder decisions.",
+      "Use the separate holiday calculator to check public dates manually.",
       "Shows upcoming stockout risk before supplier delays hit inventory.",
       "Helps sellers compare lead time, sales velocity, and safety buffers.",
     ],

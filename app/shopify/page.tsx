@@ -4,9 +4,9 @@ import { growthLinks, withUtm } from "../../lib/growth-links";
 
 export const metadata = {
   alternates: { canonical: "/shopify/" },
-  title: "Shopify Inventory & 2027 CNY Reorder App (Free 50 SKUs) | China Supply Radar",
+  title: "Shopify Inventory & Reorder App | China Supply Radar",
   description:
-    "Free forever for up to 50 Shopify SKUs. Sync inventory & 30-day orders for exact stock coverage, 2027 Chinese New Year cutoff alerts, and AI Pro ($9.99/mo flat, zero GMV tax).",
+    "Estimate stock coverage and reorder dates from recent Shopify sales and inventory snapshots. Plan around supplier lead times and buffers.",
 };
 
 const features = [
@@ -82,7 +82,7 @@ export default function ShopifyPage() {
             eventSource="shopify"
             className="mt-7 inline-flex min-h-12 items-center justify-center rounded-md bg-teal-600 px-6 py-3 text-base font-semibold text-white hover:bg-teal-700"
           >
-            Install Free on Shopify (50 SKUs) · AI Pro $9.99/mo
+            Get Started for Free
           </TrackedLink>
         </div>
 

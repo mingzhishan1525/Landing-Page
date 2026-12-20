@@ -152,31 +152,31 @@ export default function BlogPage() {
             <div className="rounded-xl border border-slate-200 bg-white p-5 dark:border-slate-700 dark:bg-slate-900">
               <h3 className="text-lg font-bold">
                 <Link href="/stocky-alternative/" className="text-teal-700 underline underline-offset-4 dark:text-teal-300">
-                  Best Free Shopify Stocky Alternative (Post-Aug 2026)
+                  Planning after Shopify Stocky
                 </Link>
               </h3>
               <p className="mt-2 text-sm leading-6 text-slate-600 dark:text-slate-300">
-                Data export steps, what native Shopify Purchase Orders handle free, and flat-rate forecasting for 50–300+ SKUs.
+                Check which records can be recovered and rebuild supplier details by hand.
               </p>
             </div>
             <div className="rounded-xl border border-slate-200 bg-white p-5 dark:border-slate-700 dark:bg-slate-900">
               <h3 className="text-lg font-bold">
                 <Link href="/inventory-planner-alternative/" className="text-teal-700 underline underline-offset-4 dark:text-teal-300">
-                  Affordable Inventory Planner &amp; Prediko Alternative
+                  Inventory Planner alternative
                 </Link>
               </h3>
               <p className="mt-2 text-sm leading-6 text-slate-600 dark:text-slate-300">
-                Compare deterministic coverage-day math and flat $0–$29.99/mo pricing against GMV-tiered enterprise suites.
+                Check inventory coverage and supplier lead times before choosing a planning tool.
               </p>
             </div>
             <div className="rounded-xl border border-slate-200 bg-white p-5 dark:border-slate-700 dark:bg-slate-900 sm:col-span-2">
               <h3 className="text-lg font-bold">
                 <Link href="/fabrikator-alternative/" className="text-teal-700 underline underline-offset-4 dark:text-teal-300">
-                  Affordable Fabrikatör Alternative for Shopify (Zero GMV Tax)
+                  Affordable Fabrikatör Alternative for Shopify
                 </Link>
               </h3>
               <p className="mt-2 text-sm leading-6 text-slate-600 dark:text-slate-300">
-                When to choose a lightweight flat-rate China reorder planner instead of a $99+/mo backorder and PO suite.
+                Review how to estimate reorder dates for suppliers in China.
               </p>
             </div>
           </div>

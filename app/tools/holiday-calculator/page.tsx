@@ -18,14 +18,14 @@ const faqSchema = {
 export const metadata = {
   title: "Free 2027 Chinese New Year (Feb 6) & China Holiday Risk Calculator | China Supply Radar",
   description:
-    "Free calculator for Shopify & ecommerce sellers sourcing from China. Check if your reorder date collides with the Feb 6–20, 2027 Chinese New Year factory shutdown.",
+    "Free calculator for Shopify & ecommerce sellers sourcing from China. Compare your order date with public holiday dates.",
   alternates: {
     canonical: "/tools/holiday-calculator/",
   },
   openGraph: {
     title: "Free 2027 Chinese New Year (Feb 6) & China Holiday Risk Calculator | China Supply Radar",
     description:
-      "Free calculator for Shopify & ecommerce sellers sourcing from China. Check if your reorder date collides with the Feb 6–20, 2027 Chinese New Year factory shutdown.",
+      "Free calculator for Shopify & ecommerce sellers sourcing from China. Compare your order date with public holiday dates.",
     url: "/tools/holiday-calculator/",
   },
 };
@@ -43,8 +43,7 @@ export default function HolidayCalculatorPage() {
         </p>
         <h1 className="mt-4 text-4xl font-bold">China Holiday Risk Calculator</h1>
         <p className="mt-4 max-w-2xl text-lg leading-8 text-slate-600 dark:text-slate-300">
-          Check whether a supplier order date conflicts with major Chinese
-          holiday shutdown windows.
+          Compare an order date with public holidays. The 2027 Spring Festival holiday runs 5–13 February (国办发明电〔2026〕10号). This standalone estimate uses planning buffers. Confirm the actual closure with your supplier in writing.
         </p>
         <div className="mt-8">
           <HolidayCalculator />

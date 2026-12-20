@@ -8,63 +8,42 @@ export const metadata = {
   alternates: { canonical: "/pricing/" },
   title: "Pricing | China Supply Radar",
   description:
-    "Flat monthly pricing for China Supply Radar on Shopify — free forever for up to 50 SKUs, AI Pro at $9.99/month, and AI Business at $29.99/month with no GMV tax.",
+    "Compare Shopify plans for China Supply Radar. Start with Free, or review AI Pro at $9.99/month and AI Business at $29.99/month.",
 };
 
 const plans = [
   {
     name: "Free",
     price: "$0/month",
-    badge: "Free forever",
+    badge: "Getting started",
     featured: false,
-    ctaLabel: "Install Free (50 SKUs)",
+    ctaLabel: "Get Started for Free",
     ctaSource: "pricing_free",
     buttonName: "pricing_install_free",
-    description:
-      "Deterministic stock coverage, China holiday risk, and 2 AI inventory checks/month on Shopify—plus our standalone Chrome extension.",
-    features: [
-      "Up to 50 active Shopify SKUs & 5 suppliers",
-      "Deterministic stock coverage days & reorder dates",
-      "2027 Chinese New Year & China holiday risk calendar",
-      "2 AI inventory risk diagnoses / month (PII-free)",
-      "Standalone Chrome Extension included",
-    ],
+    description: "Try basic planning on your own store.",
+    features: ["Estimate days of cover", "Review reorder dates"],
   },
   {
     name: "AI Pro",
     price: "$9.99/month",
-    badge: "Most popular · Zero GMV tax",
+    badge: "Monthly plan",
     featured: true,
     ctaLabel: "Start AI Pro ($9.99/mo)",
     ctaSource: "pricing_ai_pro",
     buttonName: "pricing_upgrade_pro",
-    description:
-      "Flat pricing for growing Shopify brands sourcing from China—stop paying $49–$199/mo GMV tiers or pasting CSVs into ChatGPT.",
-    features: [
-      "Up to 300 active Shopify SKUs & unlimited suppliers",
-      "Flat monthly rate — never scales with store GMV",
-      "30 AI inventory diagnoses / month",
-      "Weekly AI Reorder & CNY Risk Brief",
-      "Chrome Extension Pro entitlement included",
-    ],
+    description: "Review AI Pro in Shopify before upgrading.",
+    features: ["Check current usage limits in the app", "Approve charges in Shopify"],
   },
   {
     name: "AI Business",
     price: "$29.99/month",
-    badge: "Unlimited SKUs",
+    badge: "Monthly plan",
     featured: false,
     ctaLabel: "Start AI Business ($29.99/mo)",
     ctaSource: "pricing_ai_business",
     buttonName: "pricing_upgrade_business",
-    description:
-      "Full catalog coverage, batch SKU purchase planning, and China factory shutdown buffer modeling for larger catalogs.",
-    features: [
-      "Unlimited Shopify SKUs & suppliers",
-      "150 AI inventory & purchase analyses / month",
-      "Batch SKU purchase plan & MOQ guidance",
-      "China factory shutdown buffer modeling",
-      "Chrome Extension Pro entitlement included",
-    ],
+    description: "Compare AI Business with your current plan before subscribing.",
+    features: ["Check catalog limits in the app", "Confirm included features before upgrading"],
   },
 ];
 
@@ -93,7 +72,7 @@ export default function PricingPage() {
               eventSource="pricing_page"
               className="whitespace-nowrap rounded-md bg-slate-950 px-4 py-2 font-semibold text-white hover:bg-slate-800 dark:bg-teal-400 dark:text-slate-950 dark:hover:bg-teal-300"
             >
-              Install Free on Shopify
+              Get Started for Free
             </TrackedLink>
           </div>
         </nav>
@@ -104,12 +83,10 @@ export default function PricingPage() {
           Pricing
         </p>
         <h1 className="mt-4 text-4xl font-bold leading-tight text-slate-950 dark:text-white sm:text-5xl">
-          Flat monthly pricing. Zero GMV tax.
+          Shopify plans and pricing
         </h1>
         <p className="mt-5 max-w-3xl text-lg leading-8 text-slate-600 dark:text-slate-300">
-          Start free forever on Shopify for up to 50 active SKUs and 5 suppliers.
-          Upgrade only when you need weekly AI reorder briefs ($9.99/month) or
-          unlimited SKU batch planning ($29.99/month).
+          Start with a free plan. Review current features and usage limits in Shopify before choosing a paid plan.
         </p>
 
         <div className="mt-10 grid gap-6 md:grid-cols-3">
@@ -173,9 +150,7 @@ export default function PricingPage() {
           Paid subscriptions are billed every 30 days in USD through Shopify
           Billing (AI Pro $9.99/month, AI Business $29.99/month; legacy Pro
           $29/month subscriptions remain supported). Review current billing terms
-          in Shopify before approving a subscription. Deterministic math governs
-          your stock coverage and reorder dates; optional AI analyses only
-          process anonymized SKU-level metrics with zero customer PII.
+          in Shopify before approving a subscription.
         </p>
 
         <div className="mt-6 flex flex-wrap gap-4">
@@ -186,7 +161,7 @@ export default function PricingPage() {
             commercialEvent="UPGRADE_CLICK"
             className="inline-flex min-h-12 items-center justify-center whitespace-nowrap rounded-md bg-teal-600 px-6 py-3 text-base font-semibold text-white hover:bg-teal-700"
           >
-            Install on Shopify · Free up to 50 SKUs
+            Get Started for Free
           </TrackedLink>
           <InstallCta
             label="Add Chrome Extension — Free"

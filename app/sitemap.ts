@@ -12,6 +12,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/pricing",
     "/shopify",
     "/stocky-alternative",
+    "/supplier-migration-kit",
     "/inventory-planner-alternative",
     "/fabrikator-alternative",
     "/chinese-new-year-2027-shopify-inventory-checklist",
@@ -21,6 +22,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/tools/holiday-calculator",
   ]);
   const lastModifiedByPath: Record<string, string> = {
+    "/supplier-migration-kit": "2026-12-20T00:00:00.000Z",
     "/blog/choose-reorder-quantity": "2026-12-18T00:00:00.000Z",
   };
 
@@ -29,6 +31,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/pricing",
     "/shopify",
     "/stocky-alternative",
+    "/supplier-migration-kit",
     "/inventory-planner-alternative",
     "/fabrikator-alternative",
     "/chinese-new-year-2027-shopify-inventory-checklist",
