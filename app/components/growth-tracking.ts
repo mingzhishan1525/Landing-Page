@@ -13,7 +13,7 @@ const sources = new Map([
   ["blog", "internal"],
 ]);
 const campaigns =
-  /^(?:growth_engine_v1|cny2027|stocky-migration|csr|reorder-calculator|stocky|supplier-migration-kit)-20\d\d(?:0[1-9]|1[0-2])$/;
+  /^(?:growth_engine_v1|(?:cny2027|stocky-migration|csr|reorder-calculator|stocky|supplier-migration-kit)-20\d\d(?:0[1-9]|1[0-2]))$/;
 const origins = new Set([
   "https://community.shopify.com",
   "https://pitchwall.com",
