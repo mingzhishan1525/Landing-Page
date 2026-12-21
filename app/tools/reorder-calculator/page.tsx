@@ -68,6 +68,7 @@ export default function ReorderCalculatorPage() {
           <p>Enter the full time until replacement stock becomes sellable as lead time. If production takes 14 days and shipping takes seven sequential days, enter 21 days. Include any additional receiving time that applies; avoid counting overlapping stages twice.</p>
           <p>“Safety Stock Days” is a buffer you choose. This tool does not calculate statistical safety stock or a probability of stocking out. Use positive daily sales and sellable inventory available for future demand. A zero-sales input cannot provide a meaningful coverage estimate.</p>
           <p>The estimate assumes steady demand and excludes incoming purchase orders. A zero or negative window calls for reviewing the inputs and replenishment options; it does not establish a purchase quantity or guarantee a stockout.</p>
+          <p>To review at-risk SKUs using your own inventory and recent orders instead of typing numbers, see the <Link className="underline" href="/shopify/">Shopify app overview</Link>.</p>
           <h2 className="text-2xl font-bold">Check your inputs before ordering</h2>
           <ul className="list-disc space-y-2 pl-6">
             <li><Link className="text-teal-700 underline dark:text-teal-300" href="/blog/choose-daily-sales-reorder/">Choose a daily sales assumption</Link> when promotions or stockouts affect your history.</li>

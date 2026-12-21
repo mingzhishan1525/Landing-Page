@@ -85,7 +85,7 @@ export default function StockyAlternativePage() {
         <PlanningFacts />
         <section className="mt-8 space-y-3">
           <h2 className="text-2xl font-bold">Is this a fit for your store?</h2>
-          <p>If you source from China and need to decide when to reorder a SKU, use the estimated deadline to check your supplier’s production window before a holiday.</p>
+          <p>If you source from China and need to decide when to reorder a SKU, use the estimated deadline to check your supplier’s production window before a holiday. To see which SKUs the app flags from your own store data, read the <Link className="underline" href="/shopify/">Shopify app overview</Link>.</p>
           <p>If you need warehouse transfers, purchase approvals, lot expiry tracking or full ERP and accounting integrations, choose a tool built for those workflows.</p>
         </section>
         <section className="mt-10 grid gap-5 md:grid-cols-3">
