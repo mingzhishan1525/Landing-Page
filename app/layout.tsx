@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import Analytics from "./components/Analytics";
+import SiteFooter from "./components/SiteFooter";
 import { siteConfig } from "./config";
 import sitemap from "./sitemap";
 import "./globals.css";
@@ -54,6 +55,7 @@ export default function RootLayout({
     <html lang="en">
       <body>
         {children}
+        <SiteFooter />
         <Suspense fallback={null}>
           <Analytics paths={sitemap().map(({ url }) => new URL(url).pathname)} />
         </Suspense>

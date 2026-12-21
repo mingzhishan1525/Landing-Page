@@ -679,50 +679,6 @@ export default function Home() {
           <li><Link className="underline" href="/blog/">Browse All Inventory &amp; Sourcing Guides</Link></li>
         </ul>
       </section>
-      <footer className="border-t border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-950">
-        <div className="mx-auto flex max-w-6xl flex-col gap-6 px-5 py-8 sm:flex-row sm:items-center sm:justify-between">
-          <div>
-            <p className="font-bold text-slate-950 dark:text-white">
-              China Supply Radar
-            </p>
-            <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">
-              Shopify App and Chrome Extension for inventory risk and China supply planning.
-            </p>
-          </div>
-          <div className="flex flex-wrap gap-4 text-sm font-medium text-slate-600 dark:text-slate-300">
-            <a href={siteConfig.shopifyAppUrl} className="font-semibold text-teal-700 hover:text-teal-900 dark:text-teal-300 dark:hover:text-white">
-              Shopify App Store
-            </a>
-            <Link href="/pricing/" className="hover:text-slate-950 dark:hover:text-white">
-              Pricing
-            </Link>
-            <Link href="/stocky-alternative/" className="hover:text-slate-950 dark:hover:text-white">
-              Stocky Alternative
-            </Link>
-            <Link href="/inventory-planner-alternative/" className="hover:text-slate-950 dark:hover:text-white">
-              Inventory Planner Alternative
-            </Link>
-            <Link href="/chinese-new-year-2027-shopify-inventory-checklist/" className="hover:text-slate-950 dark:hover:text-white">
-              2027 CNY Guide
-            </Link>
-            <a href={siteConfig.chromeStoreUrl} className="hover:text-slate-950 dark:hover:text-white">
-              Chrome Web Store
-            </a>
-            <Link href="/privacy/" className="hover:text-slate-950 dark:hover:text-white">
-              Privacy Policy
-            </Link>
-            <Link href="/terms/" className="hover:text-slate-950 dark:hover:text-white">
-              Terms of Service
-            </Link>
-            <Link href="/support/" className="hover:text-slate-950 dark:hover:text-white">
-              Support
-            </Link>
-            <a href={`mailto:${siteConfig.supportEmail}`} className="hover:text-slate-950 dark:hover:text-white">
-              Contact email
-            </a>
-          </div>
-        </div>
-      </footer>
     </main>
   );
 }
