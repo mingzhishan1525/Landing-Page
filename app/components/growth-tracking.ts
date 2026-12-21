@@ -5,13 +5,15 @@ const internal = "csr.growth.internal.v1";
 const test = "csr.growth.test.v1";
 const sources = new Map([
   ["shopify-community", "forum"],
+  ["shopify_community", "forum"],
+  ["agency_outreach", "email"],
   ["pitchwall", "directory"],
   ["shopify-app-store", "marketplace"],
   ["newsletter", "email"],
   ["blog", "internal"],
 ]);
 const campaigns =
-  /^(?:cny2027|stocky-migration|csr|reorder-calculator|stocky|supplier-migration-kit)-20\d\d(?:0[1-9]|1[0-2])$/;
+  /^(?:growth_engine_v1|cny2027|stocky-migration|csr|reorder-calculator|stocky|supplier-migration-kit)-20\d\d(?:0[1-9]|1[0-2])$/;
 const origins = new Set([
   "https://community.shopify.com",
   "https://pitchwall.com",
