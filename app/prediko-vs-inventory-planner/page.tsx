@@ -4,6 +4,7 @@ import TrackedLink from "../components/TrackedLink";
 import { growthLinks, withUtm } from "../../lib/growth-links";
 
 import { PlanningFacts } from "../components/PlanningFacts";
+import PlanAnchor from "../components/PlanAnchor";
 
 const title = "Prediko vs Inventory Planner: check the lead time first";
 const description =
@@ -275,6 +276,7 @@ export default function PredikoVsInventoryPlannerPage() {
           </div>
         </section>
 
+        <PlanAnchor source="prediko_vs_inventory_planner" />
         <div className="mt-6 flex flex-wrap gap-5 text-sm underline">
           <Link href="/inventory-planner-alternative/">Inventory Planner alternative</Link>
           <Link href="/stocky-alternative/">Stocky alternative</Link>

@@ -31,7 +31,7 @@ const plans = [
     ctaSource: "pricing_ai_pro",
     buttonName: "pricing_upgrade_pro",
     description: "Review AI Pro in Shopify before upgrading.",
-    features: ["Check current usage limits in the app", "Approve charges in Shopify"],
+    features: ["Billed every 30 days in USD through Shopify Billing", "Approve or cancel the charge in Shopify admin"],
   },
   {
     name: "AI Business",
@@ -42,7 +42,7 @@ const plans = [
     ctaSource: "pricing_ai_business",
     buttonName: "pricing_upgrade_business",
     description: "Compare AI Business with your current plan before subscribing.",
-    features: ["Check catalog limits in the app", "Confirm included features before upgrading"],
+    features: ["Billed every 30 days in USD through Shopify Billing", "Approve or cancel the charge in Shopify admin"],
   },
 ];
 

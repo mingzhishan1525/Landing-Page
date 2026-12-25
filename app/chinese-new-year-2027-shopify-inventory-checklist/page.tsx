@@ -4,6 +4,7 @@ import TrackedLink from "../components/TrackedLink";
 import { growthLinks, withUtm } from "../../lib/growth-links";
 
 import { holidayDates, holidayNotice } from "../components/PlanningFacts";
+import PlanAnchor from "../components/PlanAnchor";
 
 const title = "Chinese New Year 2027 Shopify Inventory Checklist";
 const description = "Check inventory coverage, confirm supplier dates in writing and plan for Chinese New Year 2027. See how a factory closure can affect your next order.";
@@ -78,6 +79,7 @@ export default function Cny2027ChecklistPage() {
           <h2 className="text-xl font-bold">{question}</h2>
           <p className="mt-3">{holidayDates}</p>
         </section>
+        <PlanAnchor source="cny_2027_checklist" />
         <div className="flex flex-wrap gap-5 underline">
           <Link href="/supplier-migration-kit/">Record supplier dates in a CSV worksheet</Link>
           <Link href="/shopify/">See reorder dates in the Shopify app</Link>

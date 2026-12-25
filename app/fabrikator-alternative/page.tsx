@@ -4,6 +4,7 @@ import TrackedLink from "../components/TrackedLink";
 import { growthLinks, withUtm } from "../../lib/growth-links";
 
 import { PlanningFacts } from "../components/PlanningFacts";
+import PlanAnchor from "../components/PlanAnchor";
 
 const title = "Fabrikatör alternative for Shopify reorder planning";
 const description = "Estimate inventory coverage and reorder dates for Shopify variants. Check supplier lead times, compare holiday dates and review the limits before installing.";
@@ -89,6 +90,7 @@ export default function FabrikatorAlternativePage() {
             <Link className="underline" href="/tools/holiday-calculator/">Try the holiday calculator</Link>
           </div>
         </section>
+        <PlanAnchor source="fabrikator_alternative" />
         <div className="mt-6 flex flex-wrap gap-5 text-sm underline">
           <Link href="/inventory-planner-alternative/">Inventory Planner alternative</Link>
           <Link href="/chinese-new-year-2027-shopify-inventory-checklist/">2027 CNY checklist</Link>
