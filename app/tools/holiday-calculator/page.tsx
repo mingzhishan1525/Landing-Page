@@ -16,14 +16,14 @@ const faqSchema = {
 };
 
 export const metadata = {
-  title: "Free 2027 Chinese New Year (Feb 6) & China Holiday Risk Calculator | China Supply Radar",
+  title: "Free 2027 Chinese New Year Holiday Risk Calculator",
   description:
     "Free calculator for Shopify & ecommerce sellers sourcing from China. Compare your order date with public holiday dates.",
   alternates: {
     canonical: "/tools/holiday-calculator/",
   },
   openGraph: {
-    title: "Free 2027 Chinese New Year (Feb 6) & China Holiday Risk Calculator | China Supply Radar",
+    title: "Free 2027 Chinese New Year Holiday Risk Calculator",
     description:
       "Free calculator for Shopify & ecommerce sellers sourcing from China. Compare your order date with public holiday dates.",
     url: "/tools/holiday-calculator/",

@@ -51,7 +51,7 @@ export const editorialGuides: EditorialGuide[] = [
   {
     slug: "choose-daily-sales-reorder",
     title: "Which daily sales number should you use for a reorder calculation?",
-    metaTitle: "Which daily sales number should you use for reordering? | China Supply Radar",
+    metaTitle: "Which daily sales number should you use for reordering?",
     metaDescription:
       "Choose a daily sales assumption for reorder planning. Worked examples show how promotions and stockouts change inventory coverage and timing.",
     datePublished: "2026-10-31",
@@ -60,7 +60,7 @@ export const editorialGuides: EditorialGuide[] = [
   {
     slug: "recalculate-reorder-after-delay",
     title: "Supplier delayed your order? Recalculate from today’s stock",
-    metaTitle: "Supplier delay: recalculate your reorder timing | China Supply Radar",
+    metaTitle: "Supplier delay: recalculate your reorder timing",
     metaDescription:
       "Update your stock snapshot after a supplier delay. A worked example separates new orders from purchase orders already in progress.",
     datePublished: "2026-11-01",
@@ -78,8 +78,7 @@ export const editorialGuides: EditorialGuide[] = [
   {
     slug: "choose-reorder-quantity",
     title: "How to choose a reorder quantity for a China-sourced SKU",
-    metaTitle:
-      "How to choose a reorder quantity for a China-sourced SKU | China Supply Radar",
+    metaTitle: "How to choose a reorder quantity for China-sourced SKUs",
     metaDescription:
       "Set a first-pass reorder quantity from daily demand, full lead time, available stock and MOQ, with dated checks for incoming orders and China holiday cutoffs.",
     datePublished: "2026-12-18",

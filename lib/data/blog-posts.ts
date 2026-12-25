@@ -152,7 +152,7 @@ export const seoArticles: SeoArticle[] = [
   {
     slug: "shopify-chinese-new-year-guide",
     title: "Shopify Chinese New Year Inventory Planning Guide",
-    metaTitle: "Shopify Chinese New Year Inventory Planning | China Supply Radar",
+    metaTitle: "Shopify Chinese New Year Inventory Planning Guide",
     metaDescription:
       "Plan Shopify inventory and reorder timing before Chinese New Year supplier delays create stockout risk.",
     intro:
@@ -218,7 +218,7 @@ export const seoArticles: SeoArticle[] = [
   {
     slug: "tiktok-shop-chinese-new-year-guide",
     title: "TikTok Shop Chinese New Year Stockout Guide",
-    metaTitle: "TikTok Shop Chinese New Year Stockout Guide | China Supply Radar",
+    metaTitle: "TikTok Shop Chinese New Year Stockout Guide",
     metaDescription:
       "Protect TikTok Shop inventory from Chinese New Year stockouts, supplier delays, and reorder timing mistakes.",
     intro:
