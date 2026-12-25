@@ -24,6 +24,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const lastModifiedByPath: Record<string, string> = {
     "/supplier-migration-kit": "2026-12-20T00:00:00.000Z",
     "/blog/choose-reorder-quantity": "2026-12-18T00:00:00.000Z",
+    "/blog/shopify-days-of-cover": "2026-12-25T00:00:00.000Z",
+    "/blog/supplier-lead-time-checklist": "2026-12-25T00:00:00.000Z",
+    "/blog/inbound-inventory-reorder-timeline": "2026-12-25T00:00:00.000Z",
+    "/chinese-new-year-2027-shopify-reorder-dates": "2026-12-25T00:00:00.000Z",
+    "/chinese-new-year-2027-shopify-inventory-checklist": "2026-12-25T00:00:00.000Z",
+    "/pricing": "2026-12-25T00:00:00.000Z",
+    "/blog": "2026-12-25T00:00:00.000Z",
+    "": "2026-12-25T00:00:00.000Z",
   };
 
   return [

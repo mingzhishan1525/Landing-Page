@@ -12,6 +12,32 @@ export type EditorialGuide = {
 
 export const editorialGuides: EditorialGuide[] = [
   {
+    slug: "shopify-days-of-cover",
+    title: "Days of cover on Shopify: how to calculate it and when to reorder",
+    metaTitle: "Days of cover on Shopify: calculate it, then reorder",
+    metaDescription:
+      "Calculate days of cover from sellable stock and recent daily sales, then convert it into a reorder date with supplier lead time. Worked example and limits.",
+    datePublished: "2026-12-25",
+    dateModified: "2026-12-25",
+    faqs: [
+      {
+        question: "Is days of cover the same as safety stock?",
+        answer:
+          "No. Days of cover extends your recent sales rate forward. Safety stock is a statistical buffer derived from demand and lead-time variability, and this guide does not compute that.",
+      },
+      {
+        question: "Should I include incoming stock in my coverage number?",
+        answer:
+          "Not in this calculation. Incoming units are not sellable yet; model them on their expected sellable date instead.",
+      },
+      {
+        question: "What if a SKU has no sales history?",
+        answer:
+          "There is no honest coverage number without a sales rate. Use a deliberate planning assumption, label it as an assumption, and revisit it when real sales exist.",
+      },
+    ],
+  },
+  {
     slug: "calculate-reorder-window",
     title: "How to calculate your reorder window from stock and lead time",
     metaTitle: "How to calculate your reorder window | China Supply Radar",
