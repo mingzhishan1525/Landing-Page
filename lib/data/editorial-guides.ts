@@ -23,8 +23,7 @@ export const editorialGuides: EditorialGuide[] = [
   {
     slug: "shopify-available-stock-reorder",
     title: "Which Shopify inventory number belongs in your reorder calculation?",
-    metaTitle:
-      "Which Shopify inventory number should you use for reordering? | China Supply Radar",
+    metaTitle: "Which Shopify inventory number should you reorder from?",
     metaDescription:
       "Compare Available, On hand, Committed and Incoming stock before calculating coverage. A worked example shows how double counting changes your reorder window.",
     datePublished: "2026-10-23",
