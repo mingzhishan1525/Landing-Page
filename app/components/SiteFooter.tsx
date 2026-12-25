@@ -6,6 +6,7 @@ const navLinks: { href: string; label: string }[] = [
   { href: "/pricing/", label: "Pricing" },
   { href: "/stocky-alternative/", label: "Stocky Alternative" },
   { href: "/inventory-planner-alternative/", label: "Inventory Planner Alternative" },
+  { href: "/prediko-vs-inventory-planner/", label: "Prediko vs Inventory Planner" },
   { href: "/chinese-new-year-2027-shopify-inventory-checklist/", label: "2027 CNY Guide" },
   { href: "/tools/reorder-calculator/", label: "Reorder Calculator" },
   { href: "/supplier-migration-kit/", label: "Supplier Migration Kit" },

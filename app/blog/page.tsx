@@ -177,6 +177,11 @@ export default function BlogPage() {
               </h3>
               <p className="mt-2 text-sm leading-6 text-slate-600 dark:text-slate-300">
                 Check inventory coverage and supplier lead times before choosing a planning tool.
+                Comparing the two big forecasting suites? Read{" "}
+                <Link href="/prediko-vs-inventory-planner/" className="underline">
+                  Prediko vs Inventory Planner
+                </Link>
+                .
               </p>
             </div>
             <div className="rounded-xl border border-slate-200 bg-white p-5 dark:border-slate-700 dark:bg-slate-900 sm:col-span-2">

@@ -94,6 +94,7 @@ export default function InventoryPlannerAlternativePage() {
           <Link href="/chinese-new-year-2027-shopify-inventory-checklist/">2027 CNY checklist</Link>
           <Link href="/chinese-new-year-2027-shopify-reorder-dates/">Calculate reorder dates</Link>
           <Link href="/stocky-alternative/">Replacing Shopify Stocky</Link>
+          <Link href="/prediko-vs-inventory-planner/">Prediko vs Inventory Planner</Link>
         </div>
       </article>
     </main>

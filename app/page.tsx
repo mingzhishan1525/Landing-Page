@@ -672,6 +672,7 @@ export default function Home() {
           <li><Link className="font-semibold text-teal-700 underline dark:text-teal-300" href="/stocky-alternative/">Shopify Stocky Alternative</Link></li>
           <li><Link className="font-semibold text-teal-700 underline dark:text-teal-300" href="/inventory-planner-alternative/">Inventory Planner Alternative</Link></li>
           <li><Link className="font-semibold text-teal-700 underline dark:text-teal-300" href="/fabrikator-alternative/">Fabrikatör Alternative</Link></li>
+          <li><Link className="font-semibold text-teal-700 underline dark:text-teal-300" href="/prediko-vs-inventory-planner/">Prediko vs Inventory Planner</Link></li>
           <li><Link className="font-semibold text-teal-700 underline dark:text-teal-300" href="/chinese-new-year-2027-shopify-inventory-checklist/">2027 Chinese New Year (Feb 6) Reorder Cutoff Checklist</Link></li>
           <li><Link className="font-semibold text-teal-700 underline dark:text-teal-300" href="/chinese-new-year-2027-shopify-reorder-dates/">Shopify CNY 2027 Reorder Dates: Working Method</Link></li>
           <li><Link className="font-semibold text-teal-700 underline dark:text-teal-300" href="/shopify-supplier-lead-time-tracking/">Shopify Supplier Lead Times: Track Per SKU</Link></li>
