@@ -80,6 +80,7 @@ export default function Cny2027ChecklistPage() {
         </section>
         <div className="flex flex-wrap gap-5 underline">
           <Link href="/supplier-migration-kit/">Record supplier dates in a CSV worksheet</Link>
+          <Link href="/shopify/">See reorder dates in the Shopify app</Link>
           <Link href="/stocky-alternative/">Planning after Stocky</Link>
         </div>
       </article>

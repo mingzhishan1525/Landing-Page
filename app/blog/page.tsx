@@ -151,6 +151,16 @@ export default function BlogPage() {
             </div>
             <div className="rounded-xl border border-slate-200 bg-white p-5 dark:border-slate-700 dark:bg-slate-900">
               <h3 className="text-lg font-bold">
+                <Link href="/shopify/" className="text-teal-700 underline underline-offset-4 dark:text-teal-300">
+                  China Supply Radar for Shopify
+                </Link>
+              </h3>
+              <p className="mt-2 text-sm leading-6 text-slate-600 dark:text-slate-300">
+                Days of cover and a reorder date per SKU, using the supplier lead time you save.
+              </p>
+            </div>
+            <div className="rounded-xl border border-slate-200 bg-white p-5 dark:border-slate-700 dark:bg-slate-900">
+              <h3 className="text-lg font-bold">
                 <Link href="/stocky-alternative/" className="text-teal-700 underline underline-offset-4 dark:text-teal-300">
                   Planning after Shopify Stocky
                 </Link>

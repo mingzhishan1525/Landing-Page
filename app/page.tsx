@@ -668,6 +668,7 @@ export default function Home() {
         <h2 id="planning-guides" className="text-3xl font-bold">2027 China Supply &amp; Stocky Replacement Guides</h2>
         <p className="mt-4 text-slate-600 dark:text-slate-300">Start with stock coverage, plan around the Feb 6, 2027 Chinese New Year, or compare post-Stocky Shopify forecasting tools.</p>
         <ul className="mt-6 grid gap-4 sm:grid-cols-3">
+          <li><Link className="font-semibold text-teal-700 underline dark:text-teal-300" href="/shopify/">China Supply Radar for Shopify</Link></li>
           <li><Link className="font-semibold text-teal-700 underline dark:text-teal-300" href="/stocky-alternative/">Shopify Stocky Alternative</Link></li>
           <li><Link className="font-semibold text-teal-700 underline dark:text-teal-300" href="/inventory-planner-alternative/">Inventory Planner Alternative</Link></li>
           <li><Link className="font-semibold text-teal-700 underline dark:text-teal-300" href="/fabrikator-alternative/">Fabrikatör Alternative</Link></li>
