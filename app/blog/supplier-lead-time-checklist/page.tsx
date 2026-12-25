@@ -30,6 +30,7 @@ export default function SupplierLeadTimeGuide() { return (
 <h2>{"Turn the answers into a planning record"}</h2>
 <p>{"Keep the supplier's reply with the SKU, quantity, date confirmed, assumptions and next check-in date. Mark estimates as estimates; a blank stage is unknown, not zero days. Refresh the plan when a milestone changes."}</p>
 <p>{"Then work through the "}<a href="https://chinasupplyradar.com/blog/calculate-reorder-window/">{"reorder-window calculation"}</a>{" using your confirmed inputs. You can try the free Chrome tools with sample numbers; no Shopify account is required. Start with one SKU and check whether the result matches your actual replenishment process."}</p>
+<p>{"If you keep those confirmed inputs in Shopify, the "}<Link href="/shopify/">{"Shopify reorder date calculator"}</Link>{" lets you save a supplier lead time and buffer for a variant and estimate when to reorder."}</p>
 <h2>{"Common questions"}</h2>
 <p>{""}<strong>{"Can I use the same lead time for every order?"}</strong>{""}</p>
 <p>{"Treat it as a starting assumption. Reconfirm when quantity, specifications, production capacity, transport arrangements or closures change."}</p>
@@ -39,5 +40,6 @@ export default function SupplierLeadTimeGuide() { return (
 <p>{"It flags a timing issue under your inputs. Quantity requires a separate decision that considers demand, incoming orders, budget and minimum order quantities."}</p>
 <p>{"Sources checked October 11, 2026. The checklist and numerical example are editorial planning aids; the sources support the transport and responsibility distinctions above."}</p>
 <h2>Already have an order in transit?</h2><p>Use the <Link href="/blog/inbound-inventory-reorder-timeline/">inbound inventory timeline and downloadable daily tables</Link> to check whether current stock lasts until the receipt becomes usable.</p>
+<p>{"Comparing inventory apps? The "}<Link href="/stocky-alternative/">{"Stocky alternative comparison"}</Link>{" sets out how the options differ for reorder planning."}</p>
 <GuideNextStep source="supplier-lead-time-checklist" />
 </article></main>); }

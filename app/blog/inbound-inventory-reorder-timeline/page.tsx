@@ -42,8 +42,9 @@ export default function InboundGuide(){return <main className={styles.page}><art
 <p>{"A delayed order should be reassessed, not automatically deleted from every plan. Held or failed-quality units must not count as usable until the relevant issue is resolved. Review the plan when dates, demand, usable quantities or customer commitments change."}</p>
 <p>{"A negative result in the separate simplified reorder-window formula means the planned reorder point has passed under its inputs. It does not prove a physical stockout. Our starting result here is positive 2 days; incorporating an existing order requires the dated plan above and a separate assessment of the next replenishment’s full lead time."}</p>
 <h2>{"Continue your planning"}</h2>
-<ul><li><Link href="/blog/calculate-reorder-window/">Calculate the basic reorder window and understand its limits</Link></li><li><Link href="/blog/supplier-lead-time-checklist/">Confirm supplier, carrier and warehouse milestones</Link></li></ul>
+<ul><li><Link href="/blog/calculate-reorder-window/">Calculate the basic reorder window and understand its limits</Link></li><li><Link href="/blog/supplier-lead-time-checklist/">Confirm supplier, carrier and warehouse milestones</Link></li><li><Link href="/shopify/">See how reorder dates work in the Shopify app</Link></li></ul>
 <p>{"This article is an educational planning worksheet. It does not claim that the China Supply Radar extension or Shopify app automatically performs these inbound-order calculations. Actual delivery and demand can differ from the assumptions."}</p>
+<p>{"Comparing inventory apps? The "}<Link href="/stocky-alternative/">{"Stocky alternative comparison"}</Link>{" covers where a dated inbound plan fits and where it does not."}</p>
 <GuideNextStep source="inbound-guide" />
 <p className={styles.byline}>By China Supply Radar · Synthetic examples independently recalculated · Source checked October 19, 2026.</p>
 </article></main>;}

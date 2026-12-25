@@ -66,6 +66,7 @@ export default function Cny2027ReorderDatesPage() {
           <p>For an 8 February order, only 9–13 February still fall in the production count. Add five days. Allow separately for any restart delay, shipping and receiving.</p>
           <p>Before confirming a PO, use the <Link className="underline" href="/chinese-new-year-2027-shopify-inventory-checklist/">inventory checklist</Link> and <Link className="underline" href="/shopify-supplier-lead-time-tracking/">verify your supplier lead time</Link>.</p>
           <p>Use recent sales and inventory snapshots to estimate cover in Shopify. Confirm actual supplier dates separately.</p>
+          <p>If you want those inputs saved per variant, the <Link className="underline" href="/shopify/">Shopify inventory and reorder app</Link> stores a supplier lead time and buffer and uses them to estimate when to reorder.</p>
           <TrackedLink
               href={withUtm(growthLinks.shopifyInstallUrl, "cny_reorder_dates_body")}
               buttonName="shopify_install"
