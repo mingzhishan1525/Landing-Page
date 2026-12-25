@@ -20,7 +20,7 @@ const plans = [
     ctaSource: "pricing_free",
     buttonName: "pricing_install_free",
     description: "Try basic planning on your own store.",
-    features: ["Estimate days of cover", "Review reorder dates"],
+    features: ["Up to 50 SKUs and 5 suppliers", "Estimate days of cover and reorder dates", "2 AI runs per month"],
   },
   {
     name: "AI Pro",
@@ -31,7 +31,12 @@ const plans = [
     ctaSource: "pricing_ai_pro",
     buttonName: "pricing_upgrade_pro",
     description: "Review AI Pro in Shopify before upgrading.",
-    features: ["Billed every 30 days in USD through Shopify Billing", "Approve or cancel the charge in Shopify admin"],
+    features: [
+      "Up to 300 SKUs, unlimited suppliers",
+      "Weekly inventory alerts and AI weekly brief",
+      "30 AI runs per month",
+      "Billed every 30 days in USD through Shopify Billing",
+    ],
   },
   {
     name: "AI Business",
@@ -42,7 +47,12 @@ const plans = [
     ctaSource: "pricing_ai_business",
     buttonName: "pricing_upgrade_business",
     description: "Compare AI Business with your current plan before subscribing.",
-    features: ["Billed every 30 days in USD through Shopify Billing", "Approve or cancel the charge in Shopify admin"],
+    features: [
+      "Unlimited SKUs and suppliers",
+      "Batch purchase plan across SKUs",
+      "150 AI runs per month",
+      "Billed every 30 days in USD through Shopify Billing",
+    ],
   },
 ];
 
@@ -152,6 +162,15 @@ export default function PricingPage() {
           Billing (AI Pro $9.99/month, AI Business $29.99/month; legacy Pro
           $29/month subscriptions remain supported). Review current billing terms
           in Shopify before approving a subscription.
+        </p>
+
+        <p className="mt-4 max-w-3xl text-sm leading-7 text-slate-600 dark:text-slate-300">
+          The plans differ in SKU and supplier limits and in monthly AI runs. Free
+          covers up to 50 SKUs and 5 suppliers with 2 AI runs a month. AI Pro
+          raises that to 300 SKUs with unlimited suppliers, adds weekly inventory
+          alerts and the AI weekly brief, and allows 30 AI runs a month. AI
+          Business removes the SKU cap, adds the batch purchase plan across SKUs,
+          and allows 150 AI runs a month.
         </p>
 
         <div className="mt-6 flex flex-wrap gap-4">
