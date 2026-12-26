@@ -126,6 +126,58 @@ export const editorialGuides: EditorialGuide[] = [
       },
     ],
   },
+  {
+    slug: "cny-2027-freight-cutoff",
+    title: "Sea freight or air freight: how each moves your Chinese New Year 2027 order cut-off",
+    metaTitle: "CNY 2027 order cut-off: sea vs air freight",
+    metaDescription:
+      "Work out your latest order date for sea and air freight before Chinese New Year 2027, using supplier cutoffs, transit to sellable and a buffer. Invented example.",
+    datePublished: "2026-12-26",
+    dateModified: "2026-12-26",
+    faqs: [
+      {
+        question: "Is air freight always the safer option before Spring Festival?",
+        answer:
+          "No. It shortens the transit term, but the factory still has to be open, and freight costs rise when capacity tightens. It is safer only when the arithmetic produces a date you can meet.",
+      },
+      {
+        question: "Should I use the public holiday dates as the cutoff?",
+        answer:
+          "Only as a starting point. The 2027 Spring Festival public holiday runs 5-13 February, but each factory sets its own last order date and restart date, and those are what your order depends on.",
+      },
+      {
+        question: "Can I just order earlier for everything?",
+        answer:
+          "That ties up cash and storage in SKUs that did not need it. Compare the latest order date per SKU against the supplier's written cutoff, and spend the early-order premium only where the date demands it.",
+      },
+    ],
+  },
+  {
+    slug: "stockout-cost-calculation",
+    title: "What a stockout costs: a margin-based calculation you can defend",
+    metaTitle: "Stockout cost calculation: margin, not revenue",
+    metaDescription:
+      "Estimate stockout cost from units at risk and contribution per unit, adjust for substitution and backorders, then compare it with the cost of avoiding the gap.",
+    datePublished: "2026-12-26",
+    dateModified: "2026-12-26",
+    faqs: [
+      {
+        question: "Should I include lost lifetime value?",
+        answer:
+          "Not in the first pass. Repeat-purchase effects are real but hard to attribute to a single stockout, and including them tends to justify any freight premium. Start with contribution on the units at risk.",
+      },
+      {
+        question: "What if I do not know how many days I will be out of stock?",
+        answer:
+          "Then the stockout cannot be costed yet. Get the replacement order's sellable date from the reorder window calculation first; the gap becomes a subtraction.",
+      },
+      {
+        question: "Does this replace a demand forecast?",
+        answer:
+          "No. It prices a decision you are already facing with the sales rate you already have. It is not a forecast and it does not model seasonality.",
+      },
+    ],
+  },
 ];
 
 export function getEditorialGuide(slug: string) {

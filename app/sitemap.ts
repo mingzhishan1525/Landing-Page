@@ -33,8 +33,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/blog/inbound-inventory-reorder-timeline": "2026-12-25T00:00:00.000Z",
     "/chinese-new-year-2027-shopify-reorder-dates": "2026-12-25T00:00:00.000Z",
     "/chinese-new-year-2027-shopify-inventory-checklist": "2026-12-25T00:00:00.000Z",
+    "/blog/cny-2027-freight-cutoff": "2026-12-26T00:00:00.000Z",
+    "/blog/stockout-cost-calculation": "2026-12-26T00:00:00.000Z",
     "/pricing": "2026-12-25T00:00:00.000Z",
-    "/blog": "2026-12-25T00:00:00.000Z",
+    "/blog": "2026-12-26T00:00:00.000Z",
     "": "2026-12-25T00:00:00.000Z",
   };
 

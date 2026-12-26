@@ -10,6 +10,8 @@ const guideTitles: Record<string,string> = {
  'recalculate-reorder-after-delay': 'Recalculate after a supplier delay',
  'choose-reorder-quantity': 'Choose a first-pass reorder quantity',
  'shopify-days-of-cover': 'Calculate days of cover, then the reorder date',
+ 'cny-2027-freight-cutoff': 'Set the latest order date for sea and air freight',
+ 'stockout-cost-calculation': 'Cost a stockout before paying for speed',
 };
 const nextGuides: Record<string,string[]> = {
  'calculate-reorder-window': ['shopify-available-stock-reorder','choose-daily-sales-reorder','choose-reorder-quantity'],
@@ -22,6 +24,8 @@ const nextGuides: Record<string,string[]> = {
  'prioritize-sku-reorders': ['choose-reorder-quantity','recalculate-reorder-after-delay'],
  'choose-reorder-quantity': ['calculate-reorder-window','prioritize-sku-reorders'],
  'shopify-days-of-cover': ['choose-daily-sales-reorder','calculate-reorder-window'],
+ 'cny-2027-freight-cutoff': ['supplier-lead-time-checklist','stockout-cost-calculation'],
+ 'stockout-cost-calculation': ['calculate-reorder-window','prioritize-sku-reorders'],
 };
 export default function GuideNextStep({source}:{source:string}) {
  return <aside style={{borderTop:'1px solid #a8ceca',marginTop:40,paddingTop:8}} aria-label="Choose your next step">
