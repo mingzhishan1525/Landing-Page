@@ -42,6 +42,22 @@ export default function ReorderReviewPage() {
         <TrackedLink href={requestUrl} buttonName="reorder_review_email" eventSource="reorder_review" className="mt-7 inline-flex min-h-12 items-center justify-center rounded-lg bg-teal-700 px-6 py-3 font-semibold text-white hover:bg-teal-800">Prepare my review request</TrackedLink>
         <p className="mt-3 max-w-3xl text-sm leading-6 text-slate-600 dark:text-slate-300">Opens a draft in your email app. Review and send it yourself. Clicking does not submit your data or book a review. We will confirm scope and availability by email before starting.</p>
 
+        <section className={`${card} mt-10`} aria-labelledby="three-numbers">
+          <h2 id="three-numbers" className="text-2xl font-bold">First contact: three numbers are enough</h2>
+          <p className="mt-3 leading-7 text-slate-600 dark:text-slate-300">If this is the first time you are looking at replenishment timing, do not start with the thirteen-line email below. Three figures get you a usable estimate:</p>
+          <ol className="mt-4 list-decimal space-y-2 pl-5 leading-7 text-slate-600 dark:text-slate-300">
+            <li>Units you can sell right now, after orders already committed.</li>
+            <li>Units you typically sell in a day.</li>
+            <li>Days from placing the order to having sellable stock, including production, freight, customs and receiving.</li>
+          </ol>
+          <p className="mt-4 leading-7 text-slate-600 dark:text-slate-300">Divide the first by the second for days of cover. Subtract the third for the buffer you have left before the order must go out. That subtraction is the whole decision when you are weighing one purchase order.</p>
+          <div className="mt-5 flex flex-wrap items-center gap-5">
+            <Link href="/tools/reorder-calculator/" className="inline-flex min-h-12 items-center justify-center rounded-lg bg-teal-700 px-6 py-3 font-semibold text-white hover:bg-teal-800">Run the three numbers</Link>
+            <Link href="/tools/holiday-calculator/" className="text-sm underline underline-offset-4">Check the 2027 Spring Festival dates</Link>
+          </div>
+          <p className="mt-4 text-sm leading-6 text-slate-600 dark:text-slate-300">The calculator needs no sign-in, no store access and stores nothing you type. The emailed review below is for the harder case: several SKUs, overlapping lead times, or promotions that distort the daily sales rate.</p>
+        </section>
+
         <section className="mt-14 grid gap-6 md:grid-cols-2" aria-label="Review scope">
           <div className={card}>
             <h2 className="text-2xl font-bold">What you will receive</h2>
