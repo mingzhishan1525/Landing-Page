@@ -29,6 +29,13 @@ export async function generateMetadata({
     description: article.metaDescription,
     alternates: {
       canonical: `/blog/${article.slug}/`,
+      languages:
+        article.slug === "chinese-new-year-2027"
+          ? {
+              en: `/blog/${article.slug}/`,
+              de: "/de/chinesisches-neujahr-2027-lieferkette/",
+            }
+          : undefined,
     },
     twitter: { title: article.metaTitle, description: article.metaDescription, card: "summary_large_image" },
     openGraph: {

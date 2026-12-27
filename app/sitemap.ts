@@ -40,6 +40,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/blog/supplier-closure-notice-response": "2026-12-27T00:00:00.000Z",
     "/pricing": "2026-12-25T00:00:00.000Z",
     "/blog": "2026-12-27T00:00:00.000Z",
+    "/de/chinesisches-neujahr-2027-lieferkette": "2026-12-27T00:00:00.000Z",
     "": "2026-12-25T00:00:00.000Z",
   };
 
@@ -68,6 +69,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/tools/reorder-calculator",
     "/tools/stockout-risk-calculator",
     "/blog",
+    "/de/chinesisches-neujahr-2027-lieferkette",
     ...editorialGuides.map((guide) => `/blog/${guide.slug}`),
     "/contact",
     ...seoArticles.map((article) => `/blog/${article.slug}`),
