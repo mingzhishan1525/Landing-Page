@@ -178,6 +178,32 @@ export const editorialGuides: EditorialGuide[] = [
       },
     ],
   },
+  {
+    slug: "supplier-closure-notice-response",
+    title: "Your supplier just announced a Spring Festival closure: a five-step response",
+    metaTitle: "Supplier Spring Festival closure notice: 5-step response",
+    metaDescription:
+      "Turn a supplier's closure notice into three dates, a sellable date and a per-SKU decision. Includes a five-step process and three reply questions.",
+    datePublished: "2026-12-27",
+    dateModified: "2026-12-27",
+    faqs: [
+      {
+        question: "Should I treat the public holiday dates as the closure?",
+        answer:
+          "No. The public holiday is the floor, not the plan. Use 5-13 February 2027 as context and the supplier's own written dates as the input.",
+      },
+      {
+        question: "The supplier says it will not be a problem. Do I still calculate?",
+        answer:
+          "Yes, once per SKU. A verbal reassurance is not a date, and the calculation takes minutes when the inputs already exist.",
+      },
+      {
+        question: "Do I need to reorder everything earlier to be safe?",
+        answer:
+          "No. Ordering early across the catalogue is the most expensive way to be safe. Move only the SKUs whose sellable date lands after their stockout date.",
+      },
+    ],
+  },
 ];
 
 export function getEditorialGuide(slug: string) {
