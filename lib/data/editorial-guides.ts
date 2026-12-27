@@ -103,11 +103,11 @@ export const editorialGuides: EditorialGuide[] = [
   {
     slug: "choose-reorder-quantity",
     title: "How to choose a reorder quantity for a China-sourced SKU",
-    metaTitle: "How to choose a reorder quantity for China-sourced SKUs",
+    metaTitle: "Reorder quantity for China-sourced SKUs: MOQ, price breaks, cash",
     metaDescription:
-      "Set a first-pass reorder quantity from daily demand, full lead time, available stock and MOQ, with dated checks for incoming orders and China holiday cutoffs.",
+      "Size a reorder from the stock you will hold at arrival, not today's balance, then adjust for MOQ, price breaks, container fill, cash and shelf life. Worked examples.",
     datePublished: "2026-12-18",
-    dateModified: "2026-12-18",
+    dateModified: "2026-12-27",
     faqs: [
       {
         question: "Is this the same as statistical safety stock?",
@@ -123,6 +123,11 @@ export const editorialGuides: EditorialGuide[] = [
         question: "Should incoming purchase orders be added to today's available stock?",
         answer:
           "No for this simplified target. Keep incoming units on their expected sellable-date timeline and model delay scenarios separately before treating them as available.",
+      },
+      {
+        question: "Why subtract the stock you will hold at arrival instead of today's available stock?",
+        answer:
+          "Because a full lead time of sales happens between placing the order and receiving it. Subtracting today's balance counts stock you will already have sold and produces a quantity that is systematically too small.",
       },
     ],
   },

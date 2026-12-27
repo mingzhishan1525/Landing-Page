@@ -25,7 +25,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   ]);
   const lastModifiedByPath: Record<string, string> = {
     "/supplier-migration-kit": "2026-12-20T00:00:00.000Z",
-    "/blog/choose-reorder-quantity": "2026-12-18T00:00:00.000Z",
+    "/blog/choose-reorder-quantity": "2026-12-27T00:00:00.000Z",
     "/blog/shopify-days-of-cover": "2026-12-25T00:00:00.000Z",
     "/prediko-vs-inventory-planner": "2026-12-25T00:00:00.000Z",
     "/prediko-vs-cin7": "2026-12-27T00:00:00.000Z",
