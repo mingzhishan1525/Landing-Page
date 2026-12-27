@@ -72,6 +72,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/tools/stockout-risk-calculator",
     "/blog",
     "/de/chinesisches-neujahr-2027-lieferkette",
+    "/chinese-new-year-2027-factory-shutdown-calendar",
     ...editorialGuides.map((guide) => `/blog/${guide.slug}`),
     "/contact",
     ...seoArticles.map((article) => `/blog/${article.slug}`),
