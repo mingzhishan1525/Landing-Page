@@ -45,6 +45,7 @@ export default function InboundGuide(){return <main className={styles.page}><art
 <ul><li><Link href="/blog/calculate-reorder-window/">Calculate the basic reorder window and understand its limits</Link></li><li><Link href="/blog/supplier-lead-time-checklist/">Confirm supplier, carrier and warehouse milestones</Link></li><li><Link href="/shopify/">See how reorder dates work in the Shopify app</Link></li></ul>
 <p>{"This article is an educational planning worksheet. It does not claim that the China Supply Radar extension or Shopify app automatically performs these inbound-order calculations. Actual delivery and demand can differ from the assumptions."}</p>
 <p>{"Comparing inventory apps? The "}<Link href="/stocky-alternative/">{"Stocky alternative comparison"}</Link>{" covers where a dated inbound plan fits and where it does not."}</p>
+<p>{"Choosing the tool that should hold these dates? The "}<Link href="/prediko-vs-cin7/">{"Prediko vs Cin7 comparison"}</Link>{" and the "}<Link href="/prediko-vs-inventory-planner/">{"Prediko vs Inventory Planner comparison"}</Link>{" both come down to the same input: the lead time someone confirmed with the factory."}</p>
 <GuideNextStep source="inbound-guide" />
 <p className={styles.byline}>By China Supply Radar · Synthetic examples independently recalculated · Source checked October 19, 2026.</p>
 </article></main>;}

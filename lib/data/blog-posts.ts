@@ -46,6 +46,9 @@ export const seoArticles: SeoArticle[] = [
     relatedTools: [
       { label: "Holiday Calculator", href: "/tools/holiday-calculator" },
       { label: "Reorder Calculator", href: "/tools/reorder-calculator" },
+      { label: "Prediko vs Cin7", href: "/prediko-vs-cin7" },
+      { label: "Fabrikator alternatives", href: "/fabrikator-alternative" },
+      { label: "Stocky alternative", href: "/stocky-alternative" },
     ],
   },
   {
