@@ -19,6 +19,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/prediko-vs-cin7",
     "/chinese-new-year-2027-shopify-inventory-checklist",
     "/chinese-new-year-2027-shopify-reorder-dates",
+    "/chinese-new-year-2027-factory-shutdown-calendar",
     "/shopify-supplier-lead-time-tracking",
     "/shopify-inventory-app-pricing",
     "/tools/holiday-calculator",
@@ -41,6 +42,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/pricing": "2026-12-25T00:00:00.000Z",
     "/blog": "2026-12-27T00:00:00.000Z",
     "/de/chinesisches-neujahr-2027-lieferkette": "2026-12-27T00:00:00.000Z",
+    "/chinese-new-year-2027-factory-shutdown-calendar": "2026-12-27T00:00:00.000Z",
     "": "2026-12-25T00:00:00.000Z",
   };
 
