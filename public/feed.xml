@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>China Supply Radar — Shopify reorder planning guides</title>
+    <link>https://chinasupplyradar.com/</link>
+    <description>Reorder planning guides for Shopify brands sourcing from China: lead times, days of cover, Chinese New Year shutdowns and stockout cost.</description>
+    <language>en</language>
+    <lastBuildDate>Sun, 27 Dec 2026 08:00:00 GMT</lastBuildDate>
+    <generator>china-supply-radar-feed</generator>
+    <atom:link href="https://chinasupplyradar.com/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Reorder quantity for China-sourced SKUs: MOQ and cash</title>
+      <link>https://chinasupplyradar.com/blog/choose-reorder-quantity/</link>
+      <guid isPermaLink="true">https://chinasupplyradar.com/blog/choose-reorder-quantity/</guid>
+      <pubDate>Sun, 27 Dec 2026 08:00:00 GMT</pubDate>
+      <description>Size a reorder from the stock you will hold at arrival, not today&apos;s balance, then adjust for MOQ, price breaks, container fill, cash and shelf life. Worked examples.</description>
+    </item>
+    <item>
+      <title>Supplier Spring Festival closure notice: 5-step response</title>
+      <link>https://chinasupplyradar.com/blog/supplier-closure-notice-response/</link>
+      <guid isPermaLink="true">https://chinasupplyradar.com/blog/supplier-closure-notice-response/</guid>
+      <pubDate>Sun, 27 Dec 2026 08:00:00 GMT</pubDate>
+      <description>Turn a supplier&apos;s closure notice into three dates, a sellable date and a per-SKU decision. Includes a five-step process and three reply questions.</description>
+    </item>
+    <item>
+      <title>CNY 2027 order cut-off: sea vs air freight</title>
+      <link>https://chinasupplyradar.com/blog/cny-2027-freight-cutoff/</link>
+      <guid isPermaLink="true">https://chinasupplyradar.com/blog/cny-2027-freight-cutoff/</guid>
+      <pubDate>Sat, 26 Dec 2026 08:00:00 GMT</pubDate>
+      <description>Work out your latest order date for sea and air freight before Chinese New Year 2027, using supplier cutoffs, transit to sellable and a buffer. Invented example.</description>
+    </item>
+    <item>
+      <title>Stockout cost calculation: margin, not revenue</title>
+      <link>https://chinasupplyradar.com/blog/stockout-cost-calculation/</link>
+      <guid isPermaLink="true">https://chinasupplyradar.com/blog/stockout-cost-calculation/</guid>
+      <pubDate>Sat, 26 Dec 2026 08:00:00 GMT</pubDate>
+      <description>Estimate stockout cost from units at risk and contribution per unit, adjust for substitution and backorders, then compare it with the cost of avoiding the gap.</description>
+    </item>
+    <item>
+      <title>Days of cover on Shopify: calculate it, then reorder</title>
+      <link>https://chinasupplyradar.com/blog/shopify-days-of-cover/</link>
+      <guid isPermaLink="true">https://chinasupplyradar.com/blog/shopify-days-of-cover/</guid>
+      <pubDate>Fri, 25 Dec 2026 08:00:00 GMT</pubDate>
+      <description>Calculate days of cover from sellable stock and recent daily sales, then convert it into a reorder date with supplier lead time. Worked example and limits.</description>
+    </item>
+    <item>
+      <title>How to calculate your reorder window | China Supply Radar</title>
+      <link>https://chinasupplyradar.com/blog/calculate-reorder-window/</link>
+      <guid isPermaLink="true">https://chinasupplyradar.com/blog/calculate-reorder-window/</guid>
+      <pubDate>Thu, 17 Dec 2026 08:00:00 GMT</pubDate>
+      <description>A worked inventory example: 300 units, 10 daily sales, production, shipping and a buffer leave a two-day reorder window. Learn the formula and its limits.</description>
+    </item>
+    <item>
+      <title>Which Shopify inventory number should you reorder from?</title>
+      <link>https://chinasupplyradar.com/blog/shopify-available-stock-reorder/</link>
+      <guid isPermaLink="true">https://chinasupplyradar.com/blog/shopify-available-stock-reorder/</guid>
+      <pubDate>Thu, 17 Dec 2026 08:00:00 GMT</pubDate>
+      <description>Compare Available, On hand, Committed and Incoming stock before calculating coverage. A worked example shows how double counting changes your reorder window.</description>
+    </item>
+    <item>
+      <title>Supplier Lead Time Checklist: 8 Questions Before Ordering</title>
+      <link>https://chinasupplyradar.com/blog/supplier-lead-time-checklist/</link>
+      <guid isPermaLink="true">https://chinasupplyradar.com/blog/supplier-lead-time-checklist/</guid>
+      <pubDate>Thu, 17 Dec 2026 08:00:00 GMT</pubDate>
+      <description>Use this supplier lead-time checklist to confirm production start, goods-ready and delivery dates. Includes eight questions, a message template and a worked example.</description>
+    </item>
+    <item>
+      <title>Inbound inventory and reorder timing | China Supply Radar</title>
+      <link>https://chinasupplyradar.com/blog/inbound-inventory-reorder-timeline/</link>
+      <guid isPermaLink="true">https://chinasupplyradar.com/blog/inbound-inventory-reorder-timeline/</guid>
+      <pubDate>Thu, 17 Dec 2026 08:00:00 GMT</pubDate>
+      <description>Compare on-time and delayed inbound inventory with daily stock tables, lost sales and back orders. Download four synthetic worked examples as CSV.</description>
+    </item>
+    <item>
+      <title>Which daily sales number should you use for reordering?</title>
+      <link>https://chinasupplyradar.com/blog/choose-daily-sales-reorder/</link>
+      <guid isPermaLink="true">https://chinasupplyradar.com/blog/choose-daily-sales-reorder/</guid>
+      <pubDate>Thu, 17 Dec 2026 08:00:00 GMT</pubDate>
+      <description>Choose a daily sales assumption for reorder planning. Worked examples show how promotions and stockouts change inventory coverage and timing.</description>
+    </item>
+    <item>
+      <title>Supplier delay: recalculate your reorder timing</title>
+      <link>https://chinasupplyradar.com/blog/recalculate-reorder-after-delay/</link>
+      <guid isPermaLink="true">https://chinasupplyradar.com/blog/recalculate-reorder-after-delay/</guid>
+      <pubDate>Thu, 17 Dec 2026 08:00:00 GMT</pubDate>
+      <description>Update your stock snapshot after a supplier delay. A worked example separates new orders from purchase orders already in progress.</description>
+    </item>
+    <item>
+      <title>Which SKU should you reorder first? | China Supply Radar</title>
+      <link>https://chinasupplyradar.com/blog/prioritize-sku-reorders/</link>
+      <guid isPermaLink="true">https://chinasupplyradar.com/blog/prioritize-sku-reorders/</guid>
+      <pubDate>Thu, 17 Dec 2026 08:00:00 GMT</pubDate>
+      <description>Compare stock cover, replenishment time and buffers across three SKUs. A worked example shows why the fewest units need not mean the earliest reorder.</description>
+    </item>
+    <item>
+      <title>Chinese New Year 2027 Factory Closures and Shopify Reorders</title>
+      <link>https://chinasupplyradar.com/blog/chinese-new-year-2027/</link>
+      <guid isPermaLink="true">https://chinasupplyradar.com/blog/chinese-new-year-2027/</guid>
+      <pubDate>Sun, 14 Jun 2026 08:00:00 GMT</pubDate>
+      <description>Check supplier closures around the 5–13 February 2027 public holiday and estimate your Shopify reorder dates using the free calculator.</description>
+    </item>
+    <item>
+      <title>China National Day 2026 Reorder Guide | China Supply Radar</title>
+      <link>https://chinasupplyradar.com/blog/china-national-day-2026/</link>
+      <guid isPermaLink="true">https://chinasupplyradar.com/blog/china-national-day-2026/</guid>
+      <pubDate>Sun, 14 Jun 2026 08:00:00 GMT</pubDate>
+      <description>Prepare ecommerce reorder timing and supplier buffers before China National Day 2026.</description>
+    </item>
+    <item>
+      <title>China Holiday Calendar 2027 | China Supply Radar</title>
+      <link>https://chinasupplyradar.com/blog/china-holiday-calendar-2027/</link>
+      <guid isPermaLink="true">https://chinasupplyradar.com/blog/china-holiday-calendar-2027/</guid>
+      <pubDate>Sun, 14 Jun 2026 08:00:00 GMT</pubDate>
+      <description>Track 2027 China holidays that may affect factories, reorder timing, and ecommerce inventory risk.</description>
+    </item>
+    <item>
+      <title>China Factory Shutdown Guide | China Supply Radar</title>
+      <link>https://chinasupplyradar.com/blog/china-factory-shutdown-guide/</link>
+      <guid isPermaLink="true">https://chinasupplyradar.com/blog/china-factory-shutdown-guide/</guid>
+      <pubDate>Sun, 14 Jun 2026 08:00:00 GMT</pubDate>
+      <description>Understand China factory shutdown periods and how to protect ecommerce inventory from supplier delays.</description>
+    </item>
+    <item>
+      <title>Shopify Chinese New Year Inventory Planning Guide</title>
+      <link>https://chinasupplyradar.com/blog/shopify-chinese-new-year-guide/</link>
+      <guid isPermaLink="true">https://chinasupplyradar.com/blog/shopify-chinese-new-year-guide/</guid>
+      <pubDate>Sun, 14 Jun 2026 08:00:00 GMT</pubDate>
+      <description>Plan Shopify inventory and reorder timing before Chinese New Year supplier delays create stockout risk.</description>
+    </item>
+    <item>
+      <title>Amazon Chinese New Year Reorder Planning Guide</title>
+      <link>https://chinasupplyradar.com/blog/amazon-chinese-new-year-guide/</link>
+      <guid isPermaLink="true">https://chinasupplyradar.com/blog/amazon-chinese-new-year-guide/</guid>
+      <pubDate>Sun, 14 Jun 2026 08:00:00 GMT</pubDate>
+      <description>Avoid Amazon stockouts caused by Chinese New Year factory delays and long replenishment lead times.</description>
+    </item>
+    <item>
+      <title>TikTok Shop Chinese New Year Stockout Guide</title>
+      <link>https://chinasupplyradar.com/blog/tiktok-shop-chinese-new-year-guide/</link>
+      <guid isPermaLink="true">https://chinasupplyradar.com/blog/tiktok-shop-chinese-new-year-guide/</guid>
+      <pubDate>Sun, 14 Jun 2026 08:00:00 GMT</pubDate>
+      <description>Protect TikTok Shop inventory from Chinese New Year stockouts, supplier delays, and reorder timing mistakes.</description>
+    </item>
+  </channel>
+</rss>

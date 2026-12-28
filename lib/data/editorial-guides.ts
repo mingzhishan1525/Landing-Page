@@ -103,7 +103,7 @@ export const editorialGuides: EditorialGuide[] = [
   {
     slug: "choose-reorder-quantity",
     title: "How to choose a reorder quantity for a China-sourced SKU",
-    metaTitle: "Reorder quantity for China-sourced SKUs: MOQ, price breaks, cash",
+    metaTitle: "Reorder quantity for China-sourced SKUs: MOQ and cash",
     metaDescription:
       "Size a reorder from the stock you will hold at arrival, not today's balance, then adjust for MOQ, price breaks, container fill, cash and shelf life. Worked examples.",
     datePublished: "2026-12-18",
@@ -215,7 +215,10 @@ export function getEditorialGuide(slug: string) {
   return editorialGuides.find((guide) => guide.slug === slug);
 }
 
-export function createEditorialGuideMetadata(slug: string): Metadata {
+export function createEditorialGuideMetadata(
+  slug: string,
+  options: { languages?: Record<string, string> } = {},
+): Metadata {
   const guide = getEditorialGuide(slug);
 
   if (!guide) {
@@ -227,6 +230,7 @@ export function createEditorialGuideMetadata(slug: string): Metadata {
     description: guide.metaDescription,
     alternates: {
       canonical: `/blog/${guide.slug}/`,
+      ...(options.languages ? { languages: options.languages } : {}),
     },
     openGraph: {
       type: "article",

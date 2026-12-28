@@ -206,6 +206,11 @@ export default function ChinesischesNeujahr2027Lieferkette() {
         <p>
           {"Alle Zahlen in diesem Artikel sind erfundene Planungsannahmen, die den Rechenweg zeigen. Sie sind keine Kundenergebnisse, keine Frachtraten und keine Branchendurchschnitte."}
         </p>
+        <p>
+          {"Welche Angaben Sie vorher vom Lieferanten brauchen, steht in der "}
+          <Link href="/de/lieferzeiten-checkliste/">{"Lieferzeiten-Checkliste"}</Link>
+          {"."}
+        </p>
       </article>
     </main>
   );

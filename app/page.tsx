@@ -6,7 +6,7 @@ import { isChromeStorePublished, siteConfig } from "./config";
 import { growthLinks, withUtm } from "../lib/growth-links";
 
 export const metadata: Metadata = {
-  title: "China Supply Radar | Shopify Inventory & Reorder Planning",
+  title: "China Supply Radar | Shopify Reorder Planning",
   description:
     siteConfig.description,
   alternates: {

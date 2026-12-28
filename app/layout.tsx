@@ -12,6 +12,9 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   alternates: {
     canonical: "/",
+    types: {
+      "application/rss+xml": `${siteConfig.url}/feed.xml`,
+    },
   },
   icons: {
     icon: "/icon.svg",
@@ -53,6 +56,14 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
+      <head>
+        <link
+          rel="alternate"
+          type="application/rss+xml"
+          title="China Supply Radar RSS feed"
+          href="/feed.xml"
+        />
+      </head>
       <body>
         {children}
         <SiteFooter />

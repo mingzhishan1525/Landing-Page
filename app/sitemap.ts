@@ -23,6 +23,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/shopify-supplier-lead-time-tracking",
     "/shopify-inventory-app-pricing",
     "/tools/holiday-calculator",
+    "/de/lieferzeiten-checkliste",
   ]);
   const lastModifiedByPath: Record<string, string> = {
     "/supplier-migration-kit": "2026-12-20T00:00:00.000Z",
@@ -42,6 +43,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/pricing": "2026-12-25T00:00:00.000Z",
     "/blog": "2026-12-27T00:00:00.000Z",
     "/de/chinesisches-neujahr-2027-lieferkette": "2026-12-27T00:00:00.000Z",
+    "/de/lieferzeiten-checkliste": "2026-12-28T00:00:00.000Z",
     "/chinese-new-year-2027-factory-shutdown-calendar": "2026-12-27T00:00:00.000Z",
     "": "2026-12-25T00:00:00.000Z",
   };
@@ -72,6 +74,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/tools/stockout-risk-calculator",
     "/blog",
     "/de/chinesisches-neujahr-2027-lieferkette",
+    "/de/lieferzeiten-checkliste",
     "/chinese-new-year-2027-factory-shutdown-calendar",
     ...editorialGuides.map((guide) => `/blog/${guide.slug}`),
     "/contact",

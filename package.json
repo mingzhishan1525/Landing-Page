@@ -4,9 +4,10 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "tsx scripts/generate-feed.ts && next build",
     "lint": "tsc --noEmit",
-    "generate:content": "tsx scripts/generate-content.ts"
+    "generate:content": "tsx scripts/generate-content.ts",
+    "feed": "tsx scripts/generate-feed.ts"
   },
   "dependencies": {
     "next": "^16.2.9",

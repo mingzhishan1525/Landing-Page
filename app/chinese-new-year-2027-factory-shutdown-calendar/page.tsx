@@ -3,7 +3,7 @@ import Link from "next/link";
 import styles from "../blog/calculate-reorder-window/article.module.css";
 
 export const metadata: Metadata = {
-  title: "2027 Chinese New Year factory shutdown calendar for Shopify brands",
+  title: "2027 Chinese New Year factory shutdown calendar",
   description:
     "Official 2027 Spring Festival dates (5–13 February, festival day 6 February, make-up workdays 31 January and 14 February), a phase-by-phase shutdown calendar, and the latest order date for each total lead time.",
   alternates: {

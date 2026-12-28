@@ -2,8 +2,14 @@ import Link from "next/link";
 import ArticleStructuredData from "../../components/ArticleStructuredData";
 import GuideNextStep from "../../components/GuideNextStep";
 import { createEditorialGuideMetadata } from "../../../lib/data/editorial-guides";
+import { languageAlternates } from "../../../lib/i18n";
 import styles from "../calculate-reorder-window/article.module.css";
-export const metadata = createEditorialGuideMetadata("supplier-lead-time-checklist");
+export const metadata = createEditorialGuideMetadata("supplier-lead-time-checklist", {
+  languages: languageAlternates({
+    en: "/blog/supplier-lead-time-checklist/",
+    de: "/de/lieferzeiten-checkliste/",
+  }),
+});
 export default function SupplierLeadTimeGuide() { return (
 <main className={styles.page}><article className={styles.article}>
 <ArticleStructuredData slug="supplier-lead-time-checklist" />

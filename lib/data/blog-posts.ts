@@ -188,7 +188,7 @@ export const seoArticles: SeoArticle[] = [
   {
     slug: "amazon-chinese-new-year-guide",
     title: "Amazon Chinese New Year Reorder Planning Guide",
-    metaTitle: "Amazon Chinese New Year Reorder Planning | China Supply Radar",
+    metaTitle: "Amazon Chinese New Year Reorder Planning Guide",
     metaDescription:
       "Avoid Amazon stockouts caused by Chinese New Year factory delays and long replenishment lead times.",
     intro:

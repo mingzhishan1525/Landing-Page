@@ -19,7 +19,7 @@ const faqSchema = {
   ],
 };
 
-const title = "Shopify Reorder Calculator — Reorder Date & Days of Cover";
+const title = "Shopify Reorder Calculator — Reorder Date & Cover";
 const description = "Enter your stock, daily sales, lead time and safety buffer to estimate your reorder date and days of cover. Free to use without signing in.";
 const path = "/tools/reorder-calculator/";
 export const metadata = {

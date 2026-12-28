@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>China Supply Radar — Planungsratgeber für Nachbestellungen</title>
+    <link>https://chinasupplyradar.com/de/</link>
+    <description>Ratgeber zur Nachbestellplanung für Shopify-Shops mit Lieferanten in China: Lieferzeiten, Bestandsdeckung, Stillstand zum Neujahrsfest und Fehlmengenkosten.</description>
+    <language>de</language>
+    <lastBuildDate>Mon, 28 Dec 2026 08:00:00 GMT</lastBuildDate>
+    <generator>china-supply-radar-feed</generator>
+    <atom:link href="https://chinasupplyradar.com/de/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Lieferzeiten-Checkliste: 8 Fragen vor der Bestellung</title>
+      <link>https://chinasupplyradar.com/de/lieferzeiten-checkliste/</link>
+      <guid isPermaLink="true">https://chinasupplyradar.com/de/lieferzeiten-checkliste/</guid>
+      <pubDate>Mon, 28 Dec 2026 08:00:00 GMT</pubDate>
+      <description>Acht Fragen zu Produktionsstart, Ware-fertig-Datum, Transportstrecke und Puffer – mit Rechenbeispiel und anpassbarer Nachricht an den Lieferanten.</description>
+    </item>
+    <item>
+      <title>Chinesisches Neujahr 2027: Lieferkette und Bestellschluss</title>
+      <link>https://chinasupplyradar.com/de/chinesisches-neujahr-2027-lieferkette/</link>
+      <guid isPermaLink="true">https://chinasupplyradar.com/de/chinesisches-neujahr-2027-lieferkette/</guid>
+      <pubDate>Sun, 27 Dec 2026 08:00:00 GMT</pubDate>
+      <description>Feiertage 5.–13. Februar 2027: wie Sie aus Lieferzeit, Transport und Puffer den spätesten Bestelltermin je SKU berechnen – mit Rechenbeispiel.</description>
+    </item>
+  </channel>
+</rss>
