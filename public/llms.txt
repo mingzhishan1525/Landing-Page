@@ -37,3 +37,16 @@ Chinese New Year’s Day falls on 6 February 2027. The holiday runs 5–13 Febru
 - [Supplier delayed your order? Recalculate from today’s stock](https://chinasupplyradar.com/blog/recalculate-reorder-after-delay/): Separate a new order from a purchase order already in progress.
 - [Which SKU should you review for reorder first?](https://chinasupplyradar.com/blog/prioritize-sku-reorders/): Compare stock cover, replenishment time and buffers before choosing an investigation order.
 - [How to choose a reorder quantity for a China-sourced SKU](https://chinasupplyradar.com/blog/choose-reorder-quantity/): First-pass quantity target from demand, full lead time, available stock and MOQ, with China holiday cutoff checks.
+- [Days of cover on Shopify: calculate it, then reorder](https://chinasupplyradar.com/blog/shopify-days-of-cover/): Sellable stock ÷ recent daily sales, converted into a reorder date with lead time.
+- [CNY 2027 order cut-off: sea vs air freight](https://chinasupplyradar.com/blog/cny-2027-freight-cutoff/): 30/35/40/45-day cut-off table anchored on 6 February 2027, 7-day buffer shifts, and the air-premium vs stockout break-even.
+- [Stockout cost calculation: margin, not revenue](https://chinasupplyradar.com/blog/stockout-cost-calculation/): Units at risk × contribution per unit, adjusted for substitution and backorders, then compared with the cost of avoiding the gap.
+- [Supplier Spring Festival closure notice: 5-step response](https://chinasupplyradar.com/blog/supplier-closure-notice-response/): Turn a closure notice into three dates, a sellable date and a per-SKU decision.
+
+## German-language pages (Deutsch)
+- [Lieferzeiten-Checkliste: 8 Fragen vor der Bestellung](https://chinasupplyradar.com/de/lieferzeiten-checkliste/): German version of the supplier lead time checklist — eight questions, a message template and a worked 30−14−7−7 example.
+- [Chinesisches Neujahr 2027: Lieferkette planen](https://chinasupplyradar.com/de/chinesisches-neujahr-2027-lieferkette/): German guide to Chinese New Year 2027 factory closures and reorder timing for Shopify merchants.
+
+## Feeds and machine-readable access
+- RSS (English): https://chinasupplyradar.com/feed.xml
+- RSS (Deutsch): https://chinasupplyradar.com/de/feed.xml
+- Sitemap: https://chinasupplyradar.com/sitemap.xml

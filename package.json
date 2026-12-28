@@ -4,10 +4,11 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "tsx scripts/generate-feed.ts && next build",
+    "build": "tsx scripts/generate-feed.ts && tsx scripts/check-llms.ts && next build",
     "lint": "tsc --noEmit",
     "generate:content": "tsx scripts/generate-content.ts",
-    "feed": "tsx scripts/generate-feed.ts"
+    "feed": "tsx scripts/generate-feed.ts",
+    "check:llms": "tsx scripts/check-llms.ts"
   },
   "dependencies": {
     "next": "^16.2.9",
