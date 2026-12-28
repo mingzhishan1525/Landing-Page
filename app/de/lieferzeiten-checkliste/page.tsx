@@ -52,6 +52,7 @@ export default function LieferzeitenCheckliste() {
       />
       <article className={styles.article}>
         <p className={styles.eyebrow}>LIEFERANTEN-PLANUNG</p>
+        <p>{"Read in English: "}<Link href="/blog/supplier-lead-time-checklist/">{"Supplier lead time checklist"}</Link>{"."}</p>
         <h1>{"Lieferzeiten-Checkliste: was Sie vor der Bestellung klären sollten"}</h1>
         <p>
           {"Bevor eine Lieferzeit in Ihre Nachbestellrechnung einfließt, muss klar sein, wann die Uhr startet, wann die Ware fertig ist und ab wann sie verkaufsfähig im Lager liegt. Fragen Sie nach Kalenderdaten, nach den Schritten, die in jeder Schätzung enthalten sind, und nach der Person, die Ihnen Änderungen meldet."}

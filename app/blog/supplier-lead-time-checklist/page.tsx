@@ -14,6 +14,7 @@ export default function SupplierLeadTimeGuide() { return (
 <main className={styles.page}><article className={styles.article}>
 <ArticleStructuredData slug="supplier-lead-time-checklist" />
 <p className={styles.eyebrow}>SUPPLIER PLANNING GUIDE</p>
+<p>{"Deutsch lesen: "}<Link href="/de/lieferzeiten-checkliste/">{"Lieferzeiten-Checkliste (German version)"}</Link>{"."}</p>
 <h1>{"Supplier lead time checklist: what to confirm before reordering"}</h1>
 <p>{"Before using a supplier's lead time in your reorder calculation, confirm when the clock starts, when the goods will be ready, and when they will become available to sell. Ask for calendar dates, the steps included in each estimate, and the person responsible for updating you."}</p>
 <p>{"“Two weeks” sounds clear until you discover it starts after packaging approval—or ends at the factory gate."}</p>
@@ -47,6 +48,7 @@ export default function SupplierLeadTimeGuide() { return (
 <p>{"Sources checked October 11, 2026. The checklist and numerical example are editorial planning aids; the sources support the transport and responsibility distinctions above."}</p>
 <h2>Already have an order in transit?</h2><p>Use the <Link href="/blog/inbound-inventory-reorder-timeline/">inbound inventory timeline and downloadable daily tables</Link> to check whether current stock lasts until the receipt becomes usable.</p>
 <p>{"Comparing inventory apps? The "}<Link href="/stocky-alternative/">{"Stocky alternative comparison"}</Link>{" sets out how the options differ for reorder planning."}</p>
+<p>{"Reading in German? This guide is also available as the "}<Link href="/de/lieferzeiten-checkliste/">{"Lieferzeiten-Checkliste"}</Link>{"."}</p>
 <p>{"Shortlisting planning software? The "}<Link href="/prediko-vs-cin7/">{"Prediko vs Cin7 comparison"}</Link>{" separates a planning app from an order-management system, and the "}<Link href="/fabrikator-alternative/">{"Fabrikatör alternatives"}</Link>{" list carries each vendor's published price."}</p>
 <GuideNextStep source="supplier-lead-time-checklist" />
 </article></main>); }

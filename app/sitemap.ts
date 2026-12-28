@@ -33,7 +33,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/prediko-vs-cin7": "2026-12-27T00:00:00.000Z",
     "/inventory-planner-alternative": "2026-12-25T00:00:00.000Z",
     "/fabrikator-alternative": "2026-12-27T00:00:00.000Z",
-    "/blog/supplier-lead-time-checklist": "2026-12-25T00:00:00.000Z",
+    "/blog/supplier-lead-time-checklist": "2026-12-28T00:00:00.000Z",
     "/blog/inbound-inventory-reorder-timeline": "2026-12-25T00:00:00.000Z",
     "/chinese-new-year-2027-shopify-reorder-dates": "2026-12-25T00:00:00.000Z",
     "/chinese-new-year-2027-shopify-inventory-checklist": "2026-12-25T00:00:00.000Z",
