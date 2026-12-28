@@ -37,6 +37,7 @@ const related = [
   ["/stocky-alternative/", "Shopify planning after Stocky"],
   ["/chinese-new-year-2027-shopify-reorder-dates/", "Estimate your holiday reorder dates"],
   ["/blog/chinese-new-year-2027/", "Chinese New Year supplier planning guide"],
+  ["/de/lieferzeiten-checkliste/", "Lieferzeiten-Checkliste (German lead-time checklist)"],
 ];
 
 export default function ReorderCalculatorPage() {
