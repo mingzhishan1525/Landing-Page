@@ -131,6 +131,24 @@ for (const page of pages) {
     }
   }
 
+  // accessibility guards: a link with no accessible name is unusable for screen
+  // readers, and a heading that skips a level breaks the document outline.
+  if (!isLegacy) {
+    const emptyAnchors = [...html.matchAll(/<a\b[^>]*>\s*<\/a>/g)];
+    if (emptyAnchors.length > 0) {
+      errors.push(`anchor with no text (${emptyAnchors.length}): ${page.url}`);
+    }
+    const levels = [...html.matchAll(/<h([1-6])[\s>]/g)].map((m) => Number(m[1]));
+    let prevLevel = 0;
+    for (const level of levels) {
+      if (level > prevLevel + 1) {
+        warnings.push(`heading level jumps h${prevLevel} -> h${level}: ${page.url}`);
+        break;
+      }
+      prevLevel = level;
+    }
+  }
+
   if (!isLegacy) {
     const ogTitle = (head.match(/<meta property="og:title" content="([^"]*)"/) ?? [])[1] ?? "";
     const ogDesc = (head.match(/<meta property="og:description" content="([^"]*)"/) ?? [])[1] ?? "";

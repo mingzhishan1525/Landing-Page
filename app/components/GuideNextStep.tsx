@@ -13,6 +13,7 @@ const guideTitles: Record<string,string> = {
  'cny-2027-freight-cutoff': 'Set the latest order date for sea and air freight',
  'stockout-cost-calculation': 'Cost a stockout before paying for speed',
  'supplier-closure-notice-response': 'Turn a closure notice into a per-SKU decision',
+ 'prioritize-sku-reorders': 'Prioritise which SKUs to reorder first',
 };
 const nextGuides: Record<string,string[]> = {
  'calculate-reorder-window': ['shopify-available-stock-reorder','choose-daily-sales-reorder','choose-reorder-quantity'],
