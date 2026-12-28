@@ -5,7 +5,7 @@ import styles from "../../blog/calculate-reorder-window/article.module.css";
 
 const title = "Lieferzeiten-Checkliste: 8 Fragen vor der Bestellung";
 const description =
-  "Bevor Sie mit der Lieferzeit eines Lieferanten rechnen: acht Fragen zu Produktionsstart, Ware-fertig-Datum, Transportstrecke und Puffer – mit Rechenbeispiel und einer anpassbaren Nachricht.";
+  "Bevor Sie mit der Lieferzeit rechnen: acht Fragen zu Produktionsstart, Ware-fertig-Datum, Transport und Puffer – mit Rechenbeispiel und Nachrichtenvorlage.";
 
 export const metadata: Metadata = {
   title,

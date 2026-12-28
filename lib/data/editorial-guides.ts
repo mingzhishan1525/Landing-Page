@@ -136,7 +136,7 @@ export const editorialGuides: EditorialGuide[] = [
     title: "Sea freight or air freight: how each moves your Chinese New Year 2027 order cut-off",
     metaTitle: "CNY 2027 order cut-off: sea vs air freight",
     metaDescription:
-      "Latest order dates for sea and air freight before Chinese New Year 2027: a 30/35/40/45-day cut-off table from 6 February, buffer shifts and the air break-even. Invented example.",
+      "Sea and air freight order cut-offs before Chinese New Year 2027: a 30/35/40/45-day table from 6 February, buffer shifts, and the air break-even.",
     datePublished: "2026-12-26",
     dateModified: "2026-12-28",
     faqs: [

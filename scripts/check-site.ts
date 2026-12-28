@@ -1,0 +1,123 @@
+import fs from "node:fs";
+import path from "node:path";
+
+const root = process.cwd();
+const outDir = path.join(root, "out");
+const errors: string[] = [];
+const warnings: string[] = [];
+
+const exemptPages = [
+  "/google-site-verification",
+  "/chinese-new-year-2027/",
+  "/amazon-chinese-new-year-guide/",
+  "/china-factory-shutdown-guide/",
+  "/china-holiday-calendar-2027/",
+  "/china-national-day-2026/",
+  "/shopify-chinese-new-year-guide/",
+  "/tiktok-shop-chinese-new-year-guide/",
+];
+
+function htmlFiles(dir: string): string[] {
+  const found: string[] = [];
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) {
+      if (entry.name === "_next" || entry.name.startsWith("_")) continue;
+      found.push(...htmlFiles(full));
+    } else if (entry.name.endsWith(".html")) {
+      found.push(full);
+    }
+  }
+  return found;
+}
+
+const files = htmlFiles(outDir).filter(
+  (file) => !file.endsWith("404.html") && !/google-site-verification/.test(file),
+);
+const pages = files.map((file) => {
+  const rel = "/" + path.relative(outDir, file).split(path.sep).join("/");
+  const url = rel.replace(/index\.html$/, "").replace(/\.html$/, "");
+  return { file, url };
+});
+
+const sitemapXml = fs.readFileSync(path.join(outDir, "sitemap.xml"), "utf8");
+const locs = [...sitemapXml.matchAll(/<loc>(.*?)<\/loc>/g)].map((match) =>
+  match[1].replace("https://chinasupplyradar.com", ""),
+);
+
+for (const loc of locs) {
+  const target = loc.endsWith("/")
+    ? path.join(outDir, loc, "index.html")
+    : path.join(outDir, loc);
+  if (!fs.existsSync(target)) errors.push(`sitemap URL has no built file: ${loc}`);
+}
+
+const hreflangs = new Map<string, Map<string, string>>();
+for (const page of pages) {
+  const html = fs.readFileSync(page.file, "utf8");
+  const head = html.split("</head>")[0];
+  const robots = (head.match(/<meta name="robots" content="([^"]*)"/) ?? [])[1] ?? "";
+  const noindex = /noindex/i.test(robots);
+  const isLegacy = exemptPages.includes(page.url);
+
+  if (!noindex && !isLegacy && !locs.includes(page.url)) {
+    errors.push(`indexable page missing from sitemap: ${page.url}`);
+  }
+
+  const title = (html.match(/<title>(.*?)<\/title>/) ?? [])[1] ?? "";
+  if (title.length > 60) errors.push(`title longer than 60 chars (${title.length}): ${page.url}`);
+  if (!title) errors.push(`missing title: ${page.url}`);
+
+  const desc = (head.match(/<meta name="description" content="([^"]*)"/) ?? [])[1] ?? "";
+  if (!desc && !isLegacy) errors.push(`missing meta description: ${page.url}`);
+  if (desc.length > 165) warnings.push(`description longer than 165 chars (${desc.length}): ${page.url}`);
+
+  const canonical = (head.match(/<link rel="canonical" href="([^"]*)"/) ?? [])[1] ?? "";
+  if (!canonical && !isLegacy) errors.push(`missing canonical: ${page.url}`);
+
+  const map = new Map<string, string>();
+  for (const match of head.matchAll(/<link rel="alternate" hrefLang="([^"]*)" href="([^"]*)"/gi)) {
+    map.set(match[1].toLowerCase(), match[2].replace("https://chinasupplyradar.com", "").replace(/[?#].*$/, ""));
+  }
+  if (map.size > 0) hreflangs.set(page.url, map);
+}
+
+for (const [url, map] of hreflangs) {
+  for (const [lang, target] of map) {
+    if (lang === "x-default") continue;
+    const counterpart = hreflangs.get(target);
+    if (!counterpart) errors.push(`hreflang target ${target} (from ${url}) has no hreflang tags`);
+    else if (counterpart.get(url.split("/").pop() === "" ? "" : lang) === undefined) {
+      const back = [...counterpart.entries()].find(([, v]) => v === url);
+      if (!back) errors.push(`hreflang not reciprocal: ${url} -> ${target} (${lang})`);
+    }
+  }
+}
+
+const feed = fs.readFileSync(path.join(outDir, "feed.xml"), "utf8");
+const feedItems = (feed.match(/<item>/g) ?? []).length;
+if (feedItems < 1) errors.push("feed.xml has no items");
+if (!feed.startsWith("<?xml")) errors.push("feed.xml missing XML declaration");
+
+const deFeedPath = path.join(outDir, "de/feed.xml");
+if (fs.existsSync(deFeedPath)) {
+  const deFeed = fs.readFileSync(deFeedPath, "utf8");
+  if (!deFeed.startsWith("<?xml")) errors.push("de/feed.xml missing XML declaration");
+} else {
+  errors.push("de/feed.xml is missing");
+}
+
+if (warnings.length > 0) {
+  console.warn(`${warnings.length} warning(s):`);
+  for (const warning of warnings) console.warn(`  - ${warning}`);
+}
+
+if (errors.length > 0) {
+  console.error(`${errors.length} error(s):`);
+  for (const error of errors) console.error(`  - ${error}`);
+  process.exit(1);
+}
+
+console.log(
+  `site check passed: ${pages.length} pages, ${locs.length} sitemap URLs, ${hreflangs.size} pages with hreflang, ${feedItems} feed items`,
+);
