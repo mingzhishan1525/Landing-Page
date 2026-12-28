@@ -124,6 +124,40 @@ for (const page of pages) {
   }
 }
 
+// thin-content and near-duplicate audit (warnings only)
+const bodyWords = new Map<string, string[]>();
+for (const page of pages) {
+  if (exemptPages.includes(page.url) || page.url.includes("404")) continue;
+  const html = fs.readFileSync(page.file, "utf8")
+    .replace(/<script[\s\S]*?<\/script>/g, " ")
+    .replace(/<style[\s\S]*?<\/style>/g, " ")
+    .replace(/<[^>]+>/g, " ")
+    .replace(/&[^;]+;/g, " ");
+  const words = html.toLowerCase().match(/[a-z0-9\u00c0-\u024f]+/g) ?? [];
+  bodyWords.set(page.url, words);
+  if (words.length < 150) warnings.push(`thin body text (${words.length} words): ${page.url}`);
+}
+
+const shingleSets = new Map<string, Set<string>>();
+for (const [url, words] of bodyWords) {
+  const set = new Set<string>();
+  for (let i = 0; i + 5 <= words.length; i += 1) set.add(words.slice(i, i + 5).join(" "));
+  shingleSets.set(url, set);
+}
+const urls = [...shingleSets.keys()];
+for (let i = 0; i < urls.length; i += 1) {
+  for (let j = i + 1; j < urls.length; j += 1) {
+    const a = shingleSets.get(urls[i])!;
+    const b = shingleSets.get(urls[j])!;
+    let shared = 0;
+    for (const entry of a) if (b.has(entry)) shared += 1;
+    const union = a.size + b.size - shared;
+    if (union > 0 && shared / union > 0.45) {
+      warnings.push(`near-duplicate content (${(shared / union).toFixed(2)} 5-gram Jaccard): ${urls[i]} vs ${urls[j]}`);
+    }
+  }
+}
+
 const feed = fs.readFileSync(path.join(outDir, "feed.xml"), "utf8");
 const feedItems = (feed.match(/<item>/g) ?? []).length;
 if (feedItems < 1) errors.push("feed.xml has no items");
