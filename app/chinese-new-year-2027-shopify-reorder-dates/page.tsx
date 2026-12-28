@@ -5,6 +5,7 @@ import { growthLinks, withUtm } from "../../lib/growth-links";
 
 import { holidayDates, holidayNotice } from "../components/PlanningFacts";
 import PlanAnchor from "../components/PlanAnchor";
+import { defaultOgImages } from "@/lib/og";
 
 const title = "Chinese New Year 2027 Reorder Dates for Shopify";
 const description = "Check inventory coverage, confirm supplier dates in writing and plan for Chinese New Year 2027. See how a factory closure can affect your next order.";
@@ -14,7 +15,8 @@ export const metadata: Metadata = {
   title,
   description,
   alternates: { canonical: path },
-  openGraph: { title, description, url: path },
+  openGraph: {
+    images: defaultOgImages, title, description, url: path },
   twitter: { title, description, card: "summary_large_image" },
 };
 

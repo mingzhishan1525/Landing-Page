@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import TrackedLink from "../components/TrackedLink";
 import { growthLinks, withUtm } from "../../lib/growth-links";
+import { defaultOgImages } from "@/lib/og";
 
 export const metadata: Metadata = {
   title: "Shopify Supplier Lead Times: Track Per SKU, Not Per Order",
@@ -11,6 +12,7 @@ export const metadata: Metadata = {
     canonical: "/shopify-supplier-lead-time-tracking/",
   },
   openGraph: {
+    images: defaultOgImages,
     title: "Shopify Supplier Lead Times: Track Per SKU, Not Per Order",
     description:
       "How to track Chinese supplier lead time in Shopify: production, transit and receiving split per SKU, plus a reorder trigger built on worst-case lead time.",

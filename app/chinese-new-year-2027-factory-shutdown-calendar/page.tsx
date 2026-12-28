@@ -17,7 +17,7 @@ export const metadata: Metadata = {
     url: "/chinese-new-year-2027-factory-shutdown-calendar/",
     images: [
       {
-        url: "/og-image.svg",
+        url: "/og-image.png",
         width: 1200,
         height: 630,
         alt: "2027 Chinese New Year factory shutdown calendar",

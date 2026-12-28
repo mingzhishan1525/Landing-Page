@@ -5,6 +5,7 @@ import { growthLinks, withUtm } from "../../lib/growth-links";
 
 import { PlanningFacts } from "../components/PlanningFacts";
 import PlanAnchor from "../components/PlanAnchor";
+import { defaultOgImages } from "@/lib/og";
 
 const title = "What are the best Fabrikator alternatives for Shopify?";
 const description = "Four honest options for a Shopify brand sourcing inventory: Fabrikator from $79/month, Prediko from $49/month, Cin7 Core from $349/month, and a narrow reorder-date app. Prices read 27 December 2026.";
@@ -14,7 +15,8 @@ export const metadata: Metadata = {
   title,
   description,
   alternates: { canonical: path },
-  openGraph: { title, description, url: path },
+  openGraph: {
+    images: defaultOgImages, title, description, url: path },
   twitter: { title, description, card: "summary_large_image" },
 };
 

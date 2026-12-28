@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import TrackedLink from "../../components/TrackedLink";
 import { getSeoArticle, seoArticles } from "../../../lib/data/blog-posts";
 import { growthLinks, withUtm } from "../../../lib/growth-links";
+import { defaultOgImages } from "@/lib/og";
 
 const calendarGuides: { slug: string; title: string }[] = [
   { slug: "chinese-new-year-2027", title: "Chinese New Year 2027 supply chain planning guide" },
@@ -49,6 +50,7 @@ export async function generateMetadata({
     },
     twitter: { title: article.metaTitle, description: article.metaDescription, card: "summary_large_image" },
     openGraph: {
+    images: defaultOgImages,
       type: "article",
       title: article.metaTitle,
       description: article.metaDescription,

@@ -29,7 +29,7 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: "/og-image.svg",
+        url: "/og-image.png",
         width: 1200,
         height: 630,
         alt: "China Supply Radar Shopify inventory & CNY reorder planner preview",
@@ -40,7 +40,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "China Supply Radar | Free Shopify Inventory & 2027 CNY Reorder Planner",
     description: siteConfig.description,
-    images: ["/og-image.svg"],
+    images: ["/og-image.png"],
   },
   verification: siteConfig.googleSiteVerification
     ? {

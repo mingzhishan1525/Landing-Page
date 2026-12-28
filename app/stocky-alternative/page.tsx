@@ -4,6 +4,7 @@ import TrackedLink from "../components/TrackedLink";
 import { growthLinks, withUtm } from "../../lib/growth-links";
 
 import { PlanningFacts, stockyGuide } from "../components/PlanningFacts";
+import { defaultOgImages } from "@/lib/og";
 
 const title = "Shopify Stocky Alternative for China Supplier Reorders";
 const description = "Stocky closed in 2026. Compare Shopify inventory tools, rebuild your supplier list manually and estimate when to reorder from China.";
@@ -13,7 +14,8 @@ export const metadata: Metadata = {
   title,
   description,
   alternates: { canonical: path },
-  openGraph: { title, description, url: path },
+  openGraph: {
+    images: defaultOgImages, title, description, url: path },
   twitter: { title, description, card: "summary_large_image" },
 };
 

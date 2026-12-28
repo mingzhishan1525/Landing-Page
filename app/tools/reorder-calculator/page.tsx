@@ -1,6 +1,7 @@
 import PlanningCtas from "../../components/PlanningCtas";
 import Link from "next/link";
 import ReorderCalculator from "./ReorderCalculator";
+import { defaultOgImages } from "@/lib/og";
 
 const calculationAnswer = "The calculator estimates days until stockout, then subtracts supplier lead time and safety stock days.";
 
@@ -26,7 +27,8 @@ export const metadata = {
   title,
   description,
   alternates: { canonical: path },
-  openGraph: { title, description, url: path },
+  openGraph: {
+    images: defaultOgImages, title, description, url: path },
   twitter: { title, description, card: "summary_large_image" },
 };
 

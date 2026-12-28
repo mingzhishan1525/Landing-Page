@@ -1,4 +1,5 @@
 import HolidayCalculator from "./HolidayCalculator";
+import { defaultOgImages } from "@/lib/og";
 
 const faqSchema = {
   "@context": "https://schema.org",
@@ -23,6 +24,7 @@ export const metadata = {
     canonical: "/tools/holiday-calculator/",
   },
   openGraph: {
+    images: defaultOgImages,
     title: "Free 2027 Chinese New Year Holiday Risk Calculator",
     description:
       "Free calculator for Shopify & ecommerce sellers sourcing from China. Compare your order date with public holiday dates.",

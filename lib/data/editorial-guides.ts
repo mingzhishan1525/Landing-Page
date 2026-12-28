@@ -249,7 +249,7 @@ export function createEditorialGuideMetadata(
       url: `/blog/${guide.slug}/`,
       images: [
         {
-          url: "/og-image.svg",
+          url: "/og-image.png",
           width: 1200,
           height: 630,
           alt: guide.title,
@@ -260,7 +260,7 @@ export function createEditorialGuideMetadata(
       card: "summary_large_image",
       title: guide.metaTitle,
       description: guide.metaDescription,
-      images: ["/og-image.svg"],
+      images: ["/og-image.png"],
     },
   };
 }

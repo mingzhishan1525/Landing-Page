@@ -5,6 +5,7 @@ import { growthLinks, withUtm } from "../../lib/growth-links";
 
 import { PlanningFacts } from "../components/PlanningFacts";
 import PlanAnchor from "../components/PlanAnchor";
+import { defaultOgImages } from "@/lib/og";
 
 const title = "Inventory Planner alternative for Shopify reorder planning";
 const description = "Estimate inventory coverage and reorder dates for Shopify variants. Check supplier lead times, compare holiday dates and review the limits before installing.";
@@ -14,7 +15,8 @@ export const metadata: Metadata = {
   title,
   description,
   alternates: { canonical: path },
-  openGraph: { title, description, url: path },
+  openGraph: {
+    images: defaultOgImages, title, description, url: path },
   twitter: { title, description, card: "summary_large_image" },
 };
 

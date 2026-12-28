@@ -21,7 +21,7 @@ export const metadata: Metadata = {
     url: "/de/chinesisches-neujahr-2027-lieferkette/",
     images: [
       {
-        url: "/og-image.svg",
+        url: "/og-image.png",
         width: 1200,
         height: 630,
         alt: "Chinesisches Neujahr 2027 und Bestellschluss für Shopify-Shops",

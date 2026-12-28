@@ -1,4 +1,5 @@
 import StockoutRiskCalculator from "./StockoutRiskCalculator";
+import { defaultOgImages } from "@/lib/og";
 
 const faqSchema = {
   "@context": "https://schema.org",
@@ -23,6 +24,7 @@ export const metadata = {
     canonical: "/tools/stockout-risk-calculator/",
   },
   openGraph: {
+    images: defaultOgImages,
     title: "Stockout Risk Calculator | China Supply Radar",
     description:
       "Explore a heuristic stockout score, inventory coverage and reorder timing using your planning assumptions.",

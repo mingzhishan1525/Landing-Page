@@ -2,6 +2,7 @@ import Link from "next/link";
 import { stockyGuide } from "../components/PlanningFacts";
 import TrackedLink from "../components/TrackedLink";
 import { growthLinks, withUtm } from "../../lib/growth-links";
+import { defaultOgImages } from "@/lib/og";
 
 const title = "Stocky Supplier Migration Kit | China Supply Radar";
 const description = "Download a free 17-column CSV worksheet and rebuild your supplier list manually from purchase orders, invoices and supplier confirmations.";
@@ -11,7 +12,8 @@ export const metadata = {
   title,
   description,
   alternates: { canonical: path },
-  openGraph: { title, description, url: path },
+  openGraph: {
+    images: defaultOgImages, title, description, url: path },
   twitter: { title, description, card: "summary_large_image" },
 };
 

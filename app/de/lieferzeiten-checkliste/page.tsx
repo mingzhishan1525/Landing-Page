@@ -24,7 +24,7 @@ export const metadata: Metadata = {
     url: "/de/lieferzeiten-checkliste/",
     images: [
       {
-        url: "/og-image.svg",
+        url: "/og-image.png",
         width: 1200,
         height: 630,
         alt: "Lieferzeiten-Checkliste für Shopify-Shops mit Lieferanten in China",

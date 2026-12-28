@@ -94,6 +94,36 @@ for (const [url, map] of hreflangs) {
   }
 }
 
+// structured data + Open Graph checks
+for (const page of pages) {
+  const html = fs.readFileSync(page.file, "utf8");
+  const head = html.split("</head>")[0];
+  const isLegacy = exemptPages.includes(page.url);
+
+  for (const match of head.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
+    try {
+      const parsed = JSON.parse(match[1]);
+      const nodes = Array.isArray(parsed) ? parsed : (parsed["@graph"] ?? [parsed]);
+      for (const node of nodes) {
+        if (typeof node !== "object" || node === null) continue;
+        if (!node["@context"]) errors.push(`JSON-LD missing @context: ${page.url}`);
+        if (!node["@type"]) errors.push(`JSON-LD missing @type: ${page.url}`);
+      }
+    } catch (err) {
+      errors.push(`JSON-LD is not valid JSON: ${page.url} (${(err as Error).message})`);
+    }
+  }
+
+  if (!isLegacy) {
+    const ogTitle = (head.match(/<meta property="og:title" content="([^"]*)"/) ?? [])[1] ?? "";
+    const ogDesc = (head.match(/<meta property="og:description" content="([^"]*)"/) ?? [])[1] ?? "";
+    const ogImage = (head.match(/<meta property="og:image" content="([^"]*)"/) ?? [])[1] ?? "";
+    if (!ogTitle) errors.push(`missing og:title: ${page.url}`);
+    if (!ogDesc) errors.push(`missing og:description: ${page.url}`);
+    if (!ogImage) errors.push(`missing og:image: ${page.url}`);
+  }
+}
+
 const feed = fs.readFileSync(path.join(outDir, "feed.xml"), "utf8");
 const feedItems = (feed.match(/<item>/g) ?? []).length;
 if (feedItems < 1) errors.push("feed.xml has no items");

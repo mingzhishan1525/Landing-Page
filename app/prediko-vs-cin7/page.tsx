@@ -5,6 +5,7 @@ import { growthLinks, withUtm } from "../../lib/growth-links";
 
 import { PlanningFacts } from "../components/PlanningFacts";
 import PlanAnchor from "../components/PlanAnchor";
+import { defaultOgImages } from "@/lib/og";
 
 const title = "Prediko vs Cin7: which should a Shopify brand choose?";
 const description =
@@ -15,7 +16,8 @@ export const metadata: Metadata = {
   title,
   description,
   alternates: { canonical: path },
-  openGraph: { title, description, url: path },
+  openGraph: {
+    images: defaultOgImages, title, description, url: path },
   twitter: { title, description, card: "summary_large_image" },
 };
 

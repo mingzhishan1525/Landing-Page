@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import TrackedLink from "../components/TrackedLink";
 import { growthLinks, withUtm } from "../../lib/growth-links";
+import { defaultOgImages } from "@/lib/og";
 
 export const metadata: Metadata = {
   title: "Shopify Inventory App Pricing: Flat Fee vs Revenue Share",
@@ -11,6 +12,7 @@ export const metadata: Metadata = {
     canonical: "/shopify-inventory-app-pricing/",
   },
   openGraph: {
+    images: defaultOgImages,
     title: "Shopify Inventory App Pricing: Flat Fee vs Revenue Share",
     description:
       "How Shopify inventory apps actually bill: flat monthly vs revenue, order-volume or SKU tiers, and what to check before you install.",

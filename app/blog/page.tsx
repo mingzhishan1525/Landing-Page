@@ -20,7 +20,7 @@ export const metadata: Metadata = {
     siteName: "China Supply Radar",
     images: [
       {
-        url: "/og-image.svg",
+        url: "/og-image.png",
         width: 1200,
         height: 630,
         alt: "China Supply Radar inventory and sourcing guides preview",
@@ -31,7 +31,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: blogTitle,
     description: blogDescription,
-    images: ["/og-image.svg"],
+    images: ["/og-image.png"],
   },
 };
 
