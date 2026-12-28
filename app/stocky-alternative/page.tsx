@@ -88,6 +88,41 @@ export default function StockyAlternativePage() {
           <p>If you source from China and need to decide when to reorder a SKU, use the estimated deadline to check your supplier’s production window before a holiday. To see which SKUs the app flags from your own store data, read the <Link className="underline" href="/shopify/">Shopify app overview</Link>.</p>
           <p>If you need warehouse transfers, purchase approvals, lot expiry tracking or full ERP and accounting integrations, choose a tool built for those workflows.</p>
         </section>
+        <section className="mt-12">
+          <h2 className="text-2xl font-bold">Which Stocky alternative fits which need</h2>
+          <p className="mt-4 max-w-3xl">“Stocky alternative” is used for several different jobs. Start from what you actually relied on Stocky for.</p>
+          <ul className="mt-5 max-w-3xl space-y-3">
+            <li><strong>Reorder dates for each SKU, with a supplier lead time saved per variant.</strong> Use the <Link className="underline" href="/shopify/">Shopify inventory and reorder app overview</Link>: it estimates coverage and the reorder date from a dated inventory snapshot and the last 30 days of orders.</li>
+            <li><strong>Forecasting and purchase planning from Shopify sales.</strong> Read the <Link className="underline" href="/inventory-planner-alternative/">Inventory Planner alternative comparison</Link> first, then check each vendor’s published price before you commit.</li>
+            <li><strong>Order management, landed cost and accounting rather than planning.</strong> See <Link className="underline" href="/prediko-vs-cin7/">Prediko vs Cin7</Link>, which separates a planning app from an order-management system.</li>
+            <li><strong>Warehouse transfers, purchase approvals or lot expiry tracking.</strong> Choose a tool built for those workflows. A reorder-date estimator does not replace them.</li>
+          </ul>
+        </section>
+        <section className="mt-12">
+          <h2 className="text-2xl font-bold">Stocky replacement: short answers</h2>
+          <div className="mt-5 max-w-3xl space-y-6">
+            <div>
+              <h3 className="font-bold">When did Stocky stop working?</h3>
+              <p className="mt-1">Shopify discontinued Stocky on August 31, 2026. The date, and what Shopify admin inventory does and does not cover, are in <a className="underline" href={stockyGuide}>Shopify’s transition guide</a>. Our table above marks the entries we could not verify.</p>
+            </div>
+            <div>
+              <h3 className="font-bold">Can I import my Stocky suppliers and purchase orders?</h3>
+              <p className="mt-1">No. Stocky does not export supplier records, and historical PO status and received quantities cannot be imported. Rebuild the supplier list from your own invoices and purchase orders, then link each supplier to its variants — the <Link className="underline" href="/supplier-migration-kit/">Supplier Migration Kit</Link> lists the fields to confirm.</p>
+            </div>
+            <div>
+              <h3 className="font-bold">What does a reorder date actually depend on?</h3>
+              <p className="mt-1">Two inputs decide it: a dated inventory snapshot and the sales window used for daily sales. The estimate is arithmetic, so the snapshot date and the 30-day window matter more than the tool you pick.</p>
+            </div>
+            <div>
+              <h3 className="font-bold">Does it account for the 2027 Spring Festival?</h3>
+              <p className="mt-1">Not automatically. You save a lead time and buffer per supplier and apply the factory’s own closure and restart dates yourself. The <Link className="underline" href="/chinese-new-year-2027-factory-shutdown-calendar/">2027 factory shutdown calendar</Link> lists the official 5–13 February dates and the last order date for each total lead time.</p>
+            </div>
+            <div>
+              <h3 className="font-bold">What if I need purchase orders and approvals?</h3>
+              <p className="mt-1">Then an estimator is the wrong category. Check whether the tool you shortlist raises, approves and receives purchase orders, and compare the <Link className="underline" href="/shopify-inventory-app-pricing/">pricing models</Link> before installing: flat fee and revenue share behave very differently at low order volume.</p>
+            </div>
+          </div>
+        </section>
         <section className="mt-10 grid gap-5 md:grid-cols-3">
           <div><h3 className="mb-2 font-bold">1. Estimate stock coverage</h3>Coverage and reorder dates are calculated deterministically from a Shopify inventory snapshot and the last 30 days of orders. Check the snapshot date first.</div>
           <div><h3 className="mb-2 font-bold">2. Built for China lead times</h3>Set a lead time per supplier. Compare the latest reorder date with the factory’s confirmed closure. Apply any additional delay manually.</div>
