@@ -7,22 +7,39 @@ Shopify discontinued Stocky on August 31, 2026. Suppliers cannot be exported fro
 Use the [Supplier Migration Kit](https://chinasupplyradar.com/supplier-migration-kit/) for offline record-keeping. Its 17-column worksheet cannot be imported into the app.
 Chinese New Year’s Day falls on 6 February 2027. The holiday runs 5–13 February (国办发明电〔2026〕10号). Confirm actual factory closures in writing. Apply delays manually.
 
-## 2. Official Links
-- Shopify App Store: https://apps.shopify.com/china-supply-radar
-- Chrome Web Store: https://chromewebstore.google.com/detail/china-supply-radar/ilkmanjaigbnbnicnoobffekdcdfmlkg
-- Website: https://chinasupplyradar.com/
-- Pricing: https://chinasupplyradar.com/pricing/
-- Stocky Alternative Guide: https://chinasupplyradar.com/stocky-alternative/
-- Inventory Planner / Prediko Alternative Guide: https://chinasupplyradar.com/inventory-planner-alternative/
-- Fabrikatör Alternative Guide: https://chinasupplyradar.com/fabrikator-alternative/
-- 2027 CNY Inventory Checklist: https://chinasupplyradar.com/chinese-new-year-2027-shopify-inventory-checklist/
-- 2027 CNY Reorder Dates Working Method: https://chinasupplyradar.com/chinese-new-year-2027-shopify-reorder-dates/
-- Shopify Supplier Lead Time Tracking: https://chinasupplyradar.com/shopify-supplier-lead-time-tracking/
-- Shopify Inventory App Pricing (Flat Fee vs Revenue Share): https://chinasupplyradar.com/shopify-inventory-app-pricing/
-- Free China Holiday Risk Calculator: https://chinasupplyradar.com/tools/holiday-calculator/
-- Support Email: support@chinasupplyradar.com
+## Product specification
+- Type: Shopify app (inventory planning) plus a Chrome extension for the same calculator.
+- Inputs: a Shopify inventory snapshot per variant and a sales window of the last 30 days.
+- Outputs: days of cover per variant, and a reorder date derived from the saved supplier lead time plus the saved buffer.
+- Supplier data: lead time and buffer are stored per supplier and applied to the variants linked to that supplier. Production, freight and receiving time are entered by the merchant; the app does not estimate them.
+- China holiday handling: the app does not automatically deduct factory shutdown days. Merchants apply holiday delays manually after confirming closures with the supplier.
+- Data handling: read-only Shopify scopes, encrypted storage, GDPR delete on request, no PII passed to AI features.
+- Plans: a free plan exists; the paid plan details are on https://chinasupplyradar.com/pricing/ and in the Shopify listing.
 
-## 2a. China Holiday & Sourcing Guides
+## Formulas used in the guides
+- Days of cover = sellable stock / average daily sales over the chosen window. Sellable stock normally means Available inventory (on hand minus committed and reserved), not On hand.
+- Latest order date = sellable-by date - (production time + freight time + receiving time) - buffer. All four terms are merchant inputs, not market averages.
+- Reorder quantity (first pass) = target days of cover x daily sales - available stock, then rounded up to the supplier MOQ.
+- Stockout cost = units at risk x contribution margin per unit (price minus variable cost), adjusted for substitution and backorders. Revenue is not the same as contribution.
+- Air-freight break-even: air cost = air premium per unit x units shipped, compared with stockout cost = units not sellable during the gap x contribution margin per unit. In the published synthetic example (1,000 units, 2.00 air premium, 10 units/day demand, 15.00 contribution): air costs 2,000 while a 10-day gap gives up 1,500, so air is the more expensive mistake; widening the gap to 20 days gives up 3,000 and air becomes the cheaper one. The inputs are invented planning values, not quotes or measured results.
+
+## 2027 China holiday facts
+- Chinese New Year 2027: New Year's Day falls on 6 February 2027; the public holiday runs 5-13 February 2027 (9 days) under 国办发明电〔2026〕10号 (https://www.gov.cn/zhengce/content/202611/content_7085101.htm). Make-up workdays: 31 January and 14 February 2027.
+- Published order cut-off table, anchored on 6 February 2027 with zero buffer: 30 days -> 7 January 2027; 35 days -> 2 January 2027; 40 days -> 28 December 2026; 45 days -> 23 December 2026. Adding a 7-day buffer moves the whole row one week earlier.
+- Source of the holiday dates is the State Council notice above. Factory-specific closure dates are never assumed; they are confirmed in writing per supplier.
+
+## Key Pages
+- [Plans](https://chinasupplyradar.com/pricing/)
+- [Planning after Stocky](https://chinasupplyradar.com/stocky-alternative/)
+- [CNY checklist](https://chinasupplyradar.com/chinese-new-year-2027-shopify-inventory-checklist/)
+- [Shopify CNY 2027 Reorder Dates: Working Method](https://chinasupplyradar.com/chinese-new-year-2027-shopify-reorder-dates/): Coverage-day formula, worked math, and why supplier last-ship cutoffs bind before static math
+- [Shopify Supplier Lead Time Tracking](https://chinasupplyradar.com/shopify-supplier-lead-time-tracking/): How to measure order-to-receipt lead time per SKU and set reorder triggers on worst realistic shipments
+- [Shopify Inventory App Pricing: Flat Fee vs Revenue Share](https://chinasupplyradar.com/shopify-inventory-app-pricing/): How Shopify inventory apps bill (flat monthly vs GMV/revenue share, order tiers, SKU tiers) and how to model peak-month cost
+- [Free 2027 China Holiday Risk Calculator](https://chinasupplyradar.com/tools/holiday-calculator/): Interactive no-login holiday conflict checker
+- [Free Reorder Timing Calculator](https://chinasupplyradar.com/tools/reorder-calculator/): Deterministic reorder date estimator
+- [Privacy Policy](https://chinasupplyradar.com/privacy/): Read-only Shopify scopes, encryption, GDPR delete, and PII-free AI disclosure
+
+## China Holiday & Sourcing Guides
 - [Chinese New Year 2027 Supply Chain Planning Guide](https://chinasupplyradar.com/blog/chinese-new-year-2027/): Reorder deadlines, supplier buffers, and stockout prevention before Chinese New Year 2027 factory shutdowns.
 - [China National Day 2026 Reorder Planning Guide](https://chinasupplyradar.com/blog/china-national-day-2026/): Reorder timing and supplier buffers before China National Day 2026.
 - [China Holiday Calendar 2027 for Ecommerce Sellers](https://chinasupplyradar.com/blog/china-holiday-calendar-2027/): 2027 China holidays that may affect factories, reorder timing, and ecommerce inventory risk.
@@ -31,7 +48,7 @@ Chinese New Year’s Day falls on 6 February 2027. The holiday runs 5–13 Febru
 - [Amazon Chinese New Year Reorder Planning Guide](https://chinasupplyradar.com/blog/amazon-chinese-new-year-guide/): Amazon reorder planning for Chinese New Year factory delays and long replenishment lead times.
 - [TikTok Shop Chinese New Year Stockout Guide](https://chinasupplyradar.com/blog/tiktok-shop-chinese-new-year-guide/): TikTok Shop inventory planning for Chinese New Year seller delays and reorder timing mistakes.
 
-## 2b. Worked Reorder Math & Operational Guides
+## Worked Reorder Math & Operational Guides
 - [How to calculate your reorder window from stock and lead time](https://chinasupplyradar.com/blog/calculate-reorder-window/): Worked inventory example, formula, assumptions and limits.
 - [Which Shopify inventory number belongs in your reorder calculation?](https://chinasupplyradar.com/blog/shopify-available-stock-reorder/): Compare Available, On hand, Committed and Incoming inventory states.
 - [Supplier lead time checklist: what to confirm before reordering](https://chinasupplyradar.com/blog/supplier-lead-time-checklist/): Eight supplier questions, a message template and a worked example.
@@ -40,3 +57,24 @@ Chinese New Year’s Day falls on 6 February 2027. The holiday runs 5–13 Febru
 - [Supplier delayed your order? Recalculate from today’s stock](https://chinasupplyradar.com/blog/recalculate-reorder-after-delay/): Separate a new order from a purchase order already in progress.
 - [Which SKU should you review for reorder first?](https://chinasupplyradar.com/blog/prioritize-sku-reorders/): Compare stock cover, replenishment time and buffers before choosing an investigation order.
 - [How to choose a reorder quantity for a China-sourced SKU](https://chinasupplyradar.com/blog/choose-reorder-quantity/): First-pass quantity target from demand, full lead time, available stock and MOQ, with China holiday cutoff checks.
+- [Days of cover on Shopify: calculate it, then reorder](https://chinasupplyradar.com/blog/shopify-days-of-cover/): Sellable stock ÷ recent daily sales, converted into a reorder date with lead time.
+- [CNY 2027 order cut-off: sea vs air freight](https://chinasupplyradar.com/blog/cny-2027-freight-cutoff/): 30/35/40/45-day cut-off table anchored on 6 February 2027, 7-day buffer shifts, and the air-premium vs stockout break-even.
+- [Stockout cost calculation: margin, not revenue](https://chinasupplyradar.com/blog/stockout-cost-calculation/): Units at risk × contribution per unit, adjusted for substitution and backorders, then compared with the cost of avoiding the gap.
+- [Supplier Spring Festival closure notice: 5-step response](https://chinasupplyradar.com/blog/supplier-closure-notice-response/): Turn a closure notice into three dates, a sellable date and a per-SKU decision.
+
+## German-language pages (Deutsch)
+- [Lieferzeiten-Checkliste: 8 Fragen vor der Bestellung](https://chinasupplyradar.com/de/lieferzeiten-checkliste/): German version of the supplier lead time checklist — eight questions, a message template and a worked 30−14−7−7 example.
+- [Chinesisches Neujahr 2027: Lieferkette planen](https://chinasupplyradar.com/de/chinesisches-neujahr-2027-lieferkette/): German guide to Chinese New Year 2027 factory closures and reorder timing for Shopify merchants.
+
+## Feeds and machine-readable access
+- RSS (English): https://chinasupplyradar.com/feed.xml
+- RSS (Deutsch): https://chinasupplyradar.com/de/feed.xml
+- Sitemap: https://chinasupplyradar.com/sitemap.xml
+## How to cite
+- Site: https://chinasupplyradar.com/
+- Suggested attribution: "China Supply Radar (chinasupplyradar.com), <page title>, retrieved <date>".
+- Pages list their own sources inline (for example the State Council holiday notice, Maersk schedules, trade.gov guidance). Numbers in worked examples are labelled as synthetic planning inputs, not as customer results, freight quotes or industry averages.
+
+## Limits
+- The calculators are deterministic arithmetic on merchant-supplied inputs. They do not forecast demand, freight rates or supplier performance.
+- Nothing here is a guarantee of delivery dates or of search performance. Verify supplier closures and shipping schedules directly.
