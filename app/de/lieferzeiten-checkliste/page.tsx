@@ -53,23 +53,9 @@ export const metadata: Metadata = {
   },
 };
 
-const structuredData = {
-  "@context": "https://schema.org",
-  "@type": "Article",
-  headline: title,
-  inLanguage: "de",
-  description,
-  mainEntityOfPage: "https://chinasupplyradar.com/de/lieferzeiten-checkliste/",
-  about: "Lieferzeit von Lieferanten aus China für Shopify-Shops",
-};
-
 export default function LieferzeitenCheckliste() {
   return (
     <main className={styles.page}>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
-      />
       <article className={styles.article}>
         <GermanArticleStructuredData
           path="/de/lieferzeiten-checkliste/"
