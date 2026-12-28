@@ -14,6 +14,7 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
+    locale: "de_DE",
     type: "article",
     title: "Chinesisches Neujahr 2027: Lieferkette und Bestellschluss",
     description:

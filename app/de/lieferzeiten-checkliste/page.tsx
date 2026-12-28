@@ -18,6 +18,7 @@ export const metadata: Metadata = {
     }),
   },
   openGraph: {
+    locale: "de_DE",
     type: "article",
     title,
     description,

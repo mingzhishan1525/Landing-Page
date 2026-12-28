@@ -64,6 +64,10 @@ for (const page of pages) {
     errors.push(`indexable page missing from sitemap: ${page.url}`);
   }
 
+  const lang = (html.match(/<html[^>]*lang="([^"]*)"/) ?? [])[1] ?? "";
+  const expectedLang = page.url.startsWith("/de/") ? "de" : "en";
+  if (lang !== expectedLang) errors.push(`html lang is "${lang}", expected "${expectedLang}": ${page.url}`);
+
   const title = (html.match(/<title>(.*?)<\/title>/) ?? [])[1] ?? "";
   if (title.length > 60) errors.push(`title longer than 60 chars (${title.length}): ${page.url}`);
   if (!title) errors.push(`missing title: ${page.url}`);
