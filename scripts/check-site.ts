@@ -104,7 +104,8 @@ for (const page of pages) {
   const head = html.split("</head>")[0];
   const isLegacy = exemptPages.includes(page.url);
 
-  for (const match of head.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
+  const schemaTypes: string[] = [];
+  for (const match of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
     try {
       const parsed = JSON.parse(match[1]);
       const nodes = Array.isArray(parsed) ? parsed : (parsed["@graph"] ?? [parsed]);
@@ -112,9 +113,21 @@ for (const page of pages) {
         if (typeof node !== "object" || node === null) continue;
         if (!node["@context"]) errors.push(`JSON-LD missing @context: ${page.url}`);
         if (!node["@type"]) errors.push(`JSON-LD missing @type: ${page.url}`);
+        const t = node["@type"];
+        schemaTypes.push(...(Array.isArray(t) ? t : [t]));
       }
     } catch (err) {
       errors.push(`JSON-LD is not valid JSON: ${page.url} (${(err as Error).message})`);
+    }
+  }
+
+  // German pages must carry Article + BreadcrumbList, and a FAQPage whenever the
+  // page renders a visible FAQ block (Google requires visible parity for FAQ markup).
+  if (page.url.startsWith("/de/")) {
+    if (!schemaTypes.includes("Article")) errors.push(`German page missing Article schema: ${page.url}`);
+    if (!schemaTypes.includes("BreadcrumbList")) errors.push(`German page missing BreadcrumbList: ${page.url}`);
+    if (/Häufige Fragen/.test(html) && !schemaTypes.includes("FAQPage")) {
+      errors.push(`German page renders a FAQ block but has no FAQPage schema: ${page.url}`);
     }
   }
 

@@ -2,10 +2,29 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { languageAlternates } from "../../../lib/i18n";
 import styles from "../../blog/calculate-reorder-window/article.module.css";
+import GermanArticleStructuredData from "../../components/GermanArticleStructuredData";
 
 const title = "Lieferzeiten-Checkliste: 8 Fragen vor der Bestellung";
 const description =
   "Bevor Sie mit der Lieferzeit rechnen: acht Fragen zu Produktionsstart, Ware-fertig-Datum, Transport und Puffer – mit Rechenbeispiel und Nachrichtenvorlage.";
+
+const faqs = [
+  {
+    question: "Kann ich für jede Bestellung dieselbe Lieferzeit verwenden?",
+    answer:
+      "Behandeln Sie sie als Startannahme. Bestätigen Sie sie erneut, wenn Menge, Spezifikation, Produktionskapazität, Transportweg oder Schließzeiten sich ändern.",
+  },
+  {
+    question: "Sagt mir ein Feiertagskalender, wann mein Lieferant schließt?",
+    answer:
+      "Er ist der Einstieg ins Gespräch. Fragen Sie den Lieferanten nach seinen eigenen Schließdaten, seinem Bestellschluss und der erwarteten Anlaufkapazität.",
+  },
+  {
+    question: "Bedeutet ein negatives Bestellfenster, dass ich mehr bestellen soll?",
+    answer:
+      "Es markiert einen Terminproblem unter Ihren Annahmen. Die Menge ist eine separate Entscheidung mit Absatz, offenen Bestellungen, Budget und Mindestbestellmengen.",
+  },
+];
 
 export const metadata: Metadata = {
   title,
@@ -52,6 +71,14 @@ export default function LieferzeitenCheckliste() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
       />
       <article className={styles.article}>
+        <GermanArticleStructuredData
+          path="/de/lieferzeiten-checkliste/"
+          title={title}
+          description={description}
+          datePublished="2026-12-28"
+          dateModified="2026-12-28"
+          faqs={faqs}
+        />
         <p className={styles.eyebrow}>LIEFERANTEN-PLANUNG</p>
         <p>{"Read in English: "}<Link href="/blog/supplier-lead-time-checklist/">{"Supplier lead time checklist"}</Link>{"."}</p>
         <h1>{"Lieferzeiten-Checkliste: was Sie vor der Bestellung klären sollten"}</h1>

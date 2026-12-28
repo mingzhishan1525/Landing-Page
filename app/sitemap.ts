@@ -42,7 +42,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/blog/supplier-closure-notice-response": "2026-12-27T00:00:00.000Z",
     "/pricing": "2026-12-25T00:00:00.000Z",
     "/blog": "2026-12-27T00:00:00.000Z",
-    "/de/chinesisches-neujahr-2027-lieferkette": "2026-12-27T00:00:00.000Z",
+    "/de/chinesisches-neujahr-2027-lieferkette": "2026-12-28T00:00:00.000Z",
     "/de/lieferzeiten-checkliste": "2026-12-28T00:00:00.000Z",
     "/chinese-new-year-2027-factory-shutdown-calendar": "2026-12-27T00:00:00.000Z",
     "": "2026-12-25T00:00:00.000Z",

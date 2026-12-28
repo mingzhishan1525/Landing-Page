@@ -1,6 +1,26 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import styles from "../../blog/calculate-reorder-window/article.module.css";
+import GermanArticleStructuredData from "../../components/GermanArticleStructuredData";
+
+const pageTitle = "Chinesisches Neujahr 2027: Lieferkette und Bestellschluss";
+const faqs = [
+  {
+    question: "Ist Luftfracht vor dem Neujahr immer die sichere Wahl?",
+    answer:
+      "Nein. Sie verkürzt die Transportzeit, aber die Fabrik muss geöffnet sein, und der Preis steigt, wenn alle gleichzeitig umstellen. Sicher ist sie nur, wenn die Rechnung einen Termin ergibt, den Sie tatsächlich halten können.",
+  },
+  {
+    question: "Kann ich die Feiertage als Bestellschluss verwenden?",
+    answer:
+      "Nur als Ausgangspunkt. Die Feiertage liegen 2027 vom 5. bis 13. Februar, aber jeder Lieferant setzt eigenen Bestellschluss und eigenen Wiederanlauf – davon hängt Ihre Bestellung ab.",
+  },
+  {
+    question: "Sollte ich einfach alles früher bestellen?",
+    answer:
+      "Das bindet Kapital und Lagerplatz in SKUs, die es nicht gebraucht hätten. Die Rechnung pro SKU existiert, damit Sie den Frühbestell-Aufpreis nur dort zahlen, wo der Termin es verlangt.",
+  },
+];
 
 export const metadata: Metadata = {
   title: "Chinesisches Neujahr 2027: Lieferkette und Bestellschluss",
@@ -35,6 +55,14 @@ export default function ChinesischesNeujahr2027Lieferkette() {
   return (
     <main className={styles.page}>
       <article className={styles.article}>
+        <GermanArticleStructuredData
+          path="/de/chinesisches-neujahr-2027-lieferkette/"
+          title={pageTitle}
+          description="Chinesisches Neujahr 2027 (6. Februar, Feiertage 5.–13. Februar): spätester Bestelltermin je SKU aus Lieferzeit, Transport und Puffer – mit Rechenbeispiel."
+          datePublished="2026-12-27"
+          dateModified="2026-12-28"
+          faqs={faqs}
+        />
         <p className={styles.eyebrow}>CHINESISCHES NEUJAHR 2027</p>
         <h1>
           {"Chinesisches Neujahr 2027: Was die Lieferkette bestimmt – und wann Sie bestellen müssen"}
