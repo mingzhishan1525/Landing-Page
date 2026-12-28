@@ -3,7 +3,7 @@ import Link from "next/link";
 import styles from "../../blog/calculate-reorder-window/article.module.css";
 
 export const metadata: Metadata = {
-  title: "Chinesisches Neujahr 2027: Lieferkette, Bestellschluss und Nachbestellung",
+  title: "Chinesisches Neujahr 2027: Lieferkette und Bestellschluss",
   description:
     "Chinesisches Neujahr 2027 (6. Februar, Feiertage 5.–13. Februar): wie Sie aus Lieferzeit, Transport und Puffer den spätesten Bestelltermin je SKU berechnen – mit Rechenbeispiel.",
   alternates: {
