@@ -8,7 +8,7 @@ import PlanAnchor from "../components/PlanAnchor";
 import { defaultOgImages } from "@/lib/og";
 
 const title = "Chinese New Year 2027 Reorder Dates for Shopify";
-const description = "Check inventory coverage, confirm supplier dates in writing and plan for Chinese New Year 2027. See how a factory closure can affect your next order.";
+const description = "Work back from your stockout date to the latest order date for Chinese New Year 2027 and compare it with the 5-13 February holidays.";
 const path = "/chinese-new-year-2027-shopify-reorder-dates/";
 
 export const metadata: Metadata = {

@@ -159,6 +159,32 @@ for (const page of pages) {
   }
 }
 
+// duplicate metadata check: identical titles or descriptions across indexable
+// pages compete with each other in the SERP.
+const titleByPage = new Map<string, string[]>();
+const descByPage = new Map<string, string[]>();
+for (const page of pages) {
+  if (exemptPages.includes(page.url)) continue;
+  const html = fs.readFileSync(page.file, "utf8");
+  if (/noindex/i.test(html)) continue;
+  const title = (html.match(/<title>([^<]*)<\/title>/) ?? [])[1];
+  const description = (html.match(/<meta name="description" content="([^"]*)"/) ?? [])[1];
+  if (title) {
+    const key = title.trim();
+    titleByPage.set(key, [...(titleByPage.get(key) ?? []), page.url]);
+  }
+  if (description) {
+    const key = description.trim();
+    descByPage.set(key, [...(descByPage.get(key) ?? []), page.url]);
+  }
+}
+for (const [title, urls] of titleByPage) {
+  if (urls.length > 1) errors.push(`duplicate title "${title.slice(0, 60)}": ${urls.join(", ")}`);
+}
+for (const [description, urls] of descByPage) {
+  if (urls.length > 1) errors.push(`duplicate description "${description.slice(0, 60)}": ${urls.join(", ")}`);
+}
+
 // thin-content and near-duplicate audit (warnings only)
 const bodyWords = new Map<string, string[]>();
 for (const page of pages) {

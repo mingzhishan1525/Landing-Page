@@ -6,7 +6,7 @@ export const metadata = {
   alternates: { canonical: "/shopify/" },
   title: "Shopify Inventory & Reorder App | China Supply Radar",
   description:
-    "Estimate stock coverage and reorder dates from recent Shopify sales and inventory snapshots. Plan around supplier lead times and buffers.",
+    "Shopify-focused view of stockout risk, replenishment priorities and recent sales estimates built from your own store data.",
 };
 
 const features = [

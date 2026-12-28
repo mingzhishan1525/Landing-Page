@@ -8,7 +8,7 @@ import PlanAnchor from "../components/PlanAnchor";
 import { defaultOgImages } from "@/lib/og";
 
 const title = "Chinese New Year 2027 Shopify Inventory Checklist";
-const description = "Check inventory coverage, confirm supplier dates in writing and plan for Chinese New Year 2027. See how a factory closure can affect your next order.";
+const description = "Three checks before approving a CNY 2027 purchase: days of cover, supplier dates in writing, and why 80 days of cover can still fall short.";
 const path = "/chinese-new-year-2027-shopify-inventory-checklist/";
 
 export const metadata: Metadata = {
