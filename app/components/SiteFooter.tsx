@@ -13,6 +13,8 @@ const navLinks: { href: string; label: string }[] = [
   { href: "/reorder-review/", label: "Reorder Review" },
   { href: "/blog/", label: "Guides" },
   { href: "/support/", label: "Support" },
+  { href: "/contact/", label: "Contact" },
+  { href: "/newsletter/", label: "Newsletter" },
   { href: "/privacy/", label: "Privacy Policy" },
   { href: "/terms/", label: "Terms of Service" },
 ];

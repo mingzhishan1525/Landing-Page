@@ -6,6 +6,16 @@ import TrackedLink from "../../components/TrackedLink";
 import { getSeoArticle, seoArticles } from "../../../lib/data/blog-posts";
 import { growthLinks, withUtm } from "../../../lib/growth-links";
 
+const calendarGuides: { slug: string; title: string }[] = [
+  { slug: "chinese-new-year-2027", title: "Chinese New Year 2027 supply chain planning guide" },
+  { slug: "china-holiday-calendar-2027", title: "China holiday calendar 2027 for ecommerce sellers" },
+  { slug: "china-factory-shutdown-guide", title: "China factory shutdown guide for reorders" },
+  { slug: "china-national-day-2026", title: "China National Day 2026 reorder planning" },
+  { slug: "shopify-chinese-new-year-guide", title: "Shopify Chinese New Year inventory planning" },
+  { slug: "amazon-chinese-new-year-guide", title: "Amazon Chinese New Year reorder planning" },
+  { slug: "tiktok-shop-chinese-new-year-guide", title: "TikTok Shop Chinese New Year stockout planning" },
+];
+
 type BlogArticlePageProps = {
   params: Promise<{ slug: string }>;
 };
@@ -247,6 +257,20 @@ export default async function BlogArticlePage({ params }: BlogArticlePageProps) 
             ))}
           </div>
         </section>
+        <nav className="mt-10" aria-label="China calendar and holiday guides">
+          <h2 className="text-2xl font-bold">China calendar and holiday guides</h2>
+          <ul className="mt-4 space-y-2">
+            {calendarGuides
+              .filter((guide) => guide.slug !== article.slug)
+              .map((guide) => (
+                <li key={guide.slug}>
+                  <Link className="underline" href={`/blog/${guide.slug}/`}>
+                    {guide.title}
+                  </Link>
+                </li>
+              ))}
+          </ul>
+        </nav>
       </article>
     </main>
   );
