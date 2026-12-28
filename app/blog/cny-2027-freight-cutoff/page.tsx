@@ -23,6 +23,21 @@ export default function Cny2027FreightCutoffGuide() { return (
 <li>{"Air, 12 days door to sellable: latest order date = 20 Feb − 12 − 7 = "}<strong>{"1 February 2027"}</strong>{". Later, but the factory may already be closed or running at reduced capacity, and the freight rate is no longer the one you budgeted."}</li>
 </ul>
 <p>{"The interesting case is the gap in the middle. If the sea date has already passed and the air date has not, the decision is not 'air is faster'. It is whether the extra freight cost is smaller than the margin you lose by being out of stock. That comparison is a cost calculation, not a logistics one, and it belongs in the "}<Link href="/blog/stockout-cost-calculation/">{"stockout cost calculation"}</Link>{"."}</p>
+<h2>{"A cut-off table you can copy, then move"}</h2>
+<p>{"Pick the date your stock has to be sellable, then count backwards. The table below uses 6 February 2027 as that date: it is the statutory holiday date, and in practice the point where a lot of factories have already stopped. No buffer is included."}</p>
+<div className={styles.tableWrap}><table><thead><tr><th scope="col">{"Lead time, production + freight + receiving"}</th><th scope="col">{"Latest order date for sellable stock on 6 Feb 2027"}</th></tr></thead><tbody><tr><td>{"30 days"}</td><td>{"7 January 2027"}</td></tr><tr><td>{"35 days"}</td><td>{"2 January 2027"}</td></tr><tr><td>{"40 days"}</td><td>{"28 December 2026"}</td></tr><tr><td>{"45 days"}</td><td>{"23 December 2026"}</td></tr></tbody></table></div>
+<p>{"Read the third row plainly: at a 40-day lead time, the latest order date for stock on 6 February is 28 December 2026, which is today. That is what the table is for. A lead time that looks comfortable in a quote can still put the order date inside this week."}</p>
+<p>{"A buffer is not a separate line you add later; it moves every date. At 7 days of buffer each row shifts one week earlier, so the 40-day row becomes 21 December 2026 and the 45-day row becomes 16 December 2026. In one line:"}</p>
+<p>{""}<strong>{"latest order date = sellable-by date − (production + freight + receiving) − buffer."}</strong>{""}</p>
+<p>{"The dates are arithmetic, not carrier promises. The 6 February anchor is a planning choice: if you want stock before the holiday starts on 5 February, subtract one more day from every row. And where a supplier gives you a written last-order date, that date overrides the table for that supplier."}</p>
+<h2>{"When paying for air is cheaper than being short"}</h2>
+<p>{"The gap between the sea and air dates is where the money decision sits, and it has a break-even you can compute before you call the forwarder. Compare two numbers, both per unit:"}</p>
+<ol>
+<li>{"Air premium per unit: air freight per unit minus sea freight per unit, from your forwarder's quotes for the same lane and the same week."}</li>
+<li>{"Stockout cost per unit: the contribution margin you do not collect, plus whatever you decide a lost customer is worth."}</li>
+</ol>
+<p>{"Multiply the first by the units shipped and the second by the units you would fail to sell during the gap. An invented example: 1,000 units, an air premium of 2.00 a unit, a 10-day gap at 10 units a day, and a 15.00 contribution margin. The air premium is 2,000; the shortfall gives up 1,500. Under those inputs, paying for air turns a 1,500 loss into a 2,000 cost. Widen the gap to 20 days and the shortfall becomes 3,000, which is when air starts to be the cheaper mistake."}</p>
+<p>{"The numbers are placeholders. What carries over is the shape: the mode decision has a break-even gap, and that break-even moves with your margin rather than with the calendar."}</p>
 <h2>{"Why the sea date slips more than the calendar suggests"}</h2>
 <p>{"Three effects stack in the weeks before Spring Festival, and none of them appear in a transit-time quote:"}</p>
 <ol>
@@ -48,11 +63,17 @@ export default function Cny2027FreightCutoffGuide() { return (
 <li>{"Re-run the comparison when a milestone slips, as described in "}<Link href="/blog/recalculate-reorder-after-delay/">{"recalculating after a supplier delay"}</Link>{"."}</li>
 </ol>
 <p>{"If your confirmed lead times and buffers already live in Shopify, "}<Link href="/shopify/">{"China Supply Radar for Shopify"}</Link>{" uses a supplier lead time and buffer saved for a Shopify variant to estimate when to reorder. It does not choose your freight mode, and it does not book anything."}</p>
+<p>{"Holiday dates: the State Council notice for 2027 puts Spring Festival from 5 to 13 February, with the holiday itself on 6 February. "}<a href="https://www.gov.cn/zhengce/content/202611/content_7085101.htm">{"Source: gov.cn"}</a>{"."}</p>
+<p>{"If you need the transit term per mode rather than the cut-off date, the "}<Link href="/tools/reorder-calculator/">{"reorder calculator"}</Link>{" turns stock, daily sales, lead time and buffer into a reorder date and days of cover. The German version of this planning walk-through is the "}<Link href="/de/chinesisches-neujahr-2027-lieferkette/">{"Chinesisches Neujahr 2027: Lieferkette und Bestellschluss"}</Link>{"."}</p>
 <h2>{"Common questions"}</h2>
 <p>{""}<strong>{"Is air freight always the safer option before Spring Festival?"}</strong>{""}</p>
 <p>{"No. It shortens the transit term, but the factory still has to be open, and the cost rises when capacity tightens. It is safer only when the arithmetic shows a date you can actually meet."}</p>
 <p>{""}<strong>{"Should I use the public holiday dates as the cutoff?"}</strong>{""}</p>
 <p>{"Only as a starting point. The public holiday is 5–13 February 2027, but each factory sets its own last order date and restart date, and those are what your order depends on."}</p>
+<p>{""}<strong>{"Does this table already include my safety buffer?"}</strong>{""}</p>
+<p>{"No. It is calculated with no buffer. Adding buffer moves the date, it does not add to the lead time: 7 days of buffer makes every row one week earlier."}</p>
+<p>{""}<strong>{"Why use 6 February 2027 as the sellable-by date?"}</strong>{""}</p>
+<p>{"It is the statutory holiday date for 2027, so it is a defensible anchor for a planning table. It is a choice, not a rule: some merchants want stock before 5 February, and every supplier's own last order date still overrides it."}</p>
 <p>{""}<strong>{"Can I just order earlier for everything?"}</strong>{""}</p>
 <p>{"That ties up cash and warehouse space in SKUs that did not need it. The per-SKU comparison exists so you spend the early-order premium only where the date demands it. If you must prioritise, start with "}<Link href="/blog/prioritize-sku-reorders/">{"which SKUs to reorder first"}</Link>{"."}</p>
 <p>{"All figures in this guide are invented planning inputs used to show the arithmetic. They are not customer results, carrier rates or industry averages."}</p>

@@ -136,9 +136,9 @@ export const editorialGuides: EditorialGuide[] = [
     title: "Sea freight or air freight: how each moves your Chinese New Year 2027 order cut-off",
     metaTitle: "CNY 2027 order cut-off: sea vs air freight",
     metaDescription:
-      "Work out your latest order date for sea and air freight before Chinese New Year 2027, using supplier cutoffs, transit to sellable and a buffer. Invented example.",
+      "Latest order dates for sea and air freight before Chinese New Year 2027: a 30/35/40/45-day cut-off table from 6 February, buffer shifts and the air break-even. Invented example.",
     datePublished: "2026-12-26",
-    dateModified: "2026-12-26",
+    dateModified: "2026-12-28",
     faqs: [
       {
         question: "Is air freight always the safer option before Spring Festival?",
@@ -151,11 +151,21 @@ export const editorialGuides: EditorialGuide[] = [
           "Only as a starting point. The 2027 Spring Festival public holiday runs 5-13 February, but each factory sets its own last order date and restart date, and those are what your order depends on.",
       },
       {
+        question: "Does this table already include my safety buffer?",
+        answer:
+          "No. It is calculated with no buffer. Adding buffer moves the date rather than adding to the lead time: 7 days of buffer makes every row one week earlier.",
+      },
+      {
         question: "Can I just order earlier for everything?",
         answer:
           "That ties up cash and storage in SKUs that did not need it. Compare the latest order date per SKU against the supplier's written cutoff, and spend the early-order premium only where the date demands it.",
       },
-    ],
+          {
+        question: "Why use 6 February 2027 as the sellable-by date?",
+        answer:
+          "It is the statutory holiday date for 2027, so it is a defensible anchor for a planning table. It is a choice, not a rule: some merchants want stock before 5 February, and each supplier's own last order date still overrides it.",
+      },
+],
   },
   {
     slug: "stockout-cost-calculation",
