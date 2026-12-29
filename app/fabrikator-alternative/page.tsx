@@ -8,7 +8,7 @@ import PlanAnchor from "../components/PlanAnchor";
 import { defaultOgImages } from "@/lib/og";
 
 const title = "What are the best Fabrikator alternatives for Shopify?";
-const description = "Four honest options for a Shopify brand sourcing inventory: Fabrikator from $79/month, Prediko from $49/month, Cin7 Core from $349/month, and a narrow reorder-date app. Prices read 27 December 2026.";
+const description = "Four options for a Shopify brand sourcing inventory: Fabrikator $79/mo, Prediko $49/mo, Cin7 Core $349/mo, plus a narrow reorder-date app. Prices read 27 Dec 2026.";
 const path = "/fabrikator-alternative/";
 
 export const metadata: Metadata = {

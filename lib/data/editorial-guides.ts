@@ -105,7 +105,7 @@ export const editorialGuides: EditorialGuide[] = [
     title: "How to choose a reorder quantity for a China-sourced SKU",
     metaTitle: "Reorder quantity for China-sourced SKUs: MOQ and cash",
     metaDescription:
-      "Size a reorder from the stock you will hold at arrival, not today's balance, then adjust for MOQ, price breaks, container fill, cash and shelf life. Worked examples.",
+      "Size a reorder from the stock you will hold at arrival, not today's balance, then adjust for MOQ, price breaks, container fill and shelf life.",
     datePublished: "2026-12-18",
     dateModified: "2026-12-27",
     faqs: [

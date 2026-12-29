@@ -9,7 +9,7 @@ import { defaultOgImages } from "@/lib/og";
 
 const title = "Prediko vs Inventory Planner: check the lead time first";
 const description =
-  "Prediko and Inventory Planner both forecast demand. Neither knows your factory's confirmed lead time. Compare what each publishes, then test one China-sourced SKU.";
+  "Both forecast demand; neither knows your factory's confirmed lead time. Compare what each publishes, then test one China-sourced SKU.";
 const path = "/prediko-vs-inventory-planner/";
 
 export const metadata: Metadata = {

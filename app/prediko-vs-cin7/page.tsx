@@ -9,7 +9,7 @@ import { defaultOgImages } from "@/lib/og";
 
 const title = "Prediko vs Cin7: which should a Shopify brand choose?";
 const description =
-  "They solve different problems. Prediko plans inventory inside Shopify from $49/month; Cin7 Core is an order-management system from $349/month with forecasting sold as an add-on. Prices read 27 December 2026.";
+  "Different jobs. Prediko plans inventory inside Shopify from $49/mo; Cin7 Core is an order system from $349/mo with forecasting as an add-on. Prices read 27 Dec 2026.";
 const path = "/prediko-vs-cin7/";
 
 export const metadata: Metadata = {
