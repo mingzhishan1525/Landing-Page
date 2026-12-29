@@ -4,13 +4,14 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "tsx scripts/generate-feed.ts && tsx scripts/check-llms.ts && next build && tsx scripts/fix-de-lang.ts && tsx scripts/check-site.ts",
+    "build": "tsx scripts/generate-feed.ts && tsx scripts/check-llms.ts && next build && tsx scripts/fix-de-lang.ts && tsx scripts/trim-export.ts && tsx scripts/check-site.ts",
     "lint": "tsc --noEmit",
     "generate:content": "tsx scripts/generate-content.ts",
     "feed": "tsx scripts/generate-feed.ts",
     "check:llms": "tsx scripts/check-llms.ts",
     "check:site": "tsx scripts/check-site.ts",
-    "fix:de-lang": "tsx scripts/fix-de-lang.ts"
+    "fix:de-lang": "tsx scripts/fix-de-lang.ts",
+    "trim:export": "tsx scripts/trim-export.ts"
   },
   "dependencies": {
     "next": "^16.2.9",
