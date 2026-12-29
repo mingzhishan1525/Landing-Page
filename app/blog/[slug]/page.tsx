@@ -195,9 +195,74 @@ export default async function BlogArticlePage({ params }: BlogArticlePageProps) 
         </section>
 
         {slug === "chinese-new-year-2027" && (
+          <>
           <p className="mt-6 leading-7">
             After confirming your factory’s dates, <Link className="underline" href="/chinese-new-year-2027-shopify-reorder-dates/">work back from the date each SKU needs to arrive</Link>.
           </p>
+          <section className="mt-10 space-y-8">
+            <div>
+              <h2 className="text-2xl font-bold">{"What actually stops, and what keeps moving"}</h2>
+              <p className="mt-3 leading-7 text-slate-700 dark:text-slate-300">
+                {"Three different things go quiet on three different schedules. Production stops first: lines finish before the break and restart after workers travel home and return in stages, which is why a supplier’s own shutdown is usually longer than the public holiday. Domestic trucking thins out in the days on either side of the break. Ports, customs and ocean schedules keep running, but with reduced capacity, so a booking made for early February can roll."}
+              </p>
+              <p className="mt-3 leading-7 text-slate-700 dark:text-slate-300">
+                {"A factory closure date is therefore not a shipping date, and a shipping date is not a delivery date. The public dates are a floor to plan against, not the answer to when your goods can be sold."}
+              </p>
+              <p className="mt-3 leading-7 text-slate-700 dark:text-slate-300">
+                {"Official dates: public holiday 5–13 February 2027, festival day 6 February, make-up workdays 31 January and 14 February. "}
+                <a className="underline" href="https://www.gov.cn/zhengce/content/202611/content_7085101.htm">
+                  {"Source: State Council notice (国办发明电〔2026〕10号)"}
+                </a>
+                {"."}
+              </p>
+            </div>
+            <div>
+              <h2 className="text-2xl font-bold">{"Four questions to settle with your supplier this week"}</h2>
+              <ol className="mt-4 list-decimal space-y-3 pl-6 leading-7 text-slate-700 dark:text-slate-300">
+                <li>{"What is your last production start date that still finishes before the break, and what is your restart date? Give both as calendar dates, not as a number of days."}</li>
+                <li>{"Will you inspect, pack and release goods during 5–13 February, or does everything stop?"}</li>
+                <li>{"Once you restart, how many days until the first post-holiday container is ready to leave?"}</li>
+                <li>{"Which of my open orders already depends on a February finish, and what is the new date if it slips?"}</li>
+              </ol>
+              <p className="mt-4 leading-7 text-slate-700 dark:text-slate-300">
+                {"Write the answers down with the date you asked. An estimate without a date cannot be checked later, and a blank stage is unknown rather than zero days. The "}
+                <Link className="underline" href="/blog/supplier-lead-time-checklist/">
+                  {"eight-question supplier lead time checklist"}
+                </Link>
+                {" covers the rest of the stages."}
+              </p>
+            </div>
+            <div>
+              <h2 className="text-2xl font-bold">{"Which SKUs to protect first"}</h2>
+              <ul className="mt-4 space-y-2 leading-7 text-slate-700 dark:text-slate-300">
+                <li>{"Highest units sold per week: a gap there becomes a stockout soonest."}</li>
+                <li>{"Longest total lead time: least room to react once a date moves."}</li>
+                <li>{"Single-sourced, or custom packaging and artwork: no quick substitute exists."}</li>
+                <li>{"Tied to a fixed launch, promotion or contract date: a slip costs more than the buffer would have."}</li>
+              </ul>
+              <p className="mt-4 leading-7 text-slate-700 dark:text-slate-300">
+                {"The SKU-level version of this list, with the checks to run per item, is in the "}
+                <Link className="underline" href="/chinese-new-year-2027-shopify-inventory-checklist/">
+                  {"2027 inventory checklist"}
+                </Link>
+                {"."}
+              </p>
+            </div>
+            <div>
+              <h2 className="text-2xl font-bold">{"Three numbers on one line"}</h2>
+              <p className="mt-3 leading-7 text-slate-700 dark:text-slate-300">
+                {"Days of cover, total lead time (production plus freight plus receiving), and the buffer you refuse to plan without. Put them on one line: cover minus total lead time minus buffer. Zero or negative means the order is already late against that deadline, whether the deadline is a promotion or simply the day your current stock runs out."}
+              </p>
+              <p className="mt-3 leading-7 text-slate-700 dark:text-slate-300">
+                {"The "}
+                <Link className="underline" href="/blog/cny-2027-freight-cutoff/">
+                  {"freight cut-off page"}
+                </Link>
+                {" runs the same arithmetic for a shipment that is too late to recover by sea, and shows when paying for air is the cheaper mistake."}
+              </p>
+            </div>
+          </section>
+          </>
         )}
         <section className="mt-10 rounded-lg border border-slate-200 bg-white p-6 dark:border-slate-700 dark:bg-slate-900">
           <h2 className="text-2xl font-bold">How China Supply Radar helps</h2>

@@ -42,6 +42,16 @@ export const seoArticles: SeoArticle[] = [
         answer:
           "Yes. Supplier response times, production capacity, and shipping handoffs often slow before the official dates.",
       },
+      {
+        question: "Do Chinese factories stay closed for all nine days of the 2027 holiday?",
+        answer:
+          "Not necessarily. The public holiday runs 5-13 February 2027 with 6 February as the festival day and 31 January and 14 February as make-up workdays. In practice production often stops earlier and restarts later than that window, because workers travel before the break and return in stages. Treat the official dates as the floor, then confirm your supplier's own last production start date and restart date in writing.",
+      },
+      {
+        question: "Is it too late to order for Chinese New Year 2027?",
+        answer:
+          "It depends on your total lead time, not on the calendar alone. Add production, freight and receiving days, then add the buffer you plan with, and compare that total with the days left before the SKU must be sellable. If that sum is zero or negative, the order is already late for that deadline. The decision is about which SKU and which receipt date, not about the holiday as a whole.",
+      },
     ],
     relatedTools: [
       { label: "Holiday Calculator", href: "/tools/holiday-calculator" },
