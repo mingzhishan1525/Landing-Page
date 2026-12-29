@@ -17,6 +17,14 @@ const calendarGuides: { slug: string; title: string }[] = [
   { slug: "tiktok-shop-chinese-new-year-guide", title: "TikTok Shop Chinese New Year stockout planning" },
 ];
 
+const comparisonPages: { href: string; title: string }[] = [
+  { href: "/stocky-alternative/", title: "Stocky alternative for Shopify inventory planning" },
+  { href: "/inventory-planner-alternative/", title: "Inventory Planner alternative with China lead times" },
+  { href: "/fabrikator-alternative/", title: "Fabrikator alternative for reorder dates" },
+  { href: "/prediko-vs-cin7/", title: "Prediko vs CIN7 for Shopify stock planning" },
+  { href: "/prediko-vs-inventory-planner/", title: "Prediko vs Inventory Planner compared" },
+];
+
 type BlogArticlePageProps = {
   params: Promise<{ slug: string }>;
 };
@@ -333,6 +341,20 @@ export default async function BlogArticlePage({ params }: BlogArticlePageProps) 
                 <li key={guide.slug}>
                   <Link className="underline" href={`/blog/${guide.slug}/`}>
                     {guide.title}
+                  </Link>
+                </li>
+              ))}
+          </ul>
+        </nav>
+        <nav className="mt-10" aria-label="Alternative comparisons">
+          <h2 className="text-2xl font-bold">Alternative comparisons</h2>
+          <ul className="mt-4 space-y-2">
+            {comparisonPages
+              .filter((page) => page.href !== `/${article.slug}/`)
+              .map((page) => (
+                <li key={page.href}>
+                  <Link className="underline" href={page.href}>
+                    {page.title}
                   </Link>
                 </li>
               ))}
