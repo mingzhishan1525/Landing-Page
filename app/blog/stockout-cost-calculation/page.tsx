@@ -4,6 +4,25 @@ import GuideNextStep from "../../components/GuideNextStep";
 import { createEditorialGuideMetadata } from "../../../lib/data/editorial-guides";
 import styles from "../calculate-reorder-window/article.module.css";
 export const metadata = createEditorialGuideMetadata("stockout-cost-calculation");
+
+const quickAnswers = [
+  {
+    q: "What is a stockout cost?",
+    a: "The contribution you do not earn on units you could have sold while out of stock. Start from units at risk multiplied by contribution per unit, then subtract the share you recover through substitution or backorders.",
+  },
+  {
+    q: "Why is revenue the wrong figure?",
+    a: "A $60 unit with $24 of landed product cost costs you $36 when it does not sell, not $60. Using revenue overstates the case for expedited freight by about the gross margin percentage.",
+  },
+  {
+    q: "How do you calculate it in three steps?",
+    a: "Multiply the daily units you would defend by the days out of stock, multiply that by contribution per unit, then adjust for substitution and backorders. Measure the gap from the replacement order's sellable date, not from the order date.",
+  },
+  {
+    q: "Is the cost of avoiding the stockout part of this number?",
+    a: "No. Price avoidance separately, counting only the increment over your normal plan, then compare it with the adjusted stockout estimate. Whichever is smaller is the arithmetic answer.",
+  },
+];
 export default function StockoutCostCalculationGuide() { return (
 <main className={styles.page}><article className={styles.article}>
 <ArticleStructuredData slug="stockout-cost-calculation" />
@@ -11,6 +30,13 @@ export default function StockoutCostCalculationGuide() { return (
 <h1>{"What a stockout costs: a margin-based calculation you can defend"}</h1>
 <p>{"Most reorder decisions get stuck on the same question: is it worth paying more to avoid being out of stock? You cannot answer that with a feeling about lost sales. You need one number for the cost of the stockout, and one number for the cost of avoiding it."}</p>
 <p>{"This guide builds the first number. It deliberately produces a conservative estimate, because an optimistic stockout cost is what makes merchants over-order."}</p>
+<p>{""}<strong>{"In one line: stockout cost = units at risk × contribution per unit, less whatever you recover through substitution or backorders."}</strong>{""}</p>
+<h2>{"Quick answers"}</h2>
+<ul>
+{quickAnswers.map((item) => (
+<li key={item.q}><strong>{item.q}</strong> {item.a}</li>
+))}
+</ul>
 <h2>{"Cost the margin, not the revenue"}</h2>
 <p>{""}<strong>{"Stockout cost ≈ units you would have sold × margin per unit."}</strong>{""}</p>
 <p>{"Revenue is the wrong figure. If a unit sells for $60 with $24 of landed product cost, a lost sale costs you $36 of contribution, not $60. Using revenue overstates the case for expensive expedited freight by roughly the gross margin percentage."}</p>
@@ -49,9 +75,9 @@ export default function StockoutCostCalculationGuide() { return (
 <h2>{"Common questions"}</h2>
 <p>{""}<strong>{"Should I include lost lifetime value?"}</strong>{""}</p>
 <p>{"Not in the first pass. Repeat-purchase effects are real but hard to attribute to a single stockout, and including them tends to justify any freight premium. Start with contribution on the units at risk."}</p>
-<p>{""}<strong>{"What if I have no idea how many days I will be out?"}</strong>{""}</p>
+<p>{""}<strong>{"What if I do not know how many days I will be out of stock?"}</strong>{""}</p>
 <p>{"Then you cannot cost the stockout yet. Get the replacement's sellable date first, using the "}<Link href="/blog/calculate-reorder-window/">{"reorder window calculation"}</Link>{", and the gap becomes a subtraction."}</p>
-<p>{""}<strong>{"Does this replace a proper demand forecast?"}</strong>{""}</p>
+<p>{""}<strong>{"Does this replace a demand forecast?"}</strong>{""}</p>
 <p>{"No. It prices a decision you are already facing with the sales rate you already have. It is not a forecast and it does not model seasonality."}</p>
 <p>{"All figures in this guide are invented planning inputs used to show the arithmetic. They are not customer results, industry averages or promises about your margin."}</p>
 <GuideNextStep source="stockout-cost-calculation" />

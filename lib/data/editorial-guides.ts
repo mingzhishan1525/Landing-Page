@@ -174,8 +174,28 @@ export const editorialGuides: EditorialGuide[] = [
     metaDescription:
       "Estimate stockout cost from units at risk and contribution per unit, adjust for substitution and backorders, then compare it with the cost of avoiding the gap.",
     datePublished: "2026-12-26",
-    dateModified: "2026-12-26",
+    dateModified: "2026-12-30",
     faqs: [
+      {
+        question: "What is a stockout cost?",
+        answer:
+          "The contribution you do not earn on units you could have sold while out of stock. Start from units at risk multiplied by contribution per unit, then subtract the share you recover through substitution or backorders.",
+      },
+      {
+        question: "Why is revenue the wrong figure?",
+        answer:
+          "A $60 unit with $24 of landed product cost costs you $36 when it does not sell, not $60. Using revenue overstates the case for expedited freight by about the gross margin percentage.",
+      },
+      {
+        question: "How do you calculate it in three steps?",
+        answer:
+          "Multiply the daily units you would defend by the days out of stock, multiply that by contribution per unit, then adjust for substitution and backorders. Measure the gap from the replacement order's sellable date, not from the order date.",
+      },
+      {
+        question: "Is the cost of avoiding the stockout part of this number?",
+        answer:
+          "No. Price avoidance separately, counting only the increment over your normal plan, then compare it with the adjusted stockout estimate. Whichever is smaller is the arithmetic answer.",
+      },
       {
         question: "Should I include lost lifetime value?",
         answer:
