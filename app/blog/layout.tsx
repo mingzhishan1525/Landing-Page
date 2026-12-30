@@ -36,6 +36,9 @@ export default function BlogLayout({ children }: { children: React.ReactNode }) 
           Shopify app: <Link className="underline" href="/shopify-inventory-app-pricing/">pricing</Link>,{" "}
           <Link className="underline" href="/shopify-supplier-lead-time-tracking/">supplier lead time tracking</Link>.
         </p>
+        <p className="mt-2">
+          Official 2027 dates: <Link className="underline" href="/chinese-new-year-2027-factory-shutdown-calendar/">2027 shutdown calendar</Link>.
+        </p>
       </nav>
     </>
   );
