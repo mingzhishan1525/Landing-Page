@@ -72,6 +72,56 @@ export default function ContactPage() {
             </div>
           ))}
         </section>
+
+        <section className="mt-12 max-w-3xl space-y-5 leading-8">
+          <h2 className="text-2xl font-bold text-slate-950 dark:text-white">
+            What to put in the message
+          </h2>
+          <p className="text-slate-600 dark:text-slate-300">
+            Support runs by email only — there is no phone line, and replies come
+            from the same mailbox you wrote to. A message that already contains the
+            following details usually gets resolved without a second round of
+            questions:
+          </p>
+          <ul className="list-disc space-y-2 pl-6 text-slate-600 dark:text-slate-300">
+            <li>
+              The store domain and plan (Basic, Shopify, Advanced) or the browser
+              and extension version, depending on what you are reporting.
+            </li>
+            <li>The steps that led to the problem, in order, with what you expected instead.</li>
+            <li>
+              For inventory or reorder questions: the lead time and daily sales you
+              are planning with, and the dates your supplier gave you.
+            </li>
+            <li>A screenshot or a copy of the supplier message, if the issue involves dates.</li>
+          </ul>
+
+          <h2 className="text-2xl font-bold text-slate-950 dark:text-white">
+            Where your question is better answered without email
+          </h2>
+          <p className="text-slate-600 dark:text-slate-300">
+            Planning questions — which SKU to reorder first, when an order has to
+            leave, how much a stockout costs — are already worked through in the
+            free calculators in{" "}
+            <Link href="/tools/" className="text-teal-700 underline dark:text-teal-300">
+              the tools section
+            </Link>{" "}
+            and in the{" "}
+            <Link
+              href="/blog/supplier-lead-time-checklist/"
+              className="text-teal-700 underline dark:text-teal-300"
+            >
+              supplier lead time checklist
+            </Link>
+            . Those pages answer the arithmetic directly, so you only need to write
+            to us when something in them is wrong or missing.
+          </p>
+          <p className="text-slate-600 dark:text-slate-300">
+            Privacy questions about what the extension reads and stores are
+            answered in the extension&rsquo;s own listing and privacy section; if
+            that does not cover your case, the support mailbox handles those too.
+          </p>
+        </section>
       </article>
     </main>
   );

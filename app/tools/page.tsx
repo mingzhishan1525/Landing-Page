@@ -10,19 +10,42 @@ export const metadata = {
 const tools = [
   {
     title: "Holiday Calculator",
-    href: "/tools/holiday-calculator",
+    href: "/tools/holiday-calculator/",
     body: "Check China holiday conflict risk and safe supplier order dates.",
+    inputs: "Order date, supplier province, and your supplier lead time in days.",
+    outputs:
+      "A High / Medium / Low holiday risk level, the buffer the tool applies (21, 14 or 7 days), and the latest safe order date for the nearest holiday.",
+    when:
+      "Use it when a purchase order is close to a public holiday and you need a first-pass date before you ask the supplier for their shutdown window.",
   },
   {
     title: "Reorder Calculator",
-    href: "/tools/reorder-calculator",
+    href: "/tools/reorder-calculator/",
     body: "Estimate stockout timing, inventory cover, and reorder dates.",
+    inputs:
+      "Current inventory, daily sales, and the production plus freight days you expect.",
+    outputs:
+      "Days of cover, the date the stock runs out, and the date a reorder has to leave to arrive in time.",
+    when:
+      "Use it when you already trust your lead time estimate and want a single date to put in front of a supplier or a colleague.",
   },
   {
     title: "Stockout Risk Calculator",
-    href: "/tools/stockout-risk-calculator",
+    href: "/tools/stockout-risk-calculator/",
     body: "Score inventory risk using sales velocity, lead time, region, and holidays.",
+    inputs:
+      "Inventory, daily sales, lead time, supplier region, and whether a holiday falls inside the window.",
+    outputs:
+      "A heuristic risk score, days of cover, a suggested reorder window, and an illustrative inventory value at an assumed $24 per unit.",
+    when:
+      "Use it when you have several SKUs and need a rough order of work before spending time on precise dates.",
   },
+];
+
+const notes = [
+  "All three calculators run in your browser. Nothing you type is stored, and no account is required.",
+  "Every number they return is a planning estimate built from the values you enter. None of them knows your supplier's real capacity, freight schedule or price, so treat the output as an input to a conversation, not as a quotation.",
+  "The holiday tool uses Chinese public holiday dates. Supplier shutdowns often start earlier than the statutory holiday and end later, so the date it gives you still needs written confirmation from the factory.",
 ];
 
 export default function ToolsPage() {
@@ -33,20 +56,90 @@ export default function ToolsPage() {
           Free Tools
         </p>
         <h1 className="mt-4 text-4xl font-bold">Supply chain risk calculators</h1>
-        <div className="mt-8 grid gap-5 md:grid-cols-3">
+        <p className="mt-5 max-w-3xl text-lg leading-8 text-slate-600 dark:text-slate-300">
+          Three calculators that answer three different questions: when a holiday
+          puts an order at risk, when an order has to leave to arrive in time, and
+          which SKUs deserve attention first. They share the same planning
+          assumptions, so start with the one that matches the decision in front of
+          you rather than running all three.
+        </p>
+
+        <div className="mt-10 space-y-5">
           {tools.map((tool) => (
-            <Link
+            <article
               key={tool.href}
-              href={tool.href}
-              className="rounded-lg border border-slate-200 bg-white p-6 hover:border-teal-400 dark:border-slate-700 dark:bg-slate-900"
+              className="rounded-lg border border-slate-200 bg-white p-6 dark:border-slate-700 dark:bg-slate-900"
             >
-              <h2 className="text-xl font-bold">{tool.title}</h2>
+              <h2 className="text-xl font-bold">
+                <Link href={tool.href} className="underline">
+                  {tool.title}
+                </Link>
+              </h2>
               <p className="mt-3 leading-7 text-slate-600 dark:text-slate-300">
                 {tool.body}
               </p>
-            </Link>
+              <dl className="mt-5 grid gap-4 md:grid-cols-3">
+                <div>
+                  <dt className="text-sm font-semibold text-slate-950 dark:text-white">
+                    What you enter
+                  </dt>
+                  <dd className="mt-1 text-sm leading-6 text-slate-600 dark:text-slate-300">
+                    {tool.inputs}
+                  </dd>
+                </div>
+                <div>
+                  <dt className="text-sm font-semibold text-slate-950 dark:text-white">
+                    What you get
+                  </dt>
+                  <dd className="mt-1 text-sm leading-6 text-slate-600 dark:text-slate-300">
+                    {tool.outputs}
+                  </dd>
+                </div>
+                <div>
+                  <dt className="text-sm font-semibold text-slate-950 dark:text-white">
+                    Use it when
+                  </dt>
+                  <dd className="mt-1 text-sm leading-6 text-slate-600 dark:text-slate-300">
+                    {tool.when}
+                  </dd>
+                </div>
+              </dl>
+              <p className="mt-5">
+                <Link
+                  href={tool.href}
+                  className="inline-flex min-h-12 items-center rounded-md bg-teal-600 px-5 py-3 text-base font-semibold text-white hover:bg-teal-700"
+                >
+                  Open the {tool.title}
+                </Link>
+              </p>
+            </article>
           ))}
         </div>
+
+        <section className="mt-12 max-w-3xl space-y-5 leading-8">
+          <h2 className="text-2xl font-bold">What these calculators do and do not do</h2>
+          {notes.map((note) => (
+            <p key={note} className="text-slate-600 dark:text-slate-300">
+              {note}
+            </p>
+          ))}
+          <p className="text-slate-600 dark:text-slate-300">
+            If you want the arithmetic behind the dates rather than a single
+            number, the worked examples live in{" "}
+            <Link href="/blog/supplier-lead-time-checklist/" className="underline">
+              the supplier lead time checklist
+            </Link>
+            ,{" "}
+            <Link href="/blog/calculate-reorder-window/" className="underline">
+              the reorder window walkthrough
+            </Link>{" "}
+            and{" "}
+            <Link href="/blog/stockout-cost-calculation/" className="underline">
+              the stockout cost calculation
+            </Link>
+            .
+          </p>
+        </section>
       </section>
     </main>
   );
