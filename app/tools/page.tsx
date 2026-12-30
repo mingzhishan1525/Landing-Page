@@ -140,6 +140,49 @@ export default function ToolsPage() {
             .
           </p>
         </section>
+
+        <section className="mt-12 max-w-3xl space-y-5 leading-8">
+          <h2 className="text-2xl font-bold">The data behind these tools, as a file</h2>
+          <p className="text-slate-600 dark:text-slate-300">
+            Two CSVs you can open in a spreadsheet, edit for your own suppliers, and
+            paste into a message to a buying team. No sign-up, no email required.
+          </p>
+          <dl className="space-y-4">
+            <div>
+              <dt className="font-semibold">
+                <a
+                  href="/downloads/cny-2027-shutdown-calendar.csv"
+                  download
+                  className="underline"
+                >
+                  2027 shutdown calendar CSV
+                </a>
+              </dt>
+              <dd className="mt-1 text-sm leading-6 text-slate-600 dark:text-slate-300">
+                Six windows from early January to late February, each with what to
+                expect and a confidence column marking it as a planning range rather
+                than a supplier commitment. Holiday dates follow the State Council
+                notice for 2027.
+              </dd>
+            </div>
+            <div>
+              <dt className="font-semibold">
+                <a
+                  href="/downloads/inbound-inventory-worked-examples.csv"
+                  download
+                  className="underline"
+                >
+                  Worked inventory timeline CSV
+                </a>
+              </dt>
+              <dd className="mt-1 text-sm leading-6 text-slate-600 dark:text-slate-300">
+                Four scenarios tracked day by day from day 1 to day 45, so you can
+                see how a late inbound shipment turns into a stockout and where the
+                reorder date should have moved. All inputs are illustrative.
+              </dd>
+            </div>
+          </dl>
+        </section>
       </section>
     </main>
   );
