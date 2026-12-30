@@ -32,6 +32,10 @@ export default function BlogLayout({ children }: { children: React.ReactNode }) 
           <Link className="underline" href="/tools/stockout-risk-calculator/">stockout risk</Link>,{" "}
           <Link className="underline" href="/tools/holiday-calculator/">China holiday dates</Link>.
         </p>
+        <p className="mt-2">
+          Shopify app: <Link className="underline" href="/shopify-inventory-app-pricing/">pricing</Link>,{" "}
+          <Link className="underline" href="/shopify-supplier-lead-time-tracking/">supplier lead time tracking</Link>.
+        </p>
       </nav>
     </>
   );
