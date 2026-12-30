@@ -42,6 +42,56 @@ const tools = [
   },
 ];
 
+const datasets = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@context": "https://schema.org",
+      "@type": "Dataset",
+      name: "2027 Chinese New Year factory shutdown calendar (CSV)",
+      description:
+        "Six planning windows from early January to late February 2027. Each row carries what to expect in that window and a confidence column marking it as a planning range rather than a supplier commitment. Holiday dates follow the State Council notice 国办发明电〔2026〕10号: festival day 6 February 2027, holiday 5-13 February, make-up workdays 31 January and 14 February.",
+      url: "https://chinasupplyradar.com/chinese-new-year-2027-factory-shutdown-calendar/",
+      creator: {
+        "@type": "Organization",
+        name: "China Supply Radar",
+        url: "https://chinasupplyradar.com/",
+      },
+      distribution: {
+        "@type": "DataDownload",
+        contentUrl:
+          "https://chinasupplyradar.com/downloads/cny-2027-shutdown-calendar.csv",
+        encodingFormat: "text/csv",
+      },
+      temporalCoverage: "2027-01-01/2027-02-28",
+      spatialCoverage: "China",
+      isAccessibleForFree: true,
+      dateModified: "2026-12-27",
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "Dataset",
+      name: "Inbound inventory reorder timeline worked examples (CSV)",
+      description:
+        "Four synthetic scenarios tracked day by day from day 1 to day 45, showing how a late inbound shipment turns into a stockout and where the reorder date should have moved. Every input is illustrative and none of the rows is a customer result.",
+      url: "https://chinasupplyradar.com/blog/inbound-inventory-reorder-timeline/",
+      creator: {
+        "@type": "Organization",
+        name: "China Supply Radar",
+        url: "https://chinasupplyradar.com/",
+      },
+      distribution: {
+        "@type": "DataDownload",
+        contentUrl:
+          "https://chinasupplyradar.com/downloads/inbound-inventory-worked-examples.csv",
+        encodingFormat: "text/csv",
+      },
+      isAccessibleForFree: true,
+      dateModified: "2026-10-20",
+    },
+  ],
+};
+
 const notes = [
   "All three calculators run in your browser. Nothing you type is stored, and no account is required.",
   "Every number they return is a planning estimate built from the values you enter. None of them knows your supplier's real capacity, freight schedule or price, so treat the output as an input to a conversation, not as a quotation.",
@@ -51,6 +101,10 @@ const notes = [
 export default function ToolsPage() {
   return (
     <main className="min-h-screen bg-slate-50 px-5 py-14 text-slate-950 dark:bg-slate-950 dark:text-white">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(datasets) }}
+      />
       <section className="mx-auto max-w-5xl">
         <p className="text-sm font-bold uppercase tracking-[0.18em] text-teal-700 dark:text-teal-300">
           Free Tools
@@ -182,6 +236,17 @@ export default function ToolsPage() {
               </dd>
             </div>
           </dl>
+          <p className="text-sm leading-6 text-slate-600 dark:text-slate-300">
+            If you quote these numbers, attribute the holiday dates to{" "}
+            <a
+              className="underline"
+              href="https://www.gov.cn/zhengce/content/202611/content_7085101.htm"
+            >
+              State Council notice 国办发明电〔2026〕10号
+            </a>{" "}
+            and keep the planning windows labelled as ranges rather than supplier
+            commitments.
+          </p>
         </section>
       </section>
     </main>
