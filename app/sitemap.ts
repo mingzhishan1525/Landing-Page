@@ -23,6 +23,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/shopify-supplier-lead-time-tracking",
     "/shopify-inventory-app-pricing",
     "/tools/holiday-calculator",
+    "/tools/reorder-deadline-calculator",
     "/de/lieferzeiten-checkliste",
   ]);
   const lastModifiedByPath: Record<string, string> = {
@@ -45,6 +46,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/de/chinesisches-neujahr-2027-lieferkette": "2026-12-28T00:00:00.000Z",
     "/de/lieferzeiten-checkliste": "2026-12-28T00:00:00.000Z",
     "/chinese-new-year-2027-factory-shutdown-calendar": "2026-12-27T00:00:00.000Z",
+    "/tools/reorder-deadline-calculator": "2027-01-02T00:00:00.000Z",
     "": "2026-12-25T00:00:00.000Z",
   };
 
@@ -71,6 +73,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/tools",
     "/tools/holiday-calculator",
     "/tools/reorder-calculator",
+    "/tools/reorder-deadline-calculator",
     "/tools/stockout-risk-calculator",
     "/blog",
     "/de/chinesisches-neujahr-2027-lieferkette",

@@ -410,6 +410,15 @@ export default function Home() {
               className="font-semibold text-teal-700 underline underline-offset-4 dark:text-teal-300"
             >
               free 2027 CNY calculator
+            </TrackedLink>{" "}
+            or the{" "}
+            <TrackedLink
+              href="/tools/reorder-deadline-calculator/"
+              buttonName="reorder_deadline_calculator_hero"
+              eventSource="homepage"
+              className="font-semibold text-teal-700 underline underline-offset-4 dark:text-teal-300"
+            >
+              per-SKU reorder deadline calculator
             </TrackedLink>
             .
           </p>
@@ -678,6 +687,7 @@ export default function Home() {
           <li><Link className="font-semibold text-teal-700 underline dark:text-teal-300" href="/shopify-supplier-lead-time-tracking/">Shopify Supplier Lead Times: Track Per SKU</Link></li>
           <li><Link className="font-semibold text-teal-700 underline dark:text-teal-300" href="/shopify-inventory-app-pricing/">Shopify Inventory App Pricing: Flat Fee vs Revenue Share</Link></li>
           <li><Link className="underline" href="/tools/holiday-calculator/">Free 2027 China Holiday Risk Calculator</Link></li>
+          <li><Link className="underline" href="/tools/reorder-deadline-calculator/">Free Per-SKU Reorder Deadline Calculator</Link></li>
           <li><Link className="underline" href="/blog/">Browse All Inventory &amp; Sourcing Guides</Link></li>
         </ul>
       </section>

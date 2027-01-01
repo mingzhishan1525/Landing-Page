@@ -30,6 +30,17 @@ const tools = [
       "Use it when you already trust your lead time estimate and want a single date to put in front of a supplier or a colleague.",
   },
   {
+    title: "Reorder Deadline Calculator",
+    href: "/tools/reorder-deadline-calculator/",
+    body: "Turn a target on-shelf date into a last order-by date, per SKU.",
+    inputs:
+      "One row per SKU with supplier lead time, transit days and buffer days, plus the date the goods must be sellable.",
+    outputs:
+      "A per-SKU order-by date sorted by urgency (missed / P1 / P2 / P3), the days left on each, and a CSV you can hand to a supplier.",
+    when:
+      "Use it when the same target date has to land across SKUs with very different lead times — the case a single store-wide cutoff date gets wrong.",
+  },
+  {
     title: "Stockout Risk Calculator",
     href: "/tools/stockout-risk-calculator/",
     body: "Score inventory risk using sales velocity, lead time, region, and holidays.",

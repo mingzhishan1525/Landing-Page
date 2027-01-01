@@ -5,15 +5,29 @@
     <link>https://chinasupplyradar.com/</link>
     <description>Reorder planning guides for Shopify brands sourcing from China: lead times, days of cover, Chinese New Year shutdowns and stockout cost.</description>
     <language>en</language>
-    <lastBuildDate>Sun, 27 Dec 2026 08:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 30 Dec 2026 08:00:00 GMT</lastBuildDate>
     <generator>china-supply-radar-feed</generator>
     <atom:link href="https://chinasupplyradar.com/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Stockout cost calculation: margin, not revenue</title>
+      <link>https://chinasupplyradar.com/blog/stockout-cost-calculation/</link>
+      <guid isPermaLink="true">https://chinasupplyradar.com/blog/stockout-cost-calculation/</guid>
+      <pubDate>Wed, 30 Dec 2026 08:00:00 GMT</pubDate>
+      <description>Estimate stockout cost from units at risk and contribution per unit, adjust for substitution and backorders, then compare it with the cost of avoiding the gap.</description>
+    </item>
+    <item>
+      <title>CNY 2027 order cut-off: sea vs air freight</title>
+      <link>https://chinasupplyradar.com/blog/cny-2027-freight-cutoff/</link>
+      <guid isPermaLink="true">https://chinasupplyradar.com/blog/cny-2027-freight-cutoff/</guid>
+      <pubDate>Mon, 28 Dec 2026 08:00:00 GMT</pubDate>
+      <description>Sea and air freight order cut-offs before Chinese New Year 2027: a 30/35/40/45-day table from 6 February, buffer shifts, and the air break-even.</description>
+    </item>
     <item>
       <title>Reorder quantity for China-sourced SKUs: MOQ and cash</title>
       <link>https://chinasupplyradar.com/blog/choose-reorder-quantity/</link>
       <guid isPermaLink="true">https://chinasupplyradar.com/blog/choose-reorder-quantity/</guid>
       <pubDate>Sun, 27 Dec 2026 08:00:00 GMT</pubDate>
-      <description>Size a reorder from the stock you will hold at arrival, not today&apos;s balance, then adjust for MOQ, price breaks, container fill, cash and shelf life. Worked examples.</description>
+      <description>Size a reorder from the stock you will hold at arrival, not today&apos;s balance, then adjust for MOQ, price breaks, container fill and shelf life.</description>
     </item>
     <item>
       <title>Supplier Spring Festival closure notice: 5-step response</title>
@@ -21,20 +35,6 @@
       <guid isPermaLink="true">https://chinasupplyradar.com/blog/supplier-closure-notice-response/</guid>
       <pubDate>Sun, 27 Dec 2026 08:00:00 GMT</pubDate>
       <description>Turn a supplier&apos;s closure notice into three dates, a sellable date and a per-SKU decision. Includes a five-step process and three reply questions.</description>
-    </item>
-    <item>
-      <title>CNY 2027 order cut-off: sea vs air freight</title>
-      <link>https://chinasupplyradar.com/blog/cny-2027-freight-cutoff/</link>
-      <guid isPermaLink="true">https://chinasupplyradar.com/blog/cny-2027-freight-cutoff/</guid>
-      <pubDate>Sat, 26 Dec 2026 08:00:00 GMT</pubDate>
-      <description>Work out your latest order date for sea and air freight before Chinese New Year 2027, using supplier cutoffs, transit to sellable and a buffer. Invented example.</description>
-    </item>
-    <item>
-      <title>Stockout cost calculation: margin, not revenue</title>
-      <link>https://chinasupplyradar.com/blog/stockout-cost-calculation/</link>
-      <guid isPermaLink="true">https://chinasupplyradar.com/blog/stockout-cost-calculation/</guid>
-      <pubDate>Sat, 26 Dec 2026 08:00:00 GMT</pubDate>
-      <description>Estimate stockout cost from units at risk and contribution per unit, adjust for substitution and backorders, then compare it with the cost of avoiding the gap.</description>
     </item>
     <item>
       <title>Days of cover on Shopify: calculate it, then reorder</title>

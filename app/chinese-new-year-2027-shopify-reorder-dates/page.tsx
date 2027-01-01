@@ -94,6 +94,7 @@ export default function Cny2027ReorderDatesPage() {
               Get Started for Free
             </TrackedLink>
             <Link className="underline" href="/tools/holiday-calculator/">Open 2027 CNY Calculator</Link>
+            <Link className="underline" href="/tools/reorder-deadline-calculator/">Get your per-SKU order-by date</Link>
           </div>
         </section>
         <section>
