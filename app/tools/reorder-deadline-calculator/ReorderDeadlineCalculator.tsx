@@ -67,9 +67,10 @@ function formatLabel(date: Date) {
   });
 }
 
-/** Neutralises spreadsheet formula injection in any exported cell. */
+/** Neutralises spreadsheet formula injection in exported text cells; real numbers are written as numbers. */
 function csvCell(value: string | number) {
-  const text = String(value);
+  if (typeof value === "number") return String(value);
+  const text = value;
   const risky = /^[=+\-@\t\r]/.test(text) ? `'${text}` : text;
   return /[",\n]/.test(risky) ? `"${risky.replace(/"/g, '""')}"` : risky;
 }
