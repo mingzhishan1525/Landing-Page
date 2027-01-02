@@ -56,7 +56,7 @@ export default function Cny2027FreightCutoffGuide() { return (
 <p>{"The "}<Link href="/blog/supplier-lead-time-checklist/">{"supplier lead time checklist"}</Link>{" has the full question set and a message template. If an answer comes back vague, treat the date as unconfirmed rather than filling in a guess."}</p>
 <h2>{"Where this belongs in your workflow"}</h2>
 <ol>
-<li>{"Fix the date you must not be out of stock, per SKU, before touching freight."}</li>
+<li>{"Fix the date you must not be out of stock, per SKU, before touching freight. The "}<Link href="/tools/reorder-deadline-calculator/">{"per-SKU reorder deadline calculator"}</Link>{" does this in one pass."}</li>
 <li>{"Get one transit number per mode from your forwarder, door to sellable, not port to port."}</li>
 <li>{"Subtract transit and buffer to get a latest order date for each mode."}</li>
 <li>{"Compare the earlier of those dates against the supplier's written cutoff. If the order date is later than the cutoff, the plan needs a different mode, a partial shipment or an earlier order."}</li>

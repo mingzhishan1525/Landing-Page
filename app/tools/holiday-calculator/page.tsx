@@ -113,6 +113,62 @@ export default function HolidayCalculatorPage() {
             </a>{" "}
             covers which parts of the chain stop and which keep moving.
           </p>
+          <p>
+            One holiday date does not produce one order-by date. If your SKUs carry
+            different lead times, the free{" "}
+            <a
+              className="text-teal-700 underline dark:text-teal-300"
+              href="/tools/reorder-deadline-calculator/"
+            >
+              per-SKU reorder deadline calculator
+            </a>{" "}
+            returns a separate order-by date, urgency tier and days-left count for
+            each SKU, so a single store-wide cutoff cannot hide the rows that are
+            already late.
+          </p>
+        </section>
+
+        <section className="mt-10">
+          <h2 className="text-2xl font-bold">Related tools and guides</h2>
+          <ul className="mt-4 space-y-2">
+            <li>
+              <a className="text-teal-700 underline dark:text-teal-300" href="/tools/">
+                All free inventory tools
+              </a>
+            </li>
+            <li>
+              <a
+                className="text-teal-700 underline dark:text-teal-300"
+                href="/tools/reorder-deadline-calculator/"
+              >
+                Per-SKU reorder deadline calculator
+              </a>
+            </li>
+            <li>
+              <a
+                className="text-teal-700 underline dark:text-teal-300"
+                href="/tools/reorder-calculator/"
+              >
+                Reorder calculator (stock ÷ sales)
+              </a>
+            </li>
+            <li>
+              <a
+                className="text-teal-700 underline dark:text-teal-300"
+                href="/tools/stockout-risk-calculator/"
+              >
+                Stockout risk calculator
+              </a>
+            </li>
+            <li>
+              <a
+                className="text-teal-700 underline dark:text-teal-300"
+                href="/chinese-new-year-2027-shopify-reorder-dates/"
+              >
+                Chinese New Year 2027 reorder dates
+              </a>
+            </li>
+          </ul>
         </section>
       </section>
     </main>

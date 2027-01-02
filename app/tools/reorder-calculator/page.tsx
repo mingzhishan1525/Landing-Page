@@ -34,6 +34,7 @@ export const metadata = {
 
 const related = [
   ["/tools/", "All inventory tools"],
+  ["/tools/reorder-deadline-calculator/", "Per-SKU reorder deadline calculator"],
   ["/tools/stockout-risk-calculator/", "Stockout risk calculator"],
   ["/tools/holiday-calculator/", "China holiday calculator"],
   ["/stocky-alternative/", "Shopify planning after Stocky"],
@@ -77,6 +78,7 @@ export default function ReorderCalculatorPage() {
             <li><Link className="text-teal-700 underline dark:text-teal-300" href="/blog/choose-daily-sales-reorder/">Choose a daily sales assumption</Link> when promotions or stockouts affect your history.</li>
             <li><Link className="text-teal-700 underline dark:text-teal-300" href="/blog/supplier-lead-time-checklist/">Confirm supplier lead-time milestones</Link> before entering the total.</li>
             <li><Link className="text-teal-700 underline dark:text-teal-300" href="/blog/inbound-inventory-reorder-timeline/">Use a dated inbound inventory plan</Link> when an order is already on its way.</li>
+            <li><Link className="text-teal-700 underline dark:text-teal-300" href="/tools/reorder-deadline-calculator/">Get a per-SKU order-by date</Link> when one target date has to hold across SKUs with different lead times.</li>
           </ul>
         </section>
         <section className="mt-10">

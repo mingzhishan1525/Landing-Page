@@ -40,5 +40,6 @@ export default function ReorderGuide() { return (
 <h2>When your inputs change</h2>
 <p>If your supplier changes a production or delivery date, <Link href="/blog/recalculate-reorder-after-delay/">recalculate your reorder window from today’s stock</Link>. Separate an order you have not placed from a purchase order already in progress.</p>
 <p>Managing several products? <Link href="/blog/prioritize-sku-reorders/">Compare reorder timing across SKUs</Link> to decide which assumptions to investigate first. Timing priority alone does not determine purchase quantities or budget allocation.</p>
+<p>If the same target date has to hold across SKUs with different lead times, the <Link href="/tools/reorder-deadline-calculator/">free per-SKU reorder deadline calculator</Link> works backwards from that date and returns one order-by date per SKU.</p>
 <GuideNextStep source="calculate-reorder-window" />
 </article></main>); }

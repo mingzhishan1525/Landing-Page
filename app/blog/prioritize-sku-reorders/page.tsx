@@ -27,6 +27,7 @@ export default function Guide(){return <main className={styles.page}><article cl
 <p>{"A practical review sheet needs the snapshot date, SKU, available units, demand assumption, replenishment duration, buffer, incoming-order milestones, calculated window and next action. Recalculate after a material stock, demand or delivery change."}</p>
 <p>{"Start with the most urgent unresolved timing issue. Confirm the facts before placing an order, and choose the quantity using a separate purchasing decision."}</p>
 <h2>{"Further reading"}</h2>
+<p><a href="https://chinasupplyradar.com/tools/reorder-deadline-calculator/">{"Turn the ranked SKUs into per-SKU order-by dates"}</a></p>
 <p><a href="https://chinasupplyradar.com/blog/calculate-reorder-window/">{"Calculate a reorder window"}</a></p>
 <p><a href="https://chinasupplyradar.com/blog/inbound-inventory-reorder-timeline/">{"Place inbound inventory on a timeline"}</a></p>
 <p><a href="https://chinasupplyradar.com/blog/choose-daily-sales-reorder/">{"Choose a daily sales assumption"}</a></p><GuideNextStep source="prioritize-sku-reorders" /></article></main>;}

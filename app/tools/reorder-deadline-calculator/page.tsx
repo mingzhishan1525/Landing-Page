@@ -49,6 +49,7 @@ const faqSchema = {
 const related = [
   ["/tools/", "All free inventory tools"],
   ["/tools/reorder-calculator/", "Reorder calculator (stock ÷ sales)"],
+  ["/tools/stockout-risk-calculator/", "Stockout risk calculator"],
   ["/tools/holiday-calculator/", "China holiday conflict calculator"],
   ["/chinese-new-year-2027-shopify-reorder-dates/", "Chinese New Year 2027 reorder dates"],
   ["/chinese-new-year-2027-factory-shutdown-calendar/", "2027 factory shutdown calendar"],
