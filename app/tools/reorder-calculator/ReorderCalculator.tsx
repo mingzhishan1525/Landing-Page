@@ -1,8 +1,9 @@
 "use client";
 
-import { useMemo, useState } from "react";
-import { trackEvent } from "../../components/Analytics";
+import { useEffect, useMemo, useState } from "react";
+import { trackToolEvent } from "../../components/growth-tracking";
 import { inventoryInputs } from "../calculationInputs";
+import ToolCtas from "../components/ToolCtas";
 
 function addDays(days: number) {
   const date = new Date();
@@ -32,6 +33,11 @@ export default function ReorderCalculator() {
     };
   }, [currentInventory, dailySales, leadTimeDays, safetyStockDays]);
 
+  const hasResult = !("error" in result);
+  useEffect(() => {
+    if (hasResult) trackToolEvent("calculator_used");
+  }, [hasResult]);
+
   return (
     <div className="grid gap-6 lg:grid-cols-[0.9fr_1.1fr]">
       <div className="rounded-lg border border-slate-200 bg-white p-6 dark:border-slate-700 dark:bg-slate-900">
@@ -52,12 +58,7 @@ export default function ReorderCalculator() {
               step={label === "Daily Sales" ? "any" : "1"}
               value={value as string}
               onChange={(event) =>
-                {
-                  (setter as React.Dispatch<React.SetStateAction<string>>) (
-                    event.target.value,
-                  );
-                  trackEvent("calculator_used", { calculator: "reorder" });
-                }
+                (setter as React.Dispatch<React.SetStateAction<string>>)(event.target.value)
               }
               className="mt-2 min-h-12 w-full rounded-md border border-slate-300 px-3 dark:border-slate-700 dark:bg-slate-950"
             />
@@ -100,6 +101,7 @@ export default function ReorderCalculator() {
                 </p>
               </div>
             </div>
+            <ToolCtas source="tool_reorder_calculator" />
           </>
         )}
       </div>

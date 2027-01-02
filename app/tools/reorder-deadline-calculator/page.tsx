@@ -130,7 +130,7 @@ export default function ReorderDeadlineCalculatorPage() {
             It does not read your inventory, your sales rate, your open purchase orders or
             any freight quote, and it cannot tell you whether to air-freight a SKU —
             that decision needs your margin and a real quote. It gives one thing: the date
-            by which an order must leave to land on time. Everything downstream of that date
+            by which an order must be placed to land on time. Everything downstream of that date
             is a commercial judgement, made by you, on numbers this page never sees.
           </p>
           <p>

@@ -1,7 +1,7 @@
 "use client";
 
-import { useMemo, useState } from "react";
-import { trackEvent } from "../../components/Analytics";
+import { useEffect, useMemo, useState } from "react";
+import { trackToolEvent } from "../../components/growth-tracking";
 import { chinaHolidays } from "../../../lib/data/china-holidays";
 import { supplierRegions } from "../../../lib/data/supplier-regions";
 import { inventoryInputs } from "../calculationInputs";
@@ -53,6 +53,11 @@ export default function StockoutRiskCalculator() {
     };
   }, [currentInventory, dailySales, holidayId, leadTimeDays, supplierRegion]);
 
+  const hasResult = !("error" in result);
+  useEffect(() => {
+    if (hasResult) trackToolEvent("calculator_used");
+  }, [hasResult]);
+
   return (
     <div className="grid gap-6 lg:grid-cols-[0.9fr_1.1fr]">
       <div className="rounded-lg border border-slate-200 bg-white p-6 dark:border-slate-700 dark:bg-slate-900">
@@ -72,12 +77,7 @@ export default function StockoutRiskCalculator() {
               step={label === "Daily Sales" ? "any" : "1"}
               value={value as string}
               onChange={(event) =>
-                {
-                  (setter as React.Dispatch<React.SetStateAction<string>>) (
-                    event.target.value,
-                  );
-                  trackEvent("calculator_used", { calculator: "stockout_risk" });
-                }
+                (setter as React.Dispatch<React.SetStateAction<string>>)(event.target.value)
               }
               className="mt-2 min-h-12 w-full rounded-md border border-slate-300 px-3 dark:border-slate-700 dark:bg-slate-950"
             />
@@ -87,10 +87,7 @@ export default function StockoutRiskCalculator() {
           Supplier Region
           <select
             value={supplierRegion}
-            onChange={(event) => {
-              setSupplierRegion(event.target.value);
-              trackEvent("calculator_used", { calculator: "stockout_risk" });
-            }}
+            onChange={(event) => setSupplierRegion(event.target.value)}
             className="mt-2 min-h-12 w-full rounded-md border border-slate-300 px-3 dark:border-slate-700 dark:bg-slate-950"
           >
             {supplierRegions.map((region) => (
@@ -102,10 +99,7 @@ export default function StockoutRiskCalculator() {
           Upcoming Holiday
           <select
             value={holidayId}
-            onChange={(event) => {
-              setHolidayId(event.target.value);
-              trackEvent("calculator_used", { calculator: "stockout_risk" });
-            }}
+            onChange={(event) => setHolidayId(event.target.value)}
             className="mt-2 min-h-12 w-full rounded-md border border-slate-300 px-3 dark:border-slate-700 dark:bg-slate-950"
           >
             {chinaHolidays.map((holiday) => (

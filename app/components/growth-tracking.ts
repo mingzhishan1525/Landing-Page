@@ -23,8 +23,17 @@ const origins = new Set([
   "https://www.bing.com",
 ]);
 
+const toolSources = new Map([
+  ["/tools/holiday-calculator/", "tool_holiday_calculator"],
+  ["/tools/reorder-calculator/", "tool_reorder_calculator"],
+  ["/tools/reorder-deadline-calculator/", "tool_reorder_deadline_calculator"],
+  ["/tools/stockout-risk-calculator/", "tool_stockout_risk_calculator"],
+]);
+const toolPaths = [...toolSources.keys()];
+
 export type Choice = "allow" | "decline" | "ask" | "off";
 type EventName = "landing_view" | "app_store_cta_click" | "app_store_redirect";
+type ToolEventName = "calculator_used" | "csv_export";
 
 export function preference(choice?: "allow" | "decline"): Choice {
   try {
@@ -102,43 +111,67 @@ export function appStoreTarget(href: string) {
   }
 }
 
+function currentToolFields() {
+  return landingFields(new URL(window.location.href), document.referrer, toolPaths);
+}
+
+function sendGrowthEvent(
+  event_type: EventName | ToolEventName,
+  fields: NonNullable<ReturnType<typeof landingFields>>,
+) {
+  const is_test =
+    window.sessionStorage.getItem(test) === "1" ||
+    window.location.origin !== "https://chinasupplyradar.com";
+  const body = JSON.stringify({
+    event_id: crypto.randomUUID(),
+    event_type,
+    ...fields,
+    is_test,
+  });
+  void fetch("https://app.chinasupplyradar.com/api/events", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body,
+    credentials: "omit",
+    referrerPolicy: "no-referrer",
+    keepalive: true,
+    redirect: "error",
+  }).catch(() => {});
+}
+
+export function trackToolEvent(eventType: ToolEventName) {
+  try {
+    if (preference() !== "allow") return;
+    const fields = currentToolFields();
+    if (fields) sendGrowthEvent(eventType, fields);
+  } catch {
+    /* Optional analytics must never block calculator use. */
+  }
+}
+
 // One landing per document, including client-side navigation. No cross-page
 // identity, arbitrary metadata or raw search string is stored or forwarded.
 export function createTracker(paths: readonly string[]) {
   let landing: ReturnType<typeof landingFields> = null;
-  function trackGrowthEvent(event_type: EventName) {
+  function trackGrowthEvent(eventType: EventName, href?: string) {
     try {
       if (preference() !== "allow") {
         landing = null;
         return;
       }
-      if (event_type === "landing_view") {
+      if (eventType === "landing_view") {
         if (landing) return;
-        landing = landingFields(
-          new URL(window.location.href),
-          document.referrer,
-          paths,
-        );
+        landing = landingFields(new URL(window.location.href), document.referrer, paths);
       }
-      if (!landing) return;
-      const is_test =
-        window.sessionStorage.getItem(test) === "1" ||
-        window.location.origin !== "https://chinasupplyradar.com";
-      const body = JSON.stringify({
-        event_id: crypto.randomUUID(),
-        event_type,
-        ...landing,
-        is_test,
-      });
-      void fetch("https://app.chinasupplyradar.com/api/events", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body,
-        credentials: "omit",
-        referrerPolicy: "no-referrer",
-        keepalive: true,
-        redirect: "error",
-      }).catch(() => {});
+
+      const tool = href ? currentToolFields() : null;
+      // Attribute a tagged CTA to its calculator even after client-side navigation.
+      // Keep the approved inbound campaign fields when a landing was recorded.
+      const toolSource = tool && toolSources.get(tool.landing_path);
+      const fields = tool && href && new URL(href).searchParams.get("utm_source") === toolSource
+        ? { ...(landing ?? tool), landing_path: tool.landing_path }
+        : landing;
+      if (fields) sendGrowthEvent(eventType, fields);
     } catch {
       /* Optional analytics must never block navigation. */
     }

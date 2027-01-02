@@ -1,7 +1,7 @@
 "use client";
 
-import { useMemo, useState } from "react";
-import { trackEvent } from "../../components/Analytics";
+import { useEffect, useMemo, useState } from "react";
+import { trackToolEvent } from "../../components/growth-tracking";
 import { chinaHolidays, getNearestHoliday } from "../../../lib/data/china-holidays";
 import { supplierRegions } from "../../../lib/data/supplier-regions";
 import { parseDays } from "../calculationInputs";
@@ -50,6 +50,11 @@ export default function HolidayCalculator() {
     };
   }, [leadTimeDays, orderDate, province]);
 
+  const hasResult = result !== null;
+  useEffect(() => {
+    if (hasResult) trackToolEvent("calculator_used");
+  }, [hasResult]);
+
   return (
     <div className="grid gap-6 lg:grid-cols-[0.9fr_1.1fr]">
       <div className="rounded-lg border border-slate-200 bg-white p-6 dark:border-slate-700 dark:bg-slate-900">
@@ -58,10 +63,7 @@ export default function HolidayCalculator() {
           <input
             type="date"
             value={orderDate}
-            onChange={(event) => {
-              setOrderDate(event.target.value);
-              trackEvent("calculator_used", { calculator: "holiday" });
-            }}
+            onChange={(event) => setOrderDate(event.target.value)}
             className="mt-2 min-h-12 w-full rounded-md border border-slate-300 px-3 dark:border-slate-700 dark:bg-slate-950"
           />
         </label>
@@ -69,10 +71,7 @@ export default function HolidayCalculator() {
           Supplier Province
           <select
             value={province}
-            onChange={(event) => {
-              setProvince(event.target.value);
-              trackEvent("calculator_used", { calculator: "holiday" });
-            }}
+            onChange={(event) => setProvince(event.target.value)}
             className="mt-2 min-h-12 w-full rounded-md border border-slate-300 px-3 dark:border-slate-700 dark:bg-slate-950"
           >
             {supplierRegions.map((region) => (
@@ -86,10 +85,7 @@ export default function HolidayCalculator() {
             type="number"
             min="0"
             value={leadTimeDays}
-            onChange={(event) => {
-              setLeadTimeDays(event.target.value);
-              trackEvent("calculator_used", { calculator: "holiday" });
-            }}
+            onChange={(event) => setLeadTimeDays(event.target.value)}
             className="mt-2 min-h-12 w-full rounded-md border border-slate-300 px-3 dark:border-slate-700 dark:bg-slate-950"
           />
         </label>

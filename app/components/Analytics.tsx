@@ -51,7 +51,7 @@ export default function Analytics({ paths }: { paths: string[] }) {
 
   useEffect(() => {
     if (choice !== "allow") return;
-    const clicks = new WeakSet<MouseEvent>();
+    const clicks = new WeakMap<MouseEvent, string>();
     const capture = (event: MouseEvent) => {
       if (
         !event.isTrusted ||
@@ -66,14 +66,15 @@ export default function Analytics({ paths }: { paths: string[] }) {
         !appStoreTarget(link.href)
       )
         return;
-      clicks.add(event);
-      tracker.current("app_store_cta_click");
+      clicks.set(event, link.href);
+      tracker.current("app_store_cta_click", link.href);
     };
     // Wait for the site's click handlers. This only means a navigation
     // attempt. Shopify has not confirmed arrival, installation or payment.
     const bubble = (event: MouseEvent) => {
-      if (clicks.has(event) && !event.defaultPrevented)
-        tracker.current("app_store_redirect");
+      const href = clicks.get(event);
+      if (href && !event.defaultPrevented)
+        tracker.current("app_store_redirect", href);
     };
     document.addEventListener("click", capture, true);
     window.addEventListener("click", bubble);
@@ -100,7 +101,7 @@ export default function Analytics({ paths }: { paths: string[] }) {
         <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-3">
           <p className="min-w-[min(100%,18rem)] flex-1 leading-6">
             {choice === "ask"
-              ? "May we measure campaign visits and Shopify App Store clicks? Our optional analytics keep events for 30 days."
+              ? "May we measure campaign visits, calculator use, CSV downloads and Shopify App Store clicks? Our optional analytics keep events for 30 days."
               : choice === "allow"
                 ? "Optional website analytics are on."
                 : "Optional website analytics are off."}{" "}

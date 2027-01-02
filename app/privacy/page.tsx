@@ -61,8 +61,9 @@ export default function PrivacyPage() {
           <h2 className="text-2xl font-bold">Website analytics</h2>
           <p className="mt-3 leading-7">
             Cloudflare Web Analytics measures basic traffic and performance separately.
-            With your permission, we also count campaign visits, Shopify App Store
-            link clicks and attempts to open that listing. These events do not
+            With your permission, we also count campaign visits, completed calculations,
+            CSV downloads, Shopify App Store link clicks and attempts to open that listing.
+            Calculator inputs and CSV contents stay in your browser. These events do not
             confirm an installation or purchase.
           </p>
           <p className="mt-3 leading-7">

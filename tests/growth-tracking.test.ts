@@ -5,6 +5,7 @@ import {
   landingFields,
   appStoreTarget,
   preference,
+  trackToolEvent,
 } from "../app/components/growth-tracking";
 
 const home = "https://chinasupplyradar.com";
@@ -201,3 +202,33 @@ test("privacy signals, blocked storage and unmarked browser automation fail clos
 
 test("server execution is a no-op", () =>
   assert.doesNotThrow(() => createTracker(paths)("landing_view")));
+
+
+test("tool funnel records the active calculator path and respects consent", (t) => {
+  const f = init();
+  t.after(f.restore);
+  preference("allow");
+  f.track("landing_view");
+  trackToolEvent("calculator_used");
+  assert.equal(f.calls.length, 1);
+
+  const deadlinePath = "/tools/reorder-deadline-calculator/";
+  f.location.href = home + deadlinePath + "?private=example";
+  trackToolEvent("calculator_used");
+  trackToolEvent("csv_export");
+  const href = "https://apps.shopify.com/china-supply-radar?utm_source=tool_reorder_deadline_calculator";
+  f.track("app_store_cta_click", href);
+  f.track("app_store_redirect", href);
+  preference("decline");
+  trackToolEvent("calculator_used");
+  trackToolEvent("csv_export");
+
+  assert.deepEqual(f.calls.slice(1).map(({ body }) => [body.event_type, body.landing_path]), [
+    ["calculator_used", deadlinePath],
+    ["csv_export", deadlinePath],
+    ["app_store_cta_click", deadlinePath],
+    ["app_store_redirect", deadlinePath],
+  ]);
+  assert.equal(f.calls[3].body.utm_source, "pitchwall");
+  assert.ok(f.calls.every(({ options }) => !String(options.body).includes("private")));
+});

@@ -104,7 +104,7 @@ const datasets = {
 };
 
 const notes = [
-  "All three calculators run in your browser. Nothing you type is stored, and no account is required.",
+  "All four calculators run in your browser. Nothing you type is stored, and no account is required.",
   "Every number they return is a planning estimate built from the values you enter. None of them knows your supplier's real capacity, freight schedule or price, so treat the output as an input to a conversation, not as a quotation.",
   "The holiday tool uses Chinese public holiday dates. Supplier shutdowns often start earlier than the statutory holiday and end later, so the date it gives you still needs written confirmation from the factory.",
 ];
@@ -122,11 +122,10 @@ export default function ToolsPage() {
         </p>
         <h1 className="mt-4 text-4xl font-bold">Supply chain risk calculators</h1>
         <p className="mt-5 max-w-3xl text-lg leading-8 text-slate-600 dark:text-slate-300">
-          Three calculators that answer three different questions: when a holiday
-          puts an order at risk, when an order has to leave to arrive in time, and
-          which SKUs deserve attention first. They share the same planning
-          assumptions, so start with the one that matches the decision in front of
-          you rather than running all three.
+          Four calculators answer four planning questions. Will a holiday put an
+          order at risk? When should you reorder to avoid a stockout? When must you
+          place each SKU’s order to meet a target on-shelf date? Which SKUs need
+          attention first? Choose the calculator that matches your decision.
         </p>
 
         <div className="mt-10 space-y-5">

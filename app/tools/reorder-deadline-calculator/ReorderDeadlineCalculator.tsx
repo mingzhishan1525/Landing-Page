@@ -1,7 +1,7 @@
 "use client";
 
-import { useMemo, useState } from "react";
-import { trackEvent } from "../../components/Analytics";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { trackToolEvent } from "../../components/growth-tracking";
 import ToolCtas from "../components/ToolCtas";
 
 type Row = { id: number; sku: string; lead: string; transit: string; buffer: string };
@@ -91,12 +91,42 @@ const initialRows: Row[] = [
   { id: 3, sku: "SKU-C (sample)", lead: "30", transit: "25", buffer: "10" },
 ];
 
+const dayFields = [
+  { key: "lead", label: "Supplier Lead (d)", placeholder: "45" },
+  { key: "transit", label: "Transit (d)", placeholder: "32" },
+  { key: "buffer", label: "Buffer (d)", placeholder: "14" },
+] as const;
+
+function OrderStatus({ daysLeft }: { daysLeft: number }) {
+  const status =
+    daysLeft < 0
+      ? { label: `Missed ${Math.abs(daysLeft)}d`, className: "bg-slate-700 text-white" }
+      : daysLeft <= 7
+        ? { label: `P1 · ${daysLeft}d`, className: "bg-rose-600 text-white" }
+        : daysLeft <= 21
+          ? { label: `P2 · ${daysLeft}d`, className: "border border-amber-600 text-amber-700 dark:text-amber-300" }
+          : { label: `P3 · ${daysLeft}d`, className: "border border-slate-300 text-slate-600 dark:border-slate-600 dark:text-slate-300" };
+  return (
+    <span className={`inline-block rounded-full px-2.5 py-0.5 text-xs font-semibold ${status.className}`}>
+      {status.label}
+    </span>
+  );
+}
+
 export default function ReorderDeadlineCalculator() {
   const [targetDate, setTargetDate] = useState(CNY_2027);
   const [rows, setRows] = useState<Row[]>(initialRows);
   const [showErrors, setShowErrors] = useState(false);
   const [results, setResults] = useState<Result[] | null>(null);
   const [errors, setErrors] = useState<string[]>([]);
+  const resultsRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    if (results && window.matchMedia("(width < 48rem)").matches) {
+      resultsRef.current?.focus({ preventScroll: true });
+      resultsRef.current?.scrollIntoView({ block: "start", behavior: "instant" });
+    }
+  }, [results]);
 
   const today = useMemo(() => parseISO(localToday())!, []);
 
@@ -162,16 +192,7 @@ export default function ReorderDeadlineCalculator() {
     }
     computed.sort((a, b) => a.daysLeft - b.daysLeft);
     setResults(computed);
-    trackEvent("calculator_used", {
-      calculator: "reorder_deadline",
-      skus: computed.length,
-      scenario:
-        computed.every((row) => row.daysLeft < 0)
-          ? "all_past"
-          : computed.some((row) => row.daysLeft < 0)
-            ? "some_past"
-            : "all_open",
-    });
+    trackToolEvent("calculator_used");
   }
 
   function downloadCsv() {
@@ -194,7 +215,7 @@ export default function ReorderDeadlineCalculator() {
     link.click();
     link.remove();
     URL.revokeObjectURL(url);
-    trackEvent("csv_export", { calculator: "reorder_deadline" });
+    trackToolEvent("csv_export");
   }
 
   const scenario = !results
@@ -242,11 +263,9 @@ export default function ReorderDeadlineCalculator() {
           sent anywhere or stored.
         </p>
 
-        <div className="mt-5 hidden gap-3 text-xs font-semibold uppercase tracking-wide text-slate-500 sm:grid sm:grid-cols-[2fr_1fr_1fr_1fr_2.5rem] dark:text-slate-400">
+        <div className="mt-5 hidden gap-3 text-xs font-semibold uppercase tracking-wide text-slate-500 sm:grid sm:grid-cols-[minmax(0,2fr)_repeat(3,minmax(0,1fr))_2.5rem] dark:text-slate-400">
           <span>SKU</span>
-          <span>Supplier lead (d)</span>
-          <span>Transit (d)</span>
-          <span>Buffer (d)</span>
+          {dayFields.map(({ key, label }) => <span key={key}>{label}</span>)}
           <span />
         </div>
 
@@ -254,7 +273,7 @@ export default function ReorderDeadlineCalculator() {
           {rows.map((row, index) => (
             <div
               key={row.id}
-              className="grid grid-cols-2 gap-3 rounded-md border border-slate-200 p-3 sm:grid-cols-[2fr_1fr_1fr_1fr_2.5rem] sm:items-center sm:border-0 sm:p-0 dark:border-slate-700"
+              className="grid grid-cols-2 gap-3 rounded-md border border-slate-200 p-3 sm:grid-cols-[minmax(0,2fr)_repeat(3,minmax(0,1fr))_2.5rem] items-end sm:items-center sm:border-0 sm:p-0 dark:border-slate-700"
             >
               <input
                 type="text"
@@ -262,21 +281,25 @@ export default function ReorderDeadlineCalculator() {
                 placeholder={`SKU ${index + 1}`}
                 aria-label={`SKU name, row ${index + 1}`}
                 onChange={(event) => update(row.id, "sku", event.target.value)}
-                className="col-span-2 min-h-11 rounded-md border border-slate-300 px-3 py-2 text-base dark:border-slate-600 dark:bg-slate-950 dark:text-white sm:col-span-1"
+                className="col-span-2 min-h-11 w-full min-w-0 rounded-md border border-slate-300 px-3 py-2 text-base dark:border-slate-600 dark:bg-slate-950 dark:text-white sm:col-span-1"
               />
-              {(["lead", "transit", "buffer"] as const).map((key) => (
-                <input
-                  key={key}
-                  type="number"
-                  inputMode="numeric"
-                  min="0"
-                  step="1"
-                  value={row[key]}
-                  placeholder={key === "lead" ? "45" : key === "transit" ? "32" : "14"}
-                  aria-label={`${key} days, row ${index + 1}`}
-                  onChange={(event) => update(row.id, key, event.target.value)}
-                  className="min-h-11 rounded-md border border-slate-300 px-3 py-2 text-base dark:border-slate-600 dark:bg-slate-950 dark:text-white"
-                />
+              {dayFields.map(({ key, label, placeholder }) => (
+                <label key={key} className="min-w-0">
+                  <span className="mb-1 block text-xs font-semibold text-slate-600 sm:sr-only dark:text-slate-300">
+                    {label}
+                    <span className="sr-only">, row {index + 1}</span>
+                  </span>
+                  <input
+                    type="number"
+                    inputMode="numeric"
+                    min="0"
+                    step="1"
+                    value={row[key]}
+                    placeholder={placeholder}
+                    onChange={(event) => update(row.id, key, event.target.value)}
+                    className="min-h-11 w-full min-w-0 rounded-md border border-slate-300 px-3 py-2 text-base dark:border-slate-600 dark:bg-slate-950 dark:text-white"
+                  />
+                </label>
               ))}
               <button
                 type="button"
@@ -308,7 +331,7 @@ export default function ReorderDeadlineCalculator() {
         </div>
 
         {showErrors && errors.length > 0 && (
-          <ul className="mt-5 space-y-1 rounded-md border border-rose-200 bg-rose-50 p-4 text-sm text-rose-800 dark:border-rose-900 dark:bg-rose-950 dark:text-rose-200">
+          <ul className="mt-5 space-y-1 rounded-md border border-rose-200 bg-rose-50 p-4 text-sm text-rose-800 [overflow-wrap:anywhere] dark:border-rose-900 dark:bg-rose-950 dark:text-rose-200">
             {errors.map((message) => (
               <li key={message}>• {message}</li>
             ))}
@@ -317,8 +340,38 @@ export default function ReorderDeadlineCalculator() {
       </div>
 
       {results && scenario && (
-        <div className="rounded-lg border border-slate-200 bg-white p-6 dark:border-slate-700 dark:bg-slate-900">
-          <div className="overflow-x-auto">
+        <section
+          ref={resultsRef}
+          tabIndex={-1}
+          aria-label="Order-by results"
+          className="scroll-mt-4 rounded-lg border border-slate-200 bg-white p-6 dark:border-slate-700 dark:bg-slate-900"
+        >
+          <ul className="space-y-3 md:hidden">
+            {results.map((row) => (
+              <li key={row.id} className="rounded-md border border-slate-200 p-3 dark:border-slate-700">
+                <p className="text-xs font-semibold text-slate-600 dark:text-slate-300">SKU</p>
+                <p className="font-bold [overflow-wrap:anywhere]">{row.sku}</p>
+                <dl className="mt-3 grid grid-cols-2 gap-3 text-sm">
+                  <div>
+                    <dt className="text-slate-600 dark:text-slate-300">Order by</dt>
+                    <dd className="font-bold">{row.orderByLabel}</dd>
+                  </div>
+                  <div>
+                    <dt className="text-slate-600 dark:text-slate-300">Status</dt>
+                    <dd><OrderStatus daysLeft={row.daysLeft} /></dd>
+                  </div>
+                  <div className="col-span-2 flex gap-2">
+                    <dt className="text-slate-600 dark:text-slate-300">Days left</dt>
+                    <dd className="tabular-nums">{row.daysLeft}</dd>
+                  </div>
+                </dl>
+                <p className="mt-3 text-xs text-slate-600 dark:text-slate-300">
+                  Lead {row.lead}d · Transit {row.transit}d · Buffer {row.buffer}d
+                </p>
+              </li>
+            ))}
+          </ul>
+          <div className="hidden overflow-x-auto md:block">
             <table className="w-full min-w-[34rem] border-collapse text-left text-sm">
               <thead>
                 <tr className="text-xs uppercase tracking-wide text-slate-500 dark:text-slate-400">
@@ -332,31 +385,19 @@ export default function ReorderDeadlineCalculator() {
                 </tr>
               </thead>
               <tbody>
-                {results.map((row) => {
-                  const status =
-                    row.daysLeft < 0
-                      ? { label: `Missed ${Math.abs(row.daysLeft)}d`, className: "bg-slate-700 text-white" }
-                      : row.daysLeft <= 7
-                        ? { label: `P1 · ${row.daysLeft}d`, className: "bg-rose-600 text-white" }
-                        : row.daysLeft <= 21
-                          ? { label: `P2 · ${row.daysLeft}d`, className: "border border-amber-600 text-amber-700 dark:text-amber-300" }
-                          : { label: `P3 · ${row.daysLeft}d`, className: "border border-slate-300 text-slate-600 dark:border-slate-600 dark:text-slate-300" };
-                  return (
-                    <tr key={row.id} className="text-slate-800 dark:text-slate-100">
-                      <td className="border-b border-slate-100 py-2 pr-4 font-semibold dark:border-slate-800">{row.sku}</td>
-                      <td className="border-b border-slate-100 py-2 pr-4 dark:border-slate-800">{row.lead}</td>
-                      <td className="border-b border-slate-100 py-2 pr-4 dark:border-slate-800">{row.transit}</td>
-                      <td className="border-b border-slate-100 py-2 pr-4 dark:border-slate-800">{row.buffer}</td>
-                      <td className="border-b border-slate-100 py-2 pr-4 font-bold dark:border-slate-800">{row.orderByLabel}</td>
-                      <td className="border-b border-slate-100 py-2 pr-4 tabular-nums dark:border-slate-800">{row.daysLeft}</td>
-                      <td className="border-b border-slate-100 py-2 dark:border-slate-800">
-                        <span className={`inline-block rounded-full px-2.5 py-0.5 text-xs font-semibold ${status.className}`}>
-                          {status.label}
-                        </span>
-                      </td>
-                    </tr>
-                  );
-                })}
+                {results.map((row) => (
+                  <tr key={row.id} className="text-slate-800 dark:text-slate-100">
+                    <td className="border-b border-slate-100 py-2 pr-4 font-semibold [overflow-wrap:anywhere] dark:border-slate-800">{row.sku}</td>
+                    <td className="border-b border-slate-100 py-2 pr-4 dark:border-slate-800">{row.lead}</td>
+                    <td className="border-b border-slate-100 py-2 pr-4 dark:border-slate-800">{row.transit}</td>
+                    <td className="border-b border-slate-100 py-2 pr-4 dark:border-slate-800">{row.buffer}</td>
+                    <td className="border-b border-slate-100 py-2 pr-4 font-bold dark:border-slate-800">{row.orderByLabel}</td>
+                    <td className="border-b border-slate-100 py-2 pr-4 tabular-nums dark:border-slate-800">{row.daysLeft}</td>
+                    <td className="border-b border-slate-100 py-2 dark:border-slate-800">
+                      <OrderStatus daysLeft={row.daysLeft} />
+                    </td>
+                  </tr>
+                ))}
               </tbody>
             </table>
           </div>
@@ -421,9 +462,15 @@ export default function ReorderDeadlineCalculator() {
                 Download CSV (free, no signup)
               </button>
             </div>
-            <ToolCtas source="tool_reorder_deadline_calculator" />
+            <div className="mt-6 border-t border-slate-200 pt-5 dark:border-slate-700">
+              <h2 className="text-lg font-bold">Stop calculating reorder deadlines SKU by SKU</h2>
+              <p className="mt-2 text-slate-600 dark:text-slate-300">
+                Connect your Shopify store to monitor inventory risks across your full catalogue.
+              </p>
+              <ToolCtas source="tool_reorder_deadline_calculator" />
+            </div>
           </div>
-        </div>
+        </section>
       )}
     </div>
   );
